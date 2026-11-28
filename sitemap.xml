@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
-  <url><loc>https://alishams.ir/</loc><lastmod>2026-11-26</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://alishams.ir/</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
   <url><loc>https://alishams.ir/lucky-wheel.html</loc><lastmod>2026-11-29</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://alishams.ir/service-order.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://alishams.ir/site-builder.html</loc><lastmod>2026-11-20</lastmod></url>
@@ -35,7 +35,7 @@
   <url><loc>https://alishams.ir/demos/industrial-company.html</loc><lastmod>2026-11-22</lastmod><priority>0.6</priority><changefreq>monthly</changefreq></url>
   <url><loc>https://alishams.ir/game-coins.html</loc><lastmod>2026-11-26</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://alishams.ir/terms.html</loc><lastmod>2026-11-22</lastmod></url>
-  <url><loc>https://alishams.ir/pricing.html</loc><lastmod>2026-11-08</lastmod></url>
+  <url><loc>https://alishams.ir/pricing.html</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://alishams.ir/logo-portfolio.html</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://alishams.ir/ad-image-portfolio.html</loc><lastmod>2026-11-08</lastmod></url>
   <url><loc>https://alishams.ir/case-studies/iran-ma.html</loc><lastmod>2026-10-30</lastmod></url>
@@ -180,5 +180,5 @@
   <url><loc>https://alishams.ir/demos/servio-online-services.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://alishams.ir/color-studio.html</loc><lastmod>2026-11-22</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://alishams.ir/consultation-booking.html</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://alishams.ir/services/android-app-game-development.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://alishams.ir/services/android-app-game-development.html</loc><lastmod>2026-11-29</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
