@@ -1224,7 +1224,7 @@ $("siteBuilderSendReply")?.addEventListener("click",async()=>{
 });
 
 document.querySelector(".toplinks .menu-links")?.addEventListener("click",e=>{const item=e.target.closest("[data-account-nav]");if(!item)return;const panel=item.dataset.accountNav;if(panel==="siteBuilderPanel"&&!session?.user?.id){location.href="/site-builder.html";return}const tab=document.querySelector('[data-tab="'+panel+'"]');if(!tab)return;tab.click();document.querySelector(".toplinks details")?.removeAttribute("open");document.getElementById(panel)?.scrollIntoView({behavior:"smooth",block:"start"});});
-const requestedSection=new URLSearchParams(location.search).get("section");if(requestedSection==="profile")document.querySelector('[data-tab="profilePanel"]')?.click();
+const requestedSection=new URLSearchParams(location.search).get("section");if(requestedSection==="profile")document.querySelector('[data-tab="profilePanel"]')?.click();if(requestedSection==="wheel-discounts")document.querySelector('[data-tab="wheelDiscountsPanel"]')?.click();
 
 
 function confirmCredentialRotation(title,detail){return new Promise(resolve=>{const dlg=$("credentialConfirmDialog");$("credentialConfirmTitle").textContent=title;$("credentialConfirmText").textContent=detail;const yes=$("credentialConfirmYes"),no=$("credentialConfirmNo");const finish=value=>{dlg.close();yes.removeEventListener("click",onYes);no.removeEventListener("click",onNo);dlg.removeEventListener("cancel",onCancel);resolve(value)};const onYes=()=>finish(true),onNo=()=>finish(false),onCancel=e=>{e.preventDefault();finish(false)};yes.addEventListener("click",onYes);no.addEventListener("click",onNo);dlg.addEventListener("cancel",onCancel);dlg.showModal()})}
