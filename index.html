@@ -3498,7 +3498,9 @@ function updateOrderPriceSummary(){
    'نگارش مقاله وب‌سایت':'هر مقاله: ۱ میلیون و ۲۵۰ هزار تا ۷ میلیون تومان',
    'مشاوره کسب‌وکار آنلاین':'هر جلسه: ۲ میلیون و ۷۵۰ هزار تومان · پروژه‌ای: ۷ میلیون تومان',
    'مشاوره کسب‌وکار آنلاین · پروژه‌ای':'پروژه‌ای: ۷ میلیون تومان',
-   'خدمات SEO':'ماهانه: ۹ میلیون تومان · پروژه‌ای: ۳۶ میلیون تومان'
+   'خدمات SEO':'ماهانه: ۹ میلیون تومان · پروژه‌ای: ۳۶ میلیون تومان',
+   'بازی اندروید':'۱۷٬۰۰۰٬۰۰۰ تا ۲۰۰٬۰۰۰٬۰۰۰ تومان',
+   'اپلیکیشن اندروید':'۲۸٬۰۰۰٬۰۰۰ تا ۲۵۰٬۰۰۰٬۰۰۰ تومان'
   };
   if(priceGuides[name]){items.push({label:name,amount:priceGuides[name],note:'تعرفه راهنمای فعلی'});return;}
   if(name==='خدمات اینستاگرام'&&selectedServices.length===1){
@@ -3523,6 +3525,10 @@ function updateOrderPriceSummary(){
   const amount=document.createElement('b');amount.textContent='…';row.append(label,amount);lines.append(row);
  }
  if(needsQuote){note.hidden=false;note.textContent='قیمت این بخش بستگی به پروژه دارد. پس از بررسی توضیحات سفارش، مبلغ نهایی برای تأیید به شما اعلام می‌شود.';}
+ if(selectedServices.includes('اپلیکیشن اندروید')){
+  note.hidden=false;
+  note.textContent=(note.textContent?note.textContent+' ':'')+'برای اپلیکیشن‌های خاص، امکان مشارکت درصدی در درآمد و کاهش هزینه توسعه با توافق طرفین وجود دارد. سهم درآمد و تعهدات هر طرف پیش از شروع همکاری مشخص می‌شود.';
+ }
  box.hidden=false;
 }
 function updateDomainPurchaseFields(){const active=selectedServices.includes('خرید دامنه');domainPurchaseFields.hidden=!active;requestedDomainName.required=active;if(!active)requestedDomainName.value='';}
