@@ -86,6 +86,13 @@
 }
 
 
+/* Brand color for the signed-in label in every header layout. */
+.site-shared-header .account-cta.is-authenticated .account-cta-status,
+.site-shared-header .nav-actions .account-cta.is-authenticated .account-cta-status{
+ color:#d9ff72!important;
+ -webkit-text-fill-color:#d9ff72!important;
+ text-shadow:0 0 12px rgba(217,255,114,.18)!important;
+}
 /* Final mobile account layout: visible signed-in label and Plus mark in one line. */
 @media(max-width:760px){
  .site-shared-header .nav-actions .account-cta.is-authenticated{width:92px!important;min-width:92px!important;max-width:92px!important;flex:0 0 92px!important;height:auto!important;min-height:54px!important;flex-direction:column!important;gap:2px!important;padding:2px 1px!important}
