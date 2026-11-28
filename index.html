@@ -16,6 +16,12 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
 <link rel="icon" href="/favicon.ico">
 <link rel="manifest" href="/site.webmanifest">
+<script>
+/* Keep the homepage URL clean: /index.html -> / */
+if (window.location.pathname === "/index.html") {
+  window.history.replaceState(null, "", "/" + window.location.search + window.location.hash);
+}
+</script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a0d"><meta name="description" content="علی شمس، بنیان‌گذار Alishams Digital Studio؛ طراحی سایت، طراحی لوگو، موشن‌گرافیک و تولید محتوای ویدئویی برای کسب‌وکارها در سراسر ایران با تمرکز ویژه بر شیراز.">
 <link rel="canonical" href="https://alishams.ir/">
