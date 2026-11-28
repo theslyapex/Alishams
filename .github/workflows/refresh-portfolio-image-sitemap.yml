@@ -1,0 +1,121 @@
+name: Refresh portfolio image sitemap
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "41 4 * * *"
+  repository_dispatch:
+    types: [portfolio-published, portfolio-updated]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-portfolio-image-sitemap
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Refresh logo and advertising image sitemap from published portfolio
+        env:
+          SUPABASE_URL: https://srfldjfrzmtnlabusssq.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB
+        run: |
+          python3 <<'PY'
+          import json
+          import os
+          import urllib.parse
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          base = os.environ["SUPABASE_URL"].rstrip("/")
+          key = os.environ["SUPABASE_ANON_KEY"]
+          query = urllib.parse.urlencode({
+              "select": "category,title,image_path,cover_path,created_at",
+              "published": "eq.true",
+              "category": "in.(logo,ad-image)",
+              "order": "created_at.desc"
+          })
+          request = urllib.request.Request(
+              f"{base}/rest/v1/portfolio_items?{query}",
+              headers={
+                  "apikey": key,
+                  "Authorization": f"Bearer {key}",
+                  "Accept": "application/json"
+              }
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              items = json.load(response)
+
+          sitemap_ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+          image_ns = "http://www.google.com/schemas/sitemap-image/1.1"
+          ET.register_namespace("", sitemap_ns)
+          ET.register_namespace("image", image_ns)
+          tree = ET.parse("sitemap-images.xml")
+          root = tree.getroot()
+
+          # Preserve all manually maintained page and app-gallery image entries.
+          # Replace only the two galleries populated from portfolio_items.
+          for node in list(root):
+              loc = node.find(f"{{{sitemap_ns}}}loc")
+              if loc is not None and loc.text in (
+                  "https://alishams.ir/logo-portfolio.html",
+                  "https://alishams.ir/ad-image-portfolio.html"
+              ):
+                  root.remove(node)
+
+          grouped = {"logo": [], "ad-image": []}
+          for item in items:
+              category = item.get("category")
+              if category not in grouped:
+                  continue
+              paths = []
+              for value in (item.get("cover_path"), item.get("image_path")):
+                  if value and value not in paths:
+                      paths.append(value)
+              for path in paths:
+                  if path.startswith(("http://", "https://")):
+                      image_url = path
+                  else:
+                      image_url = f"{base}/storage/v1/object/public/portfolio-images/{urllib.parse.quote(path, safe='/')}"
+                  grouped[category].append((image_url, item.get("title") or ""))
+
+          for category, page in (
+              ("logo", "logo-portfolio.html"),
+              ("ad-image", "ad-image-portfolio.html")
+          ):
+              if not grouped[category]:
+                  continue
+              url_node = ET.SubElement(root, f"{{{sitemap_ns}}}url")
+              ET.SubElement(url_node, f"{{{sitemap_ns}}}loc").text = f"https://alishams.ir/{page}"
+              for image_url, title in grouped[category]:
+                  image_node = ET.SubElement(url_node, f"{{{image_ns}}}image")
+                  ET.SubElement(image_node, f"{{{image_ns}}}loc").text = image_url
+                  ET.SubElement(image_node, f"{{{image_ns}}}title").text = " ".join(title.split())[:200]
+
+          ET.indent(root, space="  ")
+          tree.write("sitemap-images.xml", encoding="utf-8", xml_declaration=True)
+          print(
+              "Refreshed image sitemap from "
+              f"{len(items)} published portfolio records: "
+              f"{len(grouped['logo'])} logo images and "
+              f"{len(grouped['ad-image'])} advertising images."
+          )
+          PY
+
+      - name: Commit sitemap when changed
+        run: |
+          if git diff --quiet -- sitemap-images.xml; then
+            echo "Image sitemap is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap-images.xml
+          git commit -m "chore: refresh portfolio image sitemap"
+          git push
