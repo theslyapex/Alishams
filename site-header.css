@@ -65,6 +65,26 @@
 
 .account-status-row{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:16px}.account-cta.is-authenticated .account-status-row{display:inline-flex}
 
+/* Mobile account status: keep signed-in state and Plus badge on one row below the label. */
+@media(max-width:760px){
+  .site-shared-header .nav-actions .account-cta.is-authenticated{
+    width:auto!important;min-width:92px!important;flex:0 0 auto!important;
+    height:auto!important;min-height:54px!important;padding:2px 5px!important;
+    flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;
+  }
+  .site-shared-header .nav-actions .account-cta.is-authenticated .account-status-row{
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    flex-direction:row!important;gap:4px!important;white-space:nowrap!important;
+  }
+  .site-shared-header .nav-actions .account-cta.is-authenticated .account-cta-status{
+    display:inline!important;font-size:8px!important;line-height:12px!important;
+    white-space:nowrap!important;
+  }
+  .site-shared-header .nav-actions .account-cta.is-authenticated .account-plus-mark{
+    display:inline-flex!important;flex:0 0 auto!important;
+  }
+}
+
 /* Keep mobile navigation above floating contact/order launchers. */
 @media(max-width:760px){
   .site-shared-header .navlinks{z-index:10001!important;}
