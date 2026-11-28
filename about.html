@@ -89,314 +89,279 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#090a0d;--panel:#111318;--panel2:#171920;--ink:#f5f3ee;--muted:#a5a5ad;--line:rgba(255,255,255,.12);--violet:#b6a0ff;--cyan:#d9ff72;--gold:#ff8e75;--max:1200px;--nast:"Estedad",Tahoma,sans-serif;--body:"Estedad",Tahoma,sans-serif;--latin:"Manrope",sans-serif}
-*{box-sizing:border-box;font-family:var(--body)}
-button,input,textarea,select{font:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:28px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:2.15;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 12% 8%,#b6a0ff20,transparent 34%),radial-gradient(ellipse at 88% 32%,#d9ff7212,transparent 31%),radial-gradient(ellipse at 52% 100%,#ff8e7510,transparent 36%),#080910}
-body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.15'/%3E%3C/svg%3E")}
+
+:root{color-scheme:dark;--bg:#090b0d;--surface:#101417;--surface-2:#151b1c;--ink:#f4f5ef;--muted:#a8b0aa;--line:rgba(255,255,255,.11);--lime:#d9ff72;--lime-soft:rgba(217,255,114,.1);--max:1180px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Estedad,Tahoma,sans-serif;font-size:15px;line-height:2;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 82% 4%,rgba(217,255,114,.09),transparent 30%),radial-gradient(ellipse at 8% 42%,rgba(217,255,114,.045),transparent 32%),linear-gradient(180deg,#0b0e0e,#090b0d 60%,#0b0e0e)}
 a{color:inherit;text-decoration:none}
 button,a{-webkit-tap-highlight-color:transparent}
-.wrap{width:min(var(--max),calc(100% - 42px));margin-inline:auto}
-.top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:11px;font-weight:700;white-space:nowrap}
-.mark{width:42px;height:42px;display:grid;place-items:center;overflow:hidden}
-.mark img{width:100%;height:100%;object-fit:contain}
-.links{display:flex;align-items:center;gap:25px;font-size:13px;color:#d4d1dd;white-space:nowrap}
-.links a{transition:color .25s}.links a:hover,.links a[aria-current=page]{color:var(--cyan)}
-.hero{position:relative;padding:48px 0 76px;border-bottom:1px solid var(--line);overflow:hidden}
-.hero:after{content:"ع";position:absolute;left:4%;top:5%;font-family:var(--nast);font-size:clamp(180px,32vw,390px);line-height:1;color:#ffffff06;pointer-events:none;transform:rotate(-8deg)}
-.crumb{font-size:12px;color:var(--muted);position:relative;z-index:1}.crumb a{color:var(--cyan)}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(35px,7vw,90px);align-items:center;margin-top:28px}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--cyan);font:700 10px/1.5 var(--latin);letter-spacing:2.2px;text-transform:uppercase}
-.eyebrow:before{content:"";width:25px;height:1px;background:currentColor}
-.hero h1{font-family:var(--nast);font-size:clamp(40px,6.2vw,76px);line-height:2.15;font-weight:600;margin:18px 0 12px;letter-spacing:-1px}
-.hero h1 .accent{background:linear-gradient(100deg,var(--gold),#d9ff72 48%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-copy{max-width:730px;color:#c5c2cf;font-size:16px;line-height:2.7;margin:0}
-.hero-copy + .hero-copy{margin-top:8px;color:var(--muted);font-size:14px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:8px 22px;border:1px solid var(--line);border-radius:999px;font-size:14px;transition:transform .25s,border-color .25s,background .25s}
-.btn:hover{transform:translateY(-3px);border-color:#d9ff7288}
-.btn.primary{background:linear-gradient(110deg,#d9ff72,#b6a0ff);color:#10111a;border:0;font-weight:700;box-shadow:0 10px 35px #8f85ff20}
-.portrait-wrap{position:relative;max-width:330px;margin-inline:auto}
-.portrait-glow{position:absolute;inset:12% -10% -8%;background:linear-gradient(140deg,#d9ff7255,#b6a0ff33);filter:blur(55px);opacity:.6}
-.portrait{position:relative;padding:10px;border:1px solid #ffffff2b;border-radius:190px 190px 26px 26px;background:linear-gradient(145deg,#ffffff16,#ffffff03);box-shadow:0 30px 90px #0008}
-.portrait img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;border-radius:180px 180px 19px 19px;filter:saturate(.88)}
-.portrait-caption{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 8px 3px;font-size:12px;color:#d7d3df}
-.portrait-caption span:last-child{font:600 9px var(--latin);letter-spacing:1.5px;color:var(--cyan)}
-.section{padding:76px 0}
-.section-head{max-width:760px;margin-bottom:30px}
-.section-head h2,.closing h2{font-family:var(--nast)}
-.section h2{font-size:clamp(29px,4vw,44px);line-height:2.25;font-weight:600;margin:9px 0}
-.lead{font-size:15px;line-height:2.6;color:var(--muted);margin:0}
-.story-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px}
-.story-card,.principle,.step,.project,.closing{border:1px solid var(--line);background:linear-gradient(145deg,#ffffff09,#ffffff03);border-radius:24px}
-.story-card{padding:clamp(22px,4vw,38px);position:relative;overflow:hidden}
-.story-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #d9ff7220;border-radius:50%;left:-80px;bottom:-110px;box-shadow:0 0 0 22px #d9ff7208,0 0 0 44px #d9ff7205}
-.story-card p{position:relative;z-index:1;color:#c8c5d0;margin:0 0 14px;font-size:15px;line-height:2.8}
-.story-card p:last-child{margin-bottom:0}
-.quote-card{padding:30px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#d9ff7216,#b6a0ff0b);border-color:#d9ff7230}
-.quote-mark{font:700 72px/1 var(--latin);color:var(--gold)}
-.quote-card blockquote{margin:0;font-size:22px;line-height:2.2;color:#eee8f7}
-.quote-card small{font:600 10px var(--latin);letter-spacing:1.6px;color:var(--cyan)}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.step{padding:24px;min-height:220px;transition:transform .25s,border-color .25s}
-.step:hover,.project:hover,.principle:hover{transform:translateY(-5px);border-color:#d9ff7266}
-.step-no{font:800 28px var(--latin);background:linear-gradient(120deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.step h3,.principle h3{font-size:19px;font-weight:600;margin:13px 0 5px}
-.step p,.principle p{font-size:13px;color:var(--muted);line-height:2.5;margin:0}
-.principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.principle{position:relative;isolation:isolate;overflow:hidden;padding:25px 24px;border:1px solid #ffffff12;border-radius:23px;background:linear-gradient(145deg,#ffffff0a,#ffffff02);transition:transform .35s cubic-bezier(.2,.75,.25,1),border-color .35s,background .35s,box-shadow .35s}
-.principle:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 15% 10%,#d9ff721c,transparent 48%);opacity:0;transition:opacity .35s}
-.principle:after{content:"";position:absolute;top:0;right:24px;left:24px;height:1px;background:linear-gradient(90deg,transparent,#b6a0ffaa,#d9ff72aa,transparent);opacity:.45}
-.principle:hover{transform:translateY(-7px);border-color:#d9ff7265;background:linear-gradient(145deg,#d9ff7212,#ffffff04);box-shadow:0 20px 48px #0003,0 0 35px #d9ff720b}
-.principle:hover:before{opacity:1}
-.principle-icon{width:66px;height:66px;display:grid;place-items:center;position:relative;overflow:hidden;margin-bottom:20px;border:1px solid #d9ff7255;border-radius:20px;background:linear-gradient(145deg,#211a38,#101b29);color:var(--cyan);box-shadow:inset 0 1px 0 #ffffff20,0 10px 28px #0004;transition:transform .4s cubic-bezier(.2,.75,.25,1),border-color .3s,box-shadow .3s}
-.principle-icon:before{content:"";position:absolute;inset:4px;border:1px solid #ffffff0b;border-radius:15px;pointer-events:none}
-.principle-icon:after{content:"";position:absolute;inset:-60% auto -60% -80%;width:45%;transform:rotate(25deg);background:linear-gradient(90deg,transparent,#ffffff24,transparent);transition:left .65s ease}
-.principle-icon svg{width:31px;height:31px;position:relative;z-index:1;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #b6a0ff55);transition:transform .4s}
-.principle:hover .principle-icon{transform:translateY(-3px) rotate(-4deg) scale(1.04);border-color:#b6a0ffaa;box-shadow:inset 0 1px 0 #ffffff25,0 14px 34px #b6a0ff22}
-.principle:hover .principle-icon:after{left:140%}
-.principle:hover .principle-icon svg{transform:scale(1.08)}
-.principle h3{font-size:16px;transition:color .3s}
-.principle:hover h3{color:#e3dcff}
-.principle p{font-size:12px;line-height:2.5;color:var(--muted)}
-
-.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.project{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;transition:transform .25s,border-color .25s}
-.project strong{display:block;font:700 14px/1.8 var(--body);direction:rtl;text-align:right;color:#f3efff}
-.project small{display:block;color:var(--muted);font-size:12px;line-height:2;margin-top:2px}
-.project b{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:50%;background:#b6a0ff12;color:var(--cyan);font:600 16px var(--latin);transition:transform .25s}
-.project:hover b{transform:translate(-3px,-3px)}
-.project-actions{margin-top:20px}
-.closing{padding:clamp(25px,5vw,45px);display:flex;align-items:center;justify-content:space-between;gap:25px;background:radial-gradient(ellipse at 90% 0%,#d9ff7220,transparent 50%),linear-gradient(120deg,#ffffff08,#ffffff02);border-color:#d9ff7238}
-.closing h2{margin:0 0 4px;font-size:clamp(24px,3vw,34px);line-height:2.2}
-.closing p{margin:0;color:var(--muted);font-size:13px}
-.foot{display:flex;justify-content:space-between;gap:15px;padding:22px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:11px}
-.foot nav{display:flex;gap:13px;flex-wrap:wrap}.foot a:hover{color:var(--cyan)}
-.reveal{opacity:0;transform:translate3d(0,24px,0) scale(.985);filter:blur(3px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.25,1),filter .75s ease;transition-delay:var(--reveal-delay,0ms);will-change:opacity,transform}
-.reveal.visible{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0);will-change:auto}
-@media(hover:hover){.step,.story-card,.skill,.beyond-card,.journey-content,.project{transition:transform .3s cubic-bezier(.2,.75,.25,1),border-color .3s,box-shadow .3s}.step:hover,.story-card:hover{transform:translateY(-4px);border-color:#d9ff7255;box-shadow:0 16px 38px #0003}.project:hover{transform:translateY(-3px);border-color:#b6a0ff66}}
-@media(prefers-reduced-motion:reduce){.principle,.principle-icon,.principle-icon svg,.reveal,.step,.story-card,.skill,.beyond-card,.journey-content,.project{transition:none!important;transform:none!important;filter:none!important}}
-@media(max-width:760px){.wrap{width:min(var(--max),calc(100% - 30px))}.top{flex-wrap:wrap}.links{width:100%;justify-content:space-between;gap:10px;font-size:11px}.hero{padding:34px 0 48px}.hero-grid{grid-template-columns:1fr;gap:27px}.portrait-wrap{grid-row:1;width:min(64%,245px)}.hero h1{font-size:clamp(38px,10vw,58px);margin-top:12px}.hero-copy{font-size:14px}.section{padding:52px 0}.story-grid{grid-template-columns:1fr}.quote-card{min-height:210px}.steps,.principles{grid-template-columns:1fr}.step{min-height:0}.projects{grid-template-columns:1fr}.closing{align-items:flex-start;flex-direction:column}.foot{flex-direction:column}}
-@media(max-width:380px){.links{font-size:10px}.hero h1{font-size:36px}.btn{width:100%}.portrait-wrap{width:70%}}
+img{max-width:100%}
+.about-wrap{width:min(var(--max),calc(100% - 48px));margin-inline:auto}
+.about-hero{position:relative;isolation:isolate;min-height:650px;display:grid;align-items:center;padding:72px 0 84px;border-bottom:1px solid var(--line);overflow:hidden}
+.about-hero:before{content:"";position:absolute;z-index:-1;width:min(64vw,760px);aspect-ratio:1;border:1px solid rgba(217,255,114,.12);border-radius:50%;right:-24%;top:-52%;box-shadow:0 0 0 34px rgba(217,255,114,.025),0 0 0 90px rgba(217,255,114,.018),0 0 0 150px rgba(217,255,114,.012)}
+.about-hero:after{content:"";position:absolute;z-index:-1;inset:0;opacity:.16;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:74px 74px;mask-image:linear-gradient(90deg,transparent,#000 50%,transparent)}
+.breadcrumb{font-size:12px;color:#8e9990;margin-bottom:32px}
+.breadcrumb a{color:var(--lime)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(290px,.78fr);gap:clamp(42px,8vw,112px);align-items:center}
+.hero-copy{position:relative;z-index:2}
+.kicker{display:inline-flex;align-items:center;gap:11px;color:var(--lime);font-size:12px;font-weight:700;letter-spacing:.2px}
+.kicker:before{content:"";width:34px;height:1px;background:var(--lime);box-shadow:0 0 14px rgba(217,255,114,.65)}
+.hero-title{font-size:clamp(43px,6.1vw,78px);font-weight:700;line-height:1.55;letter-spacing:-1.8px;margin:17px 0 20px}
+.hero-title span{display:block;color:var(--lime)}
+.hero-description{max-width:700px;color:#c2cbc3;font-size:16px;line-height:2.55;margin:0}
+.hero-description+.hero-description{margin-top:10px;color:var(--muted);font-size:14px}
+.hero-actions{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:30px}
+.action-link{min-height:50px;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:10px 22px;border:1px solid rgba(255,255,255,.16);border-radius:999px;font-size:13px;font-weight:600;transition:transform .25s,border-color .25s,background .25s}
+.action-link:hover{transform:translateY(-3px);border-color:var(--lime)}
+.action-link.primary{background:var(--lime);border-color:var(--lime);color:#11170b;box-shadow:0 12px 38px rgba(217,255,114,.12)}
+.action-link .arrow{font-size:19px;line-height:1}
+.portrait-stage{position:relative;width:min(100%,390px);justify-self:center}
+.portrait-stage:before{content:"";position:absolute;inset:8% -10% -8% 12%;border:1px solid rgba(217,255,114,.36);border-radius:46% 46% 24px 24px;transform:rotate(7deg)}
+.portrait-stage:after{content:"";position:absolute;width:72%;aspect-ratio:1;right:-15%;top:-12%;border-radius:50%;background:rgba(217,255,114,.15);filter:blur(70px);z-index:-1}
+.portrait-frame{position:relative;padding:11px;border:1px solid rgba(255,255,255,.16);border-radius:48% 48% 24px 24px;background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.015));box-shadow:0 35px 100px rgba(0,0,0,.48)}
+.portrait-frame img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:46% 46% 17px 17px;filter:saturate(.88) contrast(1.02)}
+.portrait-tag{position:absolute;right:-26px;bottom:42px;display:flex;align-items:center;gap:11px;padding:12px 17px;border:1px solid rgba(217,255,114,.32);border-radius:14px;background:rgba(13,17,16,.92);backdrop-filter:blur(14px);box-shadow:0 15px 40px #0007}
+.portrait-tag i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime)}
+.portrait-tag span{font-size:12px;font-weight:600}
+.portrait-caption{margin-top:18px;text-align:center;color:#8f9a91;font-size:11px;letter-spacing:.3px}
+.section{padding:104px 0}
+.section.compact{padding-top:24px}
+.section-heading{max-width:720px;margin-bottom:38px}
+.section-heading .kicker{margin-bottom:7px}
+.section-heading h2{font-size:clamp(30px,4.2vw,48px);font-weight:650;line-height:1.8;margin:0 0 8px;letter-spacing:-.7px}
+.section-heading p{margin:0;color:var(--muted);font-size:14px;line-height:2.55}
+.story-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:22px;align-items:stretch}
+.story-main{padding:clamp(26px,4vw,48px);border:1px solid var(--line);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.012));}
+.story-main p{margin:0 0 16px;color:#c0c9c1;font-size:14px;line-height:2.8}
+.story-main p:last-child{margin-bottom:0}
+.story-aside{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;min-height:310px;padding:30px;border:1px solid rgba(217,255,114,.26);border-radius:26px;background:radial-gradient(circle at 100% 0,rgba(217,255,114,.15),transparent 55%),#111715}
+.story-aside:after{content:"";position:absolute;width:210px;height:210px;left:-100px;bottom:-120px;border:1px solid rgba(217,255,114,.2);border-radius:50%;box-shadow:0 0 0 25px rgba(217,255,114,.035),0 0 0 52px rgba(217,255,114,.025)}
+.quote-symbol{font-size:68px;line-height:1;color:var(--lime);font-weight:800}
+.story-aside blockquote{position:relative;z-index:1;margin:18px 0;font-size:21px;line-height:2.15;font-weight:600;color:#f0f4e9}
+.story-aside small{color:var(--lime);font-size:11px}
+.journey{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.journey-item{position:relative;padding:28px 30px 30px;border-top:1px solid rgba(217,255,114,.5);background:linear-gradient(180deg,rgba(217,255,114,.055),transparent 70%);min-height:225px}
+.journey-item:before{content:"";position:absolute;top:-4px;right:30px;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 16px rgba(217,255,114,.7)}
+.journey-item small{display:block;color:var(--lime);font-size:11px;margin-bottom:12px}
+.journey-item h3{margin:0 0 9px;font-size:20px;font-weight:650}
+.journey-item p{margin:0;color:var(--muted);font-size:13px;line-height:2.5}
+.education-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:50px;align-items:start}
+.education-intro{position:sticky;top:125px}
+.education-intro h2{font-size:clamp(29px,4vw,44px);line-height:1.9;margin:0 0 12px}
+.education-intro p{color:var(--muted);font-size:13px;line-height:2.6;margin:0}
+.education-list{border-top:1px solid var(--line)}
+.education-row{display:grid;grid-template-columns:54px 1fr;gap:20px;padding:23px 0;border-bottom:1px solid var(--line)}
+.education-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid rgba(217,255,114,.28);border-radius:15px;background:var(--lime-soft)}
+.education-icon img{width:25px;height:25px;object-fit:contain}
+.education-row h3{margin:0 0 5px;font-size:17px;font-weight:650}
+.education-row p{margin:0;color:var(--muted);font-size:12px;line-height:2.4}
+.approach-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:24px;overflow:hidden;background:rgba(255,255,255,.025)}
+.approach-item{padding:30px 27px;min-height:230px;border-left:1px solid var(--line);transition:background .25s}
+.approach-item:last-child{border-left:0}
+.approach-item:hover{background:rgba(217,255,114,.055)}
+.approach-icon{width:52px;height:52px;display:grid;place-items:center;margin-bottom:20px;border-radius:16px;background:var(--lime-soft);border:1px solid rgba(217,255,114,.24)}
+.approach-icon img{width:29px;height:29px;object-fit:contain}
+.approach-item h3{font-size:17px;margin:0 0 7px;font-weight:650}
+.approach-item p{font-size:12px;line-height:2.4;color:var(--muted);margin:0}
+.values-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.value-item{display:flex;gap:16px;align-items:flex-start}
+.value-icon{width:44px;height:44px;flex:0 0 44px;display:grid;place-items:center;border-radius:14px;background:rgba(217,255,114,.09)}
+.value-icon img{width:25px;height:25px}
+.value-item h3{margin:0 0 4px;font-size:16px}
+.value-item p{margin:0;color:var(--muted);font-size:12px;line-height:2.35}
+.expertise-list{border-top:1px solid var(--line)}
+.expertise-row{display:grid;grid-template-columns:58px minmax(180px,.7fr) 1.3fr;gap:20px;align-items:center;padding:20px 4px;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.expertise-row:hover{padding-inline:14px;background:rgba(217,255,114,.035)}
+.expertise-icon{width:43px;height:43px;display:grid;place-items:center;border:1px solid rgba(217,255,114,.22);border-radius:13px;background:var(--lime-soft)}
+.expertise-icon img{width:24px;height:24px;object-fit:contain}
+.expertise-row h3{margin:0;font-size:16px;font-weight:650}
+.expertise-row p{margin:0;color:var(--muted);font-size:12px;line-height:2.3}
+.project-list{border-top:1px solid var(--line)}
+.project-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 5px;border-bottom:1px solid var(--line);transition:padding .25s,background .25s}
+.project-row:hover{padding-inline:14px;background:rgba(217,255,114,.035)}
+.project-row strong{display:block;font-size:15px;font-weight:650}
+.project-row small{display:block;margin-top:3px;color:var(--muted);font-size:12px}
+.project-arrow{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;color:var(--lime);font-size:19px;transition:transform .25s,border-color .25s}
+.project-row:hover .project-arrow{transform:translate(-3px,-3px);border-color:var(--lime)}
+.project-note{margin-top:17px;color:#879188;font-size:11px;line-height:2.3}
+.personality-panel{display:grid;grid-template-columns:.85fr 1.15fr;gap:35px;align-items:center;padding:clamp(28px,5vw,55px);border:1px solid rgba(217,255,114,.25);border-radius:28px;background:radial-gradient(ellipse at 0 0,rgba(217,255,114,.12),transparent 48%),linear-gradient(135deg,#141b17,#0e1211)}
+.personality-panel h2{font-size:clamp(28px,4vw,43px);line-height:1.9;margin:0}
+.personality-panel>div>p{margin:0;color:#b8c2b9;font-size:14px;line-height:2.7}
+.personality-tags{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.personality-tags span{padding:7px 13px;border:1px solid rgba(217,255,114,.24);border-radius:999px;color:#e4edda;font-size:11px}
+.vision-layout{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.vision-copy h2{font-size:clamp(31px,4.4vw,50px);line-height:1.8;margin:0 0 15px}
+.vision-copy h2 span{color:var(--lime)}
+.vision-copy p{margin:0;color:var(--muted);font-size:14px;line-height:2.7}
+.vision-points{display:grid;gap:0;border-top:1px solid var(--line)}
+.vision-point{display:flex;align-items:flex-start;gap:15px;padding:17px 0;border-bottom:1px solid var(--line)}
+.vision-point img{width:25px;height:25px;object-fit:contain;margin-top:5px}
+.vision-point h3{margin:0 0 3px;font-size:15px}
+.vision-point p{margin:0;color:var(--muted);font-size:12px;line-height:2.25}
+.contact-panel{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:clamp(28px,5vw,48px);border:1px solid rgba(217,255,114,.32);border-radius:26px;background:radial-gradient(ellipse at 90% 0,rgba(217,255,114,.16),transparent 52%),#111714}
+.contact-panel h2{font-size:clamp(25px,3.5vw,37px);line-height:1.8;margin:0 0 4px}
+.contact-panel p{margin:0;color:var(--muted);font-size:13px}
+.about-footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:27px 0 34px;border-top:1px solid var(--line);color:#879188;font-size:11px}
+.about-footer nav{display:flex;gap:19px;flex-wrap:wrap}
+.about-footer a:hover{color:var(--lime)}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.25,1)}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:850px){.hero-grid{grid-template-columns:minmax(0,1fr) 280px;gap:35px}.education-layout{grid-template-columns:1fr;gap:24px}.education-intro{position:static}.personality-panel{grid-template-columns:1fr;gap:16px}.vision-layout{gap:25px}}
+@media(max-width:680px){.about-wrap{width:calc(100% - 32px)}.about-hero{min-height:0;padding:40px 0 55px}.hero-grid{grid-template-columns:1fr;gap:30px}.portrait-stage{grid-row:1;width:min(70%,275px)}.portrait-tag{right:-19px;bottom:28px;padding:9px 12px}.hero-title{font-size:clamp(39px,11vw,57px);line-height:1.65;margin:12px 0}.hero-description{font-size:14px}.section{padding:68px 0}.section.compact{padding-top:8px}.story-layout{grid-template-columns:1fr}.story-aside{min-height:240px}.journey{grid-template-columns:1fr;gap:10px}.journey-item{min-height:0;padding:24px}.approach-band{grid-template-columns:1fr}.approach-item{min-height:0;border-left:0;border-bottom:1px solid var(--line);padding:24px}.approach-item:last-child{border-bottom:0}.values-strip{grid-template-columns:1fr;gap:23px}.expertise-row{grid-template-columns:46px 1fr;gap:13px}.expertise-row p{grid-column:2}.expertise-icon{width:40px;height:40px}.project-row{padding:17px 2px}.vision-layout{grid-template-columns:1fr;gap:24px}.contact-panel{align-items:flex-start;flex-direction:column}.about-footer{align-items:flex-start;flex-direction:column;gap:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{transition:none!important}}
 
-.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.skill{position:relative;overflow:hidden;min-height:190px;padding:22px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff0b,#ffffff02);transition:transform .3s,border-color .3s,background .3s}
-.skill:after{content:"";position:absolute;width:130px;height:130px;left:-75px;bottom:-85px;border-radius:50%;background:var(--skill-glow,#d9ff72);filter:blur(45px);opacity:.16;transition:opacity .3s}
-.skill:hover{transform:translateY(-6px);border-color:#d9ff7270;background:linear-gradient(145deg,#d9ff7212,#ffffff03)}
-.skill:hover:after{opacity:.34}
-.skill-icon{width:48px;height:48px;display:grid;place-items:center;border:1px solid #d9ff7238;border-radius:15px;background:linear-gradient(145deg,#d9ff7220,#b6a0ff0c);color:var(--cyan);margin-bottom:14px}
-.skill-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.skill h3{font-size:16px;font-weight:600;margin:0 0 7px}
-.skill p{font-size:12px;color:var(--muted);line-height:2.35;margin:0}
-.focus-note{display:flex;align-items:center;gap:13px;margin-top:17px;padding:15px 18px;border:1px solid #b6a0ff25;border-radius:17px;background:#b6a0ff08;color:#c8c5d0;font-size:12px;line-height:2.2}
-.focus-note i{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px #b6a0ffa0}
-@media(max-width:900px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.skills{grid-template-columns:1fr}.skill{min-height:0}}
-
-
-.vision-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:1.05fr .95fr;gap:35px;padding:clamp(24px,5vw,52px);border:1px solid #d9ff7238;border-radius:28px;background:radial-gradient(ellipse at 5% 5%,#d9ff7220,transparent 42%),radial-gradient(ellipse at 100% 100%,#b6a0ff13,transparent 38%),linear-gradient(145deg,#ffffff0b,#ffffff02);box-shadow:0 24px 80px #0003}
-.vision-panel:before{content:"";position:absolute;width:260px;height:260px;border:1px solid #ffffff0c;border-radius:50%;right:42%;top:-190px;box-shadow:0 0 0 25px #ffffff05,0 0 0 50px #ffffff03;pointer-events:none}
-.vision-main{position:relative;z-index:1;align-self:center}
-.vision-kicker{font:700 10px var(--latin);letter-spacing:2px;color:var(--cyan)}
-.vision-main h3{font-size:clamp(27px,4vw,43px);line-height:2.05;margin:14px 0;color:#f3efff}
-.vision-main h3 em{font-family:var(--nast);font-style:normal;color:var(--gold);font-weight:500}
-.vision-main p{max-width:520px;color:#bbb8c7;font-size:13px;line-height:2.7;margin:0}
-.vision-points{display:grid;gap:10px;align-content:center}
-.vision-points article{display:flex;gap:16px;align-items:flex-start;padding:16px 17px;border:1px solid #ffffff12;border-radius:18px;background:#08091066;transition:transform .25s,border-color .25s}
-.vision-points article:hover{transform:translateX(-4px);border-color:#b6a0ff55}
-.vision-points article>span{font:700 17px var(--latin);color:var(--cyan);padding-top:2px}
-.vision-points h4{font-size:14px;font-weight:600;margin:0 0 3px}
-.vision-points p{font-size:11px;color:var(--muted);line-height:2.2;margin:0}
-.vision-foot{grid-column:1/-1;display:flex;align-items:center;gap:12px;margin-top:5px;color:#aaa4bd;font:600 9px var(--latin);letter-spacing:1.7px}
-.vision-line{width:36px;height:1px;background:linear-gradient(90deg,var(--violet),var(--cyan))}
-@media(max-width:760px){.vision-panel{grid-template-columns:1fr;gap:20px}.vision-main h3{font-size:31px}.vision-foot{margin-top:0}}
-
-
-.beyond-section{padding-top:24px}
-.beyond-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.beyond-card{position:relative;min-height:205px;overflow:hidden;padding:25px 23px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#ffffff0a,#ffffff02);transition:transform .3s,border-color .3s,background .3s}
-.beyond-card:before{content:"";position:absolute;width:145px;height:145px;left:-80px;bottom:-95px;border-radius:50%;background:var(--beyond-glow,#d9ff72);filter:blur(48px);opacity:.18;transition:opacity .3s}
-.beyond-card:hover{transform:translateY(-5px);border-color:#b6a0ff5c;background:linear-gradient(145deg,#b6a0ff0b,#ffffff03)}
-.beyond-card:hover:before{opacity:.36}
-.beyond-index{display:block;margin-bottom:23px;color:var(--cyan);font:700 11px var(--latin);letter-spacing:2px}
-.beyond-card h3{position:relative;margin:0 0 9px;font-size:17px;font-weight:600}
-.beyond-card p{position:relative;margin:0;color:var(--muted);font-size:12px;line-height:2.5}
-.beyond-note{display:flex;align-items:center;gap:17px;margin-top:15px;padding:20px 23px;border:1px solid #d9ff7230;border-radius:19px;background:linear-gradient(100deg,#d9ff720d,#b6a0ff08);color:#d9d4e5;font-size:13px;line-height:2.4}
-.beyond-note span{flex:0 0 3px;align-self:stretch;border-radius:5px;background:linear-gradient(var(--violet),var(--cyan))}
-@media(max-width:760px){.beyond-grid{grid-template-columns:1fr}.beyond-card{min-height:0;padding:21px}.beyond-index{margin-bottom:14px}.beyond-note{font-size:12px;padding:16px}}
-
-
-.journey-timeline{position:relative;display:grid;gap:0;max-width:940px;margin:0 auto}
-.journey-timeline:before{content:"";position:absolute;right:25px;top:18px;bottom:28px;width:1px;background:linear-gradient(to bottom,var(--violet),#b6a0ff66,transparent)}
-.journey-item{position:relative;display:grid;grid-template-columns:52px 1fr;gap:20px;padding:0 0 25px}
-.journey-marker{position:relative;z-index:1;width:52px;height:52px;display:grid;place-items:center;border:1px solid #d9ff7255;border-radius:17px;background:linear-gradient(145deg,#17142a,#0b101d);color:var(--cyan);font:700 13px var(--body);box-shadow:0 0 25px #d9ff7212}
-.journey-content{padding:19px 22px;border:1px solid var(--line);border-radius:19px;background:linear-gradient(135deg,#ffffff09,#ffffff02);transition:border-color .25s,transform .25s}
-.journey-item:hover .journey-content{transform:translateX(-4px);border-color:#b6a0ff55}
-.journey-content small{display:block;margin-bottom:5px;color:var(--cyan);font:600 9px var(--latin);letter-spacing:1.5px}
-.journey-content h3{margin:0 0 5px;font-size:16px;font-weight:600}
-.journey-content p{margin:0;color:var(--muted);font-size:12px;line-height:2.45}
-.journey-caption{max-width:940px;margin:0 auto;padding:13px 17px;border-right:2px solid var(--gold);color:#aaa6b7;font-size:11px;line-height:2.3;background:#ffffff04;border-radius:0 12px 12px 0}
-@media(max-width:560px){.journey-timeline:before{right:19px}.journey-item{grid-template-columns:40px 1fr;gap:13px;padding-bottom:17px}.journey-marker{width:40px;height:40px;border-radius:13px;font-size:10px}.journey-content{padding:16px}.journey-content h3{font-size:14px}.journey-content p{font-size:11px}}
-
 </style>
-<script src="/site-protection.js" defer></script>
-<link rel="stylesheet" href="/share-page.css?v=3">
-<script src="/share-page.js?v=2" defer></script>
-</head>
+
 <body>
-<div class="wrap">
-<header class="top">
-<a class="brand" href="./"><span class="mark" aria-label="لوگوی علی شمس"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span>علی شمس</span></a>
-<nav class="links" aria-label="ناوبری اصلی"><a href="./">صفحه اصلی</a><a href="portfolio.html">نمونه‌کارها</a><a href="videos.html">ویدئوها</a><a href="./#services">خدمات</a></nav>
-</header>
-</div>
+<header class="topbar"></header>
 <main>
-<section class="hero">
-<div class="wrap">
-<div class="crumb"><a href="./">صفحه اصلی</a> / درباره من</div>
-<div class="hero-grid">
-<div>
-<span class="eyebrow">ABOUT THE CREATOR</span>
-<h1>علی شمس‌الدینی؛<br><span class="accent">شناخته‌شده با نام علی شمس</span></h1>
-<p class="hero-copy">من علی شمس (Ali Shams) هستم؛ با نام کامل علی شمس‌الدینی (Ali Shamsodini)، توسعه‌دهنده نرم‌افزار و اپلیکیشن اندروید، برنامه‌نویس، طراح وب و گرافیک و سازنده محصولات دیجیتال.</p>
-<p class="hero-copy">فعالیت حرفه‌ای من در پیوند میان فناوری، طراحی و تولید محتوای دیجیتال شکل گرفته است؛ از توسعه وب‌سایت و ابزارهای آنلاین تا طراحی گرافیک، موشن‌گرافیک و تولید ویدئو.</p>
-<div class="actions"><a class="btn primary" href="portfolio.html">مشاهده پروژه‌ها <span aria-hidden="true">↗</span></a><a class="btn" href="./#contact">گفت‌وگو درباره همکاری</a></div>
-</div>
-<div class="portrait-wrap"><div class="portrait-glow"></div><div class="portrait"><img src="/assets/images/ali-shams-portrait.jpg" alt="پرتره علی شمس‌الدینی، شناخته‌شده با نام علی شمس" fetchpriority="high" decoding="async"><div class="portrait-caption"><span>علی شمس</span><span>DIGITAL CREATOR</span></div></div></div>
-</div>
-</div>
+<section class="about-hero">
+ <div class="about-wrap">
+  <div class="breadcrumb"><a href="/">صفحه اصلی</a> <span aria-hidden="true">/</span> درباره من</div>
+  <div class="hero-grid">
+   <div class="hero-copy">
+    <span class="kicker">روایت یک مسیر مستقل در دنیای دیجیتال</span>
+    <h1 class="hero-title">علی شمس‌الدینی <span>علی شمس</span></h1>
+    <p class="hero-description">من علی شمس هستم؛ توسعه‌دهنده نرم‌افزار و اپلیکیشن اندروید، برنامه‌نویس، طراح وب و گرافیک و سازنده محصولات دیجیتال.</p>
+    <p class="hero-description">مسیر حرفه‌ای من در پیوند میان فناوری، طراحی و تولید محتوای دیجیتال شکل گرفته است؛ از ساخت وب‌سایت و ابزارهای آنلاین تا توسعه اپلیکیشن، طراحی هویت بصری و تولید ویدئو.</p>
+    <div class="hero-actions"><a class="action-link primary" href="/portfolio.html">تماشای پروژه‌ها <span class="arrow" aria-hidden="true">↗</span></a><a class="action-link" href="/#contact">گفت‌وگو درباره همکاری</a></div>
+   </div>
+   <div class="portrait-stage">
+    <div class="portrait-frame"><img src="/assets/images/ali-shams-portrait.jpg" alt="پرتره علی شمس‌الدینی، شناخته‌شده با نام علی شمس" fetchpriority="high" decoding="async"></div>
+    <div class="portrait-tag"><i aria-hidden="true"></i><span>ایده‌پردازی تا اجرای دیجیتال</span></div>
+    <div class="portrait-caption">بنیان‌گذار استودیو دیجیتال علی شمس</div>
+   </div>
+  </div>
+ </div>
 </section>
+
 <section class="section">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">ABOUT ALI SHAMS</span><h2>مسیر من در دنیای فناوری و طراحی</h2><p class="lead">علاقه‌ای که از کودکی آغاز شد، به‌تدریج به مسیر یادگیری، تجربه عملی و ساخت محصولات دیجیتال تبدیل شد.</p></div>
-<div class="story-grid">
-<article class="story-card reveal"><p>علاقه من به کامپیوتر و فناوری از سال‌های کودکی شکل گرفت و به‌مرور با یادگیری، تمرین و تجربه عملی به مسیر حرفه‌ای امروز من تبدیل شد.</p><p>مسیر یادگیری‌ام ترکیبی از آموزش‌های کلاسی، دوره‌های تخصصی، مطالعه و تمرین مستقل، ویدئوهای آموزشی و تجربه عملی در پروژه‌ها بوده است. برای من یادگیری زمانی ارزشمند می‌شود که بتوانم دانسته‌ها را به یک محصول یا راهکار واقعی تبدیل کنم.</p><p>در انتخاب زبان‌ها و ابزارهای برنامه‌نویسی، نیاز هر پروژه را در نظر می‌گیرم و برای هر مسئله، ابزار و روش مناسب را انتخاب می‌کنم؛ تصمیم‌گیری و مسئولیت نتیجه نهایی بر عهده خودم است.</p></article>
-<aside class="story-card quote-card reveal"><span class="quote-mark">“</span><blockquote>ممکن است اشتباه کنم، اما تلاش را متوقف نمی‌کنم؛ مهم این است که از اشتباه درس بگیرم، مسیر را اصلاح کنم و دوباره برای رسیدن به هدف تلاش کنم.</blockquote><small>نگرش من به یادگیری و پیشرفت</small></aside>
-</div>
-</div>
+ <div class="about-wrap">
+  <div class="section-heading reveal"><span class="kicker">درباره من</span><h2>از کنجکاوی تا خلق محصول</h2><p>علاقه‌ای که از سال‌های کودکی به کامپیوتر و فناوری شکل گرفت، به‌تدریج به مسیر یادگیری، تجربه عملی و ساخت محصولات دیجیتال تبدیل شد.</p></div>
+  <div class="story-layout">
+   <article class="story-main reveal">
+    <p>علاقه من به کامپیوتر و فناوری از سال‌های کودکی شکل گرفت و با گذشت زمان، از یک علاقه شخصی به مسیری جدی برای یادگیری و ساختن تبدیل شد. آموزش، تمرین و تجربه پروژه‌های واقعی، بخش‌های جدانشدنی این مسیر بوده‌اند.</p>
+    <p>یادگیری‌ام را از راه‌های مختلف دنبال کرده‌ام؛ از آموزش‌های کلاسی و دوره‌های تخصصی گرفته تا مطالعه مستقل، منابع آنلاین و آزمودن ایده‌ها در عمل. برای من، دانسته‌ها زمانی ارزشمندند که بتوانند به یک محصول یا راهکار واقعی تبدیل شوند.</p>
+    <p>در انتخاب زبان برنامه‌نویسی، ابزار طراحی و روش اجرا، نیاز هر پروژه را در نظر می‌گیرم. هدفم صرفاً ساختن یک خروجی ظاهری نیست؛ می‌خواهم نتیجه نهایی درست کار کند، قابل استفاده باشد و مسئله‌ای واقعی را حل کند.</p>
+   </article>
+   <aside class="story-aside reveal"><span class="quote-symbol" aria-hidden="true">“</span><blockquote>اشتباه بخشی از مسیر یادگیری است؛ مهم این است که از آن درس بگیرم، مسیر را اصلاح کنم و ساختن را ادامه بدهم.</blockquote><small>نگاه من به یادگیری و پیشرفت</small></aside>
+  </div>
+ </div>
 </section>
 
-<section class="section" style="padding-top:10px">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">THE JOURNEY</span><h2>روایت مسیر من</h2><p class="lead">این مسیر را می‌توان در چند ایستگاه دید؛ از شکل‌گیری علاقه تا ساختن پروژه‌هایی که امروز بخشی از تجربه و نگاه من هستند.</p></div>
-<div class="journey-timeline">
-<article class="journey-item reveal"><span class="journey-marker">۰۱</span><div class="journey-content"><small>LEARNING BY BUILDING</small><h3>یادگیری از مسیرهای گوناگون</h3><p>آموزش کلاسی و دوره‌های تخصصی را در کنار خودآموزی، منابع آنلاین و تمرین عملی پیش بردم تا آموخته‌ها را در پروژه‌های واقعی به کار بگیرم.</p></div></article>
-<article class="journey-item reveal"><span class="journey-marker">۰۲</span><div class="journey-content"><small>INDEPENDENT CREATION</small><h3>توسعه محصولات مستقل</h3><p>امروز به‌صورت مستقل روی طراحی و توسعه وب‌سایت‌ها، اپلیکیشن‌ها، ابزارهای دیجیتال و تولیدات گرافیکی و ویدئویی کار می‌کنم.</p></div></article>
-</div>
-</div>
+<section class="section compact">
+ <div class="about-wrap">
+  <div class="section-heading reveal"><span class="kicker">مسیر شکل‌گیری تجربه</span><h2>هر تجربه، نقطه شروعی تازه</h2><p>این مسیر با یادگیری مداوم آغاز شد و امروز در قالب فعالیت مستقل، توسعه محصولات و اجرای پروژه‌های دیجیتال ادامه دارد.</p></div>
+  <div class="journey">
+   <article class="journey-item reveal"><small>یادگیری و تجربه‌اندوزی</small><h3>ساختن در کنار آموختن</h3><p>آموزش‌های تخصصی را در کنار خودآموزی، مطالعه منابع آنلاین و تمرین عملی پیش بردم تا آموخته‌ها را در پروژه‌های واقعی به کار بگیرم.</p></article>
+   <article class="journey-item reveal"><small>فعالیت و تولید مستقل</small><h3>تبدیل ایده به محصول</h3><p>امروز به‌صورت مستقل روی طراحی و توسعه وب‌سایت‌ها، اپلیکیشن‌ها، ابزارهای دیجیتال و تولیدات گرافیکی و ویدئویی کار می‌کنم.</p></article>
+  </div>
+ </div>
 </section>
 
-<section class="section" style="padding-top:12px">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">EDUCATION & LEARNING</span><h2>تحصیلات و مسیر یادگیری</h2><p class="lead">در کنار تجربه عملی در حوزه فناوری، مسیر دانشگاهی و آموزش‌های تکمیلی را نیز دنبال کرده‌ام.</p></div>
-<div class="steps">
-<article class="step reveal"><span class="step-no">01</span><h3>تحصیلات دانشگاهی</h3><p>تحصیل در رشته حسابداری، مقطع کارشناسی، دانشگاه آزاد اسلامی واحد شیراز؛ در کنار علاقه و فعالیت مستمر در حوزه فناوری.</p></article>
-<article class="step reveal"><span class="step-no">02</span><h3>آموزش‌های تخصصی</h3><p>گذراندن دوره‌ها و آموزش‌های مرتبط با برنامه‌نویسی، ICDL، توسعه اپلیکیشن، نرم‌افزار و خدمات تخصصی فناوری.</p></article>
-<article class="step reveal"><span class="step-no">03</span><h3>طراحی و مهارت‌های تکمیلی</h3><p>یادگیری و آموزش در زمینه طراحی گرافیک، تولید محتوای بصری و زبان انگلیسی، همراه با خودآموزی و تمرین.</p></article>
-</div>
-</div>
+<section class="section">
+ <div class="about-wrap education-layout">
+  <div class="education-intro reveal"><span class="kicker">تحصیلات و یادگیری</span><h2>دانش، تمرین و تجربه در کنار هم</h2><p>در کنار تجربه عملی در حوزه فناوری، مسیر دانشگاهی و آموزش‌های تکمیلی را نیز دنبال کرده‌ام. باور دارم یادگیری حرفه‌ای با پایان یک دوره متوقف نمی‌شود.</p></div>
+  <div class="education-list">
+   <article class="education-row reveal"><span class="education-icon"><img src="https://img.icons8.com/ios/100/d9ff72/graduation-cap.png" alt=""></span><div><h3>تحصیلات دانشگاهی</h3><p>دانشجوی رشته حسابداری در مقطع کارشناسی، دانشگاه آزاد اسلامی واحد شیراز؛ در کنار علاقه و فعالیت مستمر در حوزه فناوری.</p></div></article>
+   <article class="education-row reveal"><span class="education-icon"><img src="https://img.icons8.com/ios/100/d9ff72/certificate.png" alt=""></span><div><h3>آموزش‌های تخصصی</h3><p>دوره‌ها و آموزش‌های مرتبط با برنامه‌نویسی، مهارت‌های رایانه‌ای، توسعه اپلیکیشن، نرم‌افزار و خدمات تخصصی فناوری.</p></div></article>
+   <article class="education-row reveal"><span class="education-icon"><img src="https://img.icons8.com/ios/100/d9ff72/idea.png" alt=""></span><div><h3>مهارت‌های تکمیلی</h3><p>یادگیری طراحی گرافیک، تولید محتوای بصری و زبان انگلیسی، همراه با مطالعه مستقل و تمرین مستمر.</p></div></article>
+  </div>
+ </div>
 </section>
 
-<section class="section" style="padding-top:12px">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">MY APPROACH</span><h2>هر پروژه، یک مسیر روشن</h2><p class="lead">برای رسیدن به خروجی قابل اتکا، کار را به سه مرحله ساده و شفاف تقسیم می‌کنم.</p></div>
-<div class="steps">
-<article class="step reveal"><span class="step-no">01</span><h3>شناخت و تعریف مسئله</h3><p>هدف، مخاطب، نیازهای اصلی و محدوده پروژه را مشخص می‌کنم تا مسیر اجرا از ابتدا روشن باشد.</p></article>
-<article class="step reveal"><span class="step-no">02</span><h3>طراحی با هدف مشخص</h3><p>ساختار و ظاهر را متناسب با کاربرد می‌سازم؛ زیبایی باید در خدمت تجربه بهتر و استفاده آسان‌تر باشد.</p></article>
-<article class="step reveal"><span class="step-no">03</span><h3>اجرا و بازبینی</h3><p>خروجی را پیاده‌سازی می‌کنم و بخش‌های مهم را از نظر عملکرد، جزئیات و سازگاری بررسی می‌کنم.</p></article>
-</div>
-</div>
-</section>
-<section class="section" style="padding-top:12px">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">WHAT MATTERS TO ME</span><h2>سه اصل در کار من</h2></div>
-<div class="principles">
-<article class="principle reveal"><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.5 18.7 12l8.8-2.1-5.1 7.4 6.1 6.2-9-.4L16 31l-3.5-7.9-9 .4 6.1-6.2-5.1-7.4 8.8 2.1L16 3.5Z"/><path d="m16 11 1.5 4.1 4.2.9-3.6 2.3.3 4.3-2.4-3.5-4.1 1.4 2.5-3.5-2.5-3.5 4.1 1.4L16 11Z" opacity=".55"/></svg></span><h3>خلاقیت هدفمند</h3><p>ایده و طراحی باید هویت داشته باشند و در عین حال به هدف اصلی پروژه کمک کنند.</p></article>
-<article class="principle reveal"><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11.5"/><circle cx="16" cy="16" r="6.5"/><circle cx="16" cy="16" r="1.7"/><path d="M16 2v4M16 26v4M2 16h4M26 16h4"/></svg></span><h3>دقت در اجرا</h3><p>جزئیات فنی و بصری بخشی از کیفیت محصول‌اند؛ نه مرحله‌ای که بتوان از آن چشم‌پوشی کرد.</p></article>
-<article class="principle reveal"><span class="principle-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="5" y="4" width="22" height="24" rx="4"/><path d="M10 10h12M10 15h5M10 21l3.5 3.5L22 16"/><path d="M19 16h3v3"/></svg></span><h3>کاربردپذیری</h3><p>تجربه خوب باید روشن، قابل فهم و در دستگاه‌های مختلف قابل استفاده باشد.</p></article>
-</div>
-</div>
+<section class="section compact">
+ <div class="about-wrap">
+  <div class="section-heading reveal"><span class="kicker">رویکرد کاری</span><h2>فکرشده، هدفمند و قابل اتکا</h2><p>هر پروژه را با شناخت مسئله آغاز می‌کنم و تا رسیدن به خروجی کاربردی، مسیر طراحی و اجرا را با دقت دنبال می‌کنم.</p></div>
+  <div class="approach-band">
+   <article class="approach-item reveal"><span class="approach-icon"><img src="https://img.icons8.com/ios/100/d9ff72/search--v1.png" alt=""></span><h3>شناخت دقیق نیاز</h3><p>هدف، مخاطب، محدودیت‌ها و محدوده پروژه را مشخص می‌کنم تا مسیر اجرا از ابتدا روشن باشد.</p></article>
+   <article class="approach-item reveal"><span class="approach-icon"><img src="https://img.icons8.com/ios/100/d9ff72/compass.png" alt=""></span><h3>طراحی متناسب با هدف</h3><p>ساختار و ظاهر را بر اساس کاربرد می‌سازم؛ زیبایی باید به تجربه بهتر و استفاده آسان‌تر کمک کند.</p></article>
+   <article class="approach-item reveal"><span class="approach-icon"><img src="https://img.icons8.com/ios/100/d9ff72/checked--v1.png" alt=""></span><h3>اجرا و بازبینی</h3><p>خروجی را پیاده‌سازی می‌کنم و عملکرد، جزئیات و سازگاری آن را با دقت بررسی می‌کنم.</p></article>
+  </div>
+ </div>
 </section>
 
-<section class="section" style="padding-top:12px">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">AREAS OF FOCUS</span><h2>حوزه‌هایی که روی آن‌ها کار می‌کنم</h2><p class="lead">تمرکز من روی پیوند دادن طراحی، فناوری و محتواست؛ مهارت‌هایی که در کنار هم به شکل‌گیری و توسعه یک تجربه دیجیتال کمک می‌کنند.</p></div>
-<div class="skills">
-<article class="skill reveal" style="--skill-glow:#d9ff72"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="m12 8-7 8 7 8M20 8l7 8-7 8M18 5l-4 22"/></svg></span><h3>برنامه‌نویسی و توسعه نرم‌افزار</h3><p>توسعه راهکارهای نرم‌افزاری و انتخاب زبان‌ها و فناوری‌ها متناسب با نیاز هر پروژه.</p></article>
-<article class="skill reveal" style="--skill-glow:#b6a0ff"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="3" width="16" height="26" rx="3"/><path d="M13 7h6M14 25h4"/></svg></span><h3>توسعه اپلیکیشن اندروید</h3><p>طراحی و ساخت اپلیکیشن‌های اندرویدی و محصولات نرم‌افزاری کاربردی.</p></article>
-<article class="skill reveal" style="--skill-glow:#ff8e75"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="3.5" y="5" width="25" height="18" rx="3"/><path d="M11 27h10M16 23v4M9 11h14M9 16h8"/></svg></span><h3>طراحی و توسعه وب</h3><p>طراحی و پیاده‌سازی وب‌سایت‌ها و ابزارهای آنلاین با توجه به ساختار، ظاهر و تجربه کاربری.</p></article>
-<article class="skill reveal" style="--skill-glow:#d9ff72"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 7h22v18H5z"/><circle cx="12" cy="13" r="2"/><path d="m7 22 7-6 4 4 3-3 4 5"/></svg></span><h3>طراحی گرافیک و هویت بصری</h3><p>طراحی لوگو، تصاویر تبلیغاتی و عناصر گرافیکی متناسب با هویت هر پروژه.</p></article>
-<article class="skill reveal" style="--skill-glow:#b6a0ff"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="6" width="24" height="20" rx="3"/><path d="m13 11 8 5-8 5z"/></svg></span><h3>تدوین و تولید محتوای ویدئویی</h3><p>تدوین ویدئو، طراحی تیزرهای تبلیغاتی و تولید موشن‌گرافیک.</p></article>
-<article class="skill reveal" style="--skill-glow:#ff8e75"><span class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="4" y="5" width="24" height="22" rx="3"/><path d="M9 11h14M9 16h7M9 21h10"/></svg></span><h3>خدمات نرم‌افزاری و فنی</h3><p>ارائه خدمات نرم‌افزاری و عیب‌یابی در حوزه رایانه و تلفن همراه.</p></article>
-</div>
-<div class="focus-note reveal"><i aria-hidden="true"></i><span>در هر پروژه، ابزار و روش اجرا را بر اساس مسئله، نیازهای اجرایی و خروجی موردنیاز انتخاب می‌کنم.</span></div>
-</div>
-</section>
-<section class="section" style="padding-top:12px">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">SELECTED WORK</span><h2>بخشی از دنیای پروژه‌های من</h2><p class="lead">برای شناخت بهتر سبک و حوزه فعالیت من، می‌توانی پروژه‌های زیر را ببینی و نسخه زنده هرکدام را بررسی کنی.</p></div>
-<div class="projects">
-<a class="project reveal" href="https://infoiranma.ir/" target="_blank" rel="noopener noreferrer"><span><strong>ایران‌ما</strong><small>وب‌سایت محتوایی و پروژه تاریخ ایران</small></span><b>↗</b></a>
-<a class="project reveal" href="https://www.instagram.com/infoiranma" target="_blank" rel="noopener noreferrer"><span><strong>اینستاگرام ایران‌ما</strong><small>محتوا، تبلیغات و مدیریت صفحه</small></span><b>↗</b></a>
-<a class="project reveal" href="https://theslyapex.github.io/Apex-video-compressor/" target="_blank" rel="noopener noreferrer"><span><strong>Apex Video Compressor</strong><small>ابزار آنلاین فشرده‌سازی ویدئو</small></span><b>↗</b></a>
-<a class="project reveal" href="https://theslyapex.github.io/Nova-image-lab/" target="_blank" rel="noopener noreferrer"><span><strong>Nova Image Lab</strong><small>ابزار تصویری آنلاین</small></span><b>↗</b></a>
-<a class="project reveal" href="https://theslyapex.github.io/Abzarino/" target="_blank" rel="noopener noreferrer"><span><strong>Abzarino</strong><small>مجموعه ابزارهای کاربردی</small></span><b>↗</b></a>
-<a class="project reveal" href="https://theslyapex.github.io/SHIRAZEH/" target="_blank" rel="noopener noreferrer"><span><strong>SHIRAZEH</strong><small>رزومه‌ساز آنلاین</small></span><b>↗</b></a>
-<a class="project reveal" href="https://alishams.ir/" target="_blank" rel="noopener noreferrer"><span><strong>Alishams Digital Studio</strong><small>وب‌سایت رسمی و استودیو دیجیتال علی شمس</small></span><b>↗</b></a>
-<article class="project reveal"><span><strong>HomaGram</strong><small>پروژه مستقل دیجیتال</small></span><b>✦</b></article>
-<article class="project reveal"><span><strong>سخت‌افزار شناس</strong><small>محصول نرم‌افزاری در حوزه شناخت و بررسی سخت‌افزار</small></span><b>✦</b></article>
-<a class="project reveal" href="videos.html"><span><strong>نمونه‌کارهای ویدئویی</strong><small>موشن‌گرافیک، ریلز و تیزرهای تبلیغاتی</small></span><b>▶</b></a>
-</div>
-<p class="journey-caption reveal">بخشی از پروژه‌های سفارشی به‌دلیل توافق‌های قراردادی و محرمانگی، با نام استودیو یا به‌عنوان نمونه‌کار عمومی منتشر نمی‌شوند.</p>
-<div class="actions project-actions reveal"><a class="btn primary" href="portfolio.html">دیدن همه نمونه‌کارها ↗</a><a class="btn" href="videos.html">تماشای ویدئوها ▶</a></div>
-</div>
+<section class="section compact">
+ <div class="about-wrap">
+  <div class="section-heading reveal"><span class="kicker">اصول حرفه‌ای</span><h2>چیزهایی که در کار برایم اهمیت دارند</h2></div>
+  <div class="values-strip">
+   <article class="value-item reveal"><span class="value-icon"><img src="https://img.icons8.com/ios/100/d9ff72/creative-commons.png" alt=""></span><div><h3>خلاقیت هدفمند</h3><p>ایده و طراحی باید هویت داشته باشند و به هدف اصلی پروژه کمک کنند.</p></div></article>
+   <article class="value-item reveal"><span class="value-icon"><img src="https://img.icons8.com/ios/100/d9ff72/precision.png" alt=""></span><div><h3>دقت در جزئیات</h3><p>کیفیت فنی و بصری، هر دو در تجربه نهایی محصول نقش دارند.</p></div></article>
+   <article class="value-item reveal"><span class="value-icon"><img src="https://img.icons8.com/ios/100/d9ff72/easy.png" alt=""></span><div><h3>کاربردپذیری</h3><p>یک تجربه خوب باید روشن، قابل فهم و در دستگاه‌های مختلف قابل استفاده باشد.</p></div></article>
+  </div>
+ </div>
 </section>
 
-
-<section class="section beyond-section">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">BEYOND THE PROJECTS</span><h2>فراتر از پروژه‌ها</h2><p class="lead">پشت هر خروجی، نوعی نگاه و شیوه فکر کردن قرار دارد؛ چیزهایی که مسیر ساختن را معنا می‌دهند و به آن جهت می‌بخشند.</p></div>
-<div class="beyond-grid">
-<article class="beyond-card reveal" style="--beyond-glow:#b6a0ff"><span class="beyond-index">01 / PERSONALITY</span><h3>هدفمندی و پشتکار</h3><p>خودم را فردی هدفمند می‌دانم که در برابر دشواری‌ها تلاش را کنار نمی‌گذارد و سعی می‌کند از اشتباهات برای اصلاح مسیر استفاده کند.</p></article>
-<article class="beyond-card reveal" style="--beyond-glow:#d9ff72"><span class="beyond-index">02 / THINKING</span><h3>خلاقیت و تحلیل‌گری</h3><p>کنجکاوی، بررسی راه‌های مختلف و پذیرش ریسک در موقعیت مناسب، بخشی از شیوه فکر کردن و مواجهه من با مسائل است.</p></article>
-<article class="beyond-card reveal" style="--beyond-glow:#ff8e75"><span class="beyond-index">03 / INTERESTS</span><h3>علایق فراتر از کار</h3><p>فناوری، برنامه‌نویسی و طراحی حرفه‌ای از علاقه‌های جدی من هستند. تماشای فیلم و سریال نیز از سرگرمی‌های مورد علاقه‌ام است.</p></article>
-</div>
-<div class="beyond-note reveal"><span aria-hidden="true"></span><div>برای من، بهترین نتیجه زمانی شکل می‌گیرد که <strong>ایده، اجرا و کاربرد</strong> در یک مسیر روشن کنار هم قرار بگیرند.</div></div>
-</div>
+<section class="section">
+ <div class="about-wrap">
+  <div class="section-heading reveal"><span class="kicker">حوزه‌های فعالیت</span><h2>جایی که طراحی و فناوری به هم می‌رسند</h2><p>تمرکز من روی پیوند دادن طراحی، فناوری و محتواست؛ مهارت‌هایی که در کنار هم به شکل‌گیری یک تجربه دیجیتال کامل کمک می‌کنند.</p></div>
+  <div class="expertise-list">
+   <article class="expertise-row reveal"><span class="expertise-icon"><img src="https://img.icons8.com/ios/100/d9ff72/code.png" alt=""></span><h3>برنامه‌نویسی و توسعه نرم‌افزار</h3><p>توسعه راهکارهای نرم‌افزاری و انتخاب زبان‌ها و فناوری‌ها متناسب با نیاز هر پروژه.</p></article>
+   <article class="expertise-row reveal"><span class="expertise-icon"><img src="https://img.icons8.com/ios/100/d9ff72/android.png" alt=""></span><h3>توسعه اپلیکیشن اندروید</h3><p>طراحی و ساخت اپلیکیشن‌های اندرویدی و محصولات نرم‌افزاری کاربردی.</p></article>
+   <article class="expertise-row reveal"><span class="expertise-icon"><img src="https://img.icons8.com/ios/100/d9ff72/web.png" alt=""></span><h3>طراحی و توسعه وب</h3><p>طراحی و پیاده‌سازی وب‌سایت‌ها و ابزارهای آنلاین با توجه به ساختار و تجربه کاربری.</p></article>
+   <article class="expertise-row reveal"><span class="expertise-icon"><img src="https://img.icons8.com/ios/100/d9ff72/paint-palette.png" alt=""></span><h3>طراحی گرافیک و هویت بصری</h3><p>طراحی لوگو، تصاویر تبلیغاتی و عناصر گرافیکی متناسب با هویت هر پروژه.</p></article>
+   <article class="expertise-row reveal"><span class="expertise-icon"><img src="https://img.icons8.com/ios/100/d9ff72/video.png" alt=""></span><h3>تدوین و تولید محتوای ویدئویی</h3><p>تدوین ویدئو، طراحی تیزرهای تبلیغاتی و تولید موشن‌گرافیک.</p></article>
+   <article class="expertise-row reveal"><span class="expertise-icon"><img src="https://img.icons8.com/ios/100/d9ff72/laptop.png" alt=""></span><h3>خدمات نرم‌افزاری و فنی</h3><p>ارائه خدمات نرم‌افزاری و عیب‌یابی در حوزه رایانه و تلفن همراه.</p></article>
+  </div>
+ </div>
 </section>
 
-<section class="section vision-section" style="padding-top:10px">
-<div class="wrap">
-<div class="section-head reveal"><span class="eyebrow">LOOKING AHEAD</span><h2>چشم‌انداز من</h2><p class="lead">هدف آینده‌ام توسعه فعالیت‌های مستقل در فناوری و ساختن مجموعه‌ای حرفه‌ای است که بتواند محصولات نرم‌افزاری و راهکارهای دیجیتال را در مقیاس بزرگ‌تری تولید کند.</p></div>
-<div class="vision-panel reveal">
-<div class="vision-main">
-<span class="vision-kicker">THE BIGGER PICTURE</span>
-<h3>از فعالیت مستقل تا<br><em>ساخت یک مجموعه فناوری.</em></h3>
-<p>چشم‌انداز من این است که در صورت فراهم شدن منابع مالی و شرایط لازم، استودیو دیجیتال علی شمس را به یک شرکت فناوری با نیروهای متخصص و حرفه‌ای توسعه بدهم؛ مجموعه‌ای که بتواند محصولات نرم‌افزاری مستقل و راهکارهای دیجیتال را طراحی و تولید کند.</p>
-</div>
-<div class="vision-points">
-<article><span>۰۱</span><div><h4>توسعه استودیو</h4><p>گسترش فعالیت مستقل و ایجاد یک مجموعه فناوری با تیمی متخصص.</p></div></article>
-<article><span>۰۲</span><div><h4>تولید محصولات نرم‌افزاری</h4><p>طراحی و توسعه محصولات دیجیتال مستقل با کاربرد و هویت مشخص.</p></div></article>
-<article><span>۰۳</span><div><h4>فعالیت حرفه‌ای در حسابداری</h4><p>پیوند دادن تحصیلات و دانش حسابداری با مسیر فعالیت حرفه‌ای آینده.</p></div></article>
-</div>
-<div class="vision-foot"><span class="vision-line"></span><span>CREATE WITH PURPOSE · BUILD WITH CARE</span></div>
-</div>
-</div>
+<section class="section compact">
+ <div class="about-wrap">
+  <div class="section-heading reveal"><span class="kicker">پروژه‌های منتخب</span><h2>بخشی از چیزهایی که ساخته‌ام</h2><p>برای آشنایی نزدیک‌تر با سبک کار و حوزه فعالیت من، می‌توانی پروژه‌ها و محصولات زیر را بررسی کنی.</p></div>
+  <div class="project-list">
+   <a class="project-row reveal" href="https://infoiranma.ir/" target="_blank" rel="noopener noreferrer"><span><strong>ایران‌ما</strong><small>وب‌سایت محتوایی و پروژه تاریخ ایران</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="https://www.instagram.com/infoiranma" target="_blank" rel="noopener noreferrer"><span><strong>اینستاگرام ایران‌ما</strong><small>محتوا، تبلیغات و مدیریت صفحه</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="https://theslyapex.github.io/Apex-video-compressor/" target="_blank" rel="noopener noreferrer"><span><strong>Apex Video Compressor</strong><small>ابزار آنلاین فشرده‌سازی ویدئو</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="https://theslyapex.github.io/Nova-image-lab/" target="_blank" rel="noopener noreferrer"><span><strong>Nova Image Lab</strong><small>ابزار تصویری آنلاین</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="https://theslyapex.github.io/Abzarino/" target="_blank" rel="noopener noreferrer"><span><strong>ابزارینو</strong><small>مجموعه ابزارهای کاربردی آنلاین</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="https://theslyapex.github.io/SHIRAZEH/" target="_blank" rel="noopener noreferrer"><span><strong>شیرازه</strong><small>رزومه‌ساز آنلاین</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="/case-studies/baladi.html"><span><strong>بلدی؟</strong><small>بازی واژه‌محور فارسی</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="/case-studies/hardware-shenas.html"><span><strong>سخت‌افزار شناس</strong><small>محصول نرم‌افزاری برای شناخت و بررسی سخت‌افزار</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="/"><span><strong>استودیو دیجیتال علی شمس</strong><small>وب‌سایت رسمی و بستر ارائه خدمات و محصولات دیجیتال</small></span><span class="project-arrow">↗</span></a>
+   <a class="project-row reveal" href="/videos.html"><span><strong>نمونه‌کارهای ویدئویی</strong><small>موشن‌گرافیک، ویدئو و تیزرهای تبلیغاتی</small></span><span class="project-arrow">↗</span></a>
+  </div>
+  <p class="project-note reveal">برخی پروژه‌های سفارشی به‌دلیل توافق‌های قراردادی و محرمانگی، با نام استودیو یا به‌عنوان نمونه‌کار عمومی منتشر نمی‌شوند.</p>
+ </div>
 </section>
-<section class="section" style="padding-top:8px">
-<div class="wrap">
-<div class="closing reveal"><div><h2>ایده‌ای برای ساختن داری؟</h2><p>درباره نیاز و هدفت بگو تا مسیر مناسب برای شروع همکاری را بررسی کنیم.</p></div><a class="btn primary" href="./#contact">شروع گفت‌وگو <span aria-hidden="true">↗</span></a></div>
-</div>
+
+<section class="section compact">
+ <div class="about-wrap">
+  <div class="personality-panel reveal">
+   <div><span class="kicker">نگاه من به زندگی و کار</span><h2>همیشه چیزی برای یادگرفتن و ساختن وجود دارد.</h2></div>
+   <div><p>خودم را فردی هدفمند و کنجکاو می‌دانم که از تحلیل مسائل، بررسی راه‌های متفاوت و تجربه کردن ایده‌های تازه لذت می‌برد. فناوری، برنامه‌نویسی، طراحی و جهان علم از علاقه‌های جدی من هستند و تلاش می‌کنم این کنجکاوی را در کار و زندگی حفظ کنم.</p><div class="personality-tags"><span>پشتکار</span><span>تفکر تحلیلی</span><span>خلاقیت</span><span>یادگیری مداوم</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="about-wrap vision-layout">
+  <div class="vision-copy reveal"><span class="kicker">چشم‌انداز آینده</span><h2>از فعالیت مستقل تا <span>ساخت یک مجموعه فناوری</span></h2><p>هدف من توسعه استودیو دیجیتال علی شمس به مجموعه‌ای حرفه‌ای با نیروهای متخصص است؛ مجموعه‌ای که بتواند محصولات نرم‌افزاری مستقل و راهکارهای دیجیتال را با کیفیتی پایدار طراحی و تولید کند. در کنار این مسیر، می‌خواهم دانش حسابداری را نیز به تجربه حرفه‌ای و فعالیت آینده‌ام پیوند بدهم.</p></div>
+  <div class="vision-points reveal">
+   <article class="vision-point"><img src="https://img.icons8.com/ios/100/d9ff72/company.png" alt=""><div><h3>توسعه استودیو</h3><p>گسترش فعالیت مستقل و شکل‌دادن به تیمی متخصص و خلاق.</p></div></article>
+   <article class="vision-point"><img src="https://img.icons8.com/ios/100/d9ff72/software.png" alt=""><div><h3>تولید محصولات مستقل</h3><p>ساخت محصولات دیجیتال با کاربرد روشن، کیفیت فنی و هویت مشخص.</p></div></article>
+   <article class="vision-point"><img src="https://img.icons8.com/ios/100/d9ff72/accounting.png" alt=""><div><h3>توسعه مسیر حسابداری</h3><p>پیوند دادن تحصیلات دانشگاهی و دانش حسابداری با مسیر حرفه‌ای آینده.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="section compact">
+ <div class="about-wrap">
+  <div class="contact-panel reveal"><div><span class="kicker">شروع یک همکاری</span><h2>ایده‌ای برای ساختن داری؟</h2><p>از نیاز و هدفت بگو تا مسیر مناسب برای شروع همکاری را با هم بررسی کنیم.</p></div><a class="action-link primary" href="/#contact">شروع گفت‌وگو <span class="arrow" aria-hidden="true">↗</span></a></div>
+ </div>
 </section>
 </main>
-<footer class="wrap foot"><span>© <span id="year"></span> علی شمس · تمامی حقوق محفوظ است.</span><nav><a href="./">صفحه اصلی</a><a href="portfolio.html">نمونه‌کارها</a><a href="./#services">خدمات</a></nav></footer>
+<footer class="about-wrap about-footer"><span>علی شمس · تمامی حقوق محفوظ است.</span><nav><a href="/">صفحه اصلی</a><a href="/portfolio.html">نمونه‌کارها</a><a href="/videos.html">ویدئوها</a><a href="/#services">خدمات</a></nav></footer>
 <script>
-document.getElementById('year').textContent=new Date().getFullYear();
-(function(){const items=[...document.querySelectorAll('.reveal')];const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;items.forEach(el=>{const group=el.parentElement;if(group){const siblings=[...group.children].filter(node=>node.classList&&node.classList.contains('reveal'));const index=siblings.indexOf(el);if(index>0)el.style.setProperty('--reveal-delay',Math.min(index*85,340)+'ms')}});if(!('IntersectionObserver'in window)||reduced){items.forEach(el=>el.classList.add('visible'));return}const io=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');io.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px -35px 0px'});items.forEach(el=>io.observe(el))})();
+(function(){
+ const items=[...document.querySelectorAll('.reveal')];
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!('IntersectionObserver' in window)||reduce){items.forEach(el=>el.classList.add('is-visible'));return;}
+ const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.08,rootMargin:'0px 0px -30px 0px'});
+ items.forEach(el=>observer.observe(el));
+})();
 </script>
 </body>
 </html>
