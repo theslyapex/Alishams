@@ -244,7 +244,9 @@ const calcData={
  bronzeStore:{name:'پکیج برنزی طراحی وبسایت',min:7499000,max:7499000,unit:'پکیج',label:'تعداد پکیج',disabled:true},
  silverStore:{name:'پکیج نقره‌ای طراحی وبسایت',min:14399000,max:14399000,unit:'پکیج',label:'تعداد پکیج',disabled:true},
  goldStore:{name:'پکیج طلایی طراحی وبسایت',quote:true},
- ads:{name:'تبلیغات و معرفی',quote:true}
+ ads:{name:'تبلیغات و معرفی',quote:true},
+ androidGame:{name:'بازی اندروید',min:17000000,max:200000000,unit:'پروژه',label:'تعداد بازی'},
+ androidApp:{name:'اپلیکیشن اندروید',min:28000000,max:250000000,unit:'پروژه',label:'تعداد اپلیکیشن',note:'برای اپلیکیشن‌های خاص، امکان مشارکت درصدی در درآمد و کاهش هزینه توسعه با توافق جداگانه وجود دارد.'}
 };
 const calcService=document.getElementById('calcService'),calcAmount=document.getElementById('calcAmount'),calcExplanation=document.getElementById('calcExplanation'),calcOrder=document.getElementById('calcOrder');
 const pickerTrigger=document.getElementById('calcPickerTrigger'),pickerPopup=document.getElementById('calcPickerPopup'),pickerList=document.getElementById('calcPickerList'),pickerRows=document.getElementById('calcSelectedRows');
@@ -285,7 +287,7 @@ function updateCalculator(){
   let low=d.min,high=d.max,unit=d.unit;
   if(key==='consult'){low=high=2750000;unit='جلسه مشاوره';}
   if(key==='seo'){low=9000000;high=36000000;unit='ماهانه ۹ میلیون / پروژه‌ای ۳۶ میلیون';}
-  minTotal+=low*qty;maxTotal+=high*qty;notes.push(d.name+' × '+qty.toLocaleString('fa-IR'));
+  minTotal+=low*qty;maxTotal+=high*qty;notes.push(d.name+' × '+qty.toLocaleString('fa-IR'));if(d.note)notes.push(d.note);
  });
  if(!chosenCalcServices.length){calcAmount.textContent='خدمتی انتخاب نشده';calcExplanation.textContent='برای مشاهده برآورد، ابتدا یک یا چند خدمت را انتخاب کن.';calcOrder.href='index.html?openOrder=1';}
  else{
