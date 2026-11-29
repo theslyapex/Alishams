@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090a0d">
+<meta name="robots" content="noindex,follow">
+<meta name="description" content="جست‌وجو در خدمات، نمونه‌کارها، ابزارها، مقالات و تمام صفحات عمومی استودیو دیجیتال علی شمس.">
+<link rel="canonical" href="https://alishams.ir/search.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/search-engine.css?v=20261129">
+<title>جست‌وجوی سایت | علی شمس</title>
+</head>
+<body>
+<main class="search-page">
+ <div class="search-page-wrap">
+  <div class="search-page-top">
+   <span class="search-page-kicker">جست‌وجوی هوشمند استودیو</span>
+   <a class="search-back-home" href="/">بازگشت به صفحه اصلی <span aria-hidden="true">↗</span></a>
+  </div>
+  <h1>دنبال چه چیزی می‌گردی؟</h1>
+  <p class="search-page-intro">در تمام صفحات عمومی، خدمات، نمونه‌کارها، ابزارها و مقالات جست‌وجو کن.</p>
+  <form class="full-search-form" id="fullSearchForm" role="search">
+   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+   <input id="fullSearchInput" type="search" autocomplete="off" placeholder="نام خدمت، عنوان، عبارت یا کلمه کلیدی..." aria-label="عبارت جست‌وجو">
+   <button type="submit">جست‌وجو</button>
+  </form>
+  <div class="full-search-toolbar">
+   <span id="fullSearchCount" aria-live="polite">در حال آماده‌سازی جست‌وجو…</span>
+   <label class="search-sort">مرتب‌سازی
+    <select id="searchSort">
+     <option value="relevance">مرتبط‌ترین</option>
+     <option value="title">عنوان صفحه</option>
+    </select>
+   </label>
+  </div>
+  <div class="search-filters" id="searchFilters" aria-label="فیلتر نوع نتیجه">
+   <button type="button" class="active" data-filter="همه">همه نتایج</button>
+   <button type="button" data-filter="خدمات و تعرفه‌ها">خدمات و تعرفه‌ها</button>
+   <button type="button" data-filter="نمونه‌کارها">نمونه‌کارها</button>
+   <button type="button" data-filter="مقالات و آموزش">مقالات و آموزش</button>
+   <button type="button" data-filter="ابزارهای آنلاین">ابزارهای آنلاین</button>
+   <button type="button" data-filter="صفحات سایت">صفحات دیگر</button>
+  </div>
+  <section class="full-search-results" id="fullSearchResults" aria-label="نتایج جست‌وجو">
+   <div class="full-search-empty"><p>در حال بارگذاری فهرست صفحات…</p></div>
+  </section>
+ </div>
+</main>
+<script src="/assets/js/search-engine.js?v=20261129" defer></script>
+</body>
+</html>
