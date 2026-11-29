@@ -1481,8 +1481,24 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <a href="https://www.instagram.com/alishams.studio/" target="_blank" rel="noopener noreferrer">اینستاگرام استودیو</a>
 <a href="https://t.me/theslyapex" target="_blank" rel="noopener noreferrer">تلگرام</a>
 </div></div>
-</nav><div class="nav-actions"><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button><a class="account-cta" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg><span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a></div></div></header>
+</nav><div class="nav-actions"><button class="site-search-trigger" id="siteSearchOpen" type="button" aria-label="جست‌وجو در سایت" title="جست‌وجو در سایت"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><span>جست‌وجو</span></button><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button><a class="account-cta" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg><span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a></div></div></header>
 
+<div class="site-search-overlay" id="siteSearchOverlay" aria-hidden="true">
+  <section class="site-search-dialog" role="dialog" aria-modal="true" aria-labelledby="siteSearchTitle">
+    <div class="site-search-top"><div><span class="site-search-kicker">ALISHAMS DIGITAL STUDIO</span><h2 id="siteSearchTitle">دنبال چه چیزی می‌گردی؟</h2></div><button class="site-search-close" id="siteSearchClose" type="button" aria-label="بستن جست‌وجو">×</button></div>
+    <label class="site-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="siteSearchInput" type="search" placeholder="نام خدمت، مقاله، ابزار یا نمونه‌کار..." autocomplete="off"><kbd>ESC</kbd></label>
+    <div class="site-search-meta"><span id="siteSearchCount">چند پیشنهاد برای شروع</span><span>پیش‌نمایش جست‌وجو</span></div>
+    <div class="site-search-results" id="siteSearchResults" aria-live="polite">
+      <a class="site-search-result" href="pricing.html"><span class="site-search-result-icon">٪</span><span><strong>قیمت‌گذاری خدمات</strong><small>پلن‌ها، هزینه طراحی سایت و خدمات استودیو</small></span><i>↗</i></a>
+      <a class="site-search-result" href="portfolio.html"><span class="site-search-result-icon">✳</span><span><strong>نمونه‌کارهای استودیو</strong><small>پروژه‌های طراحی سایت، لوگو و محتوای دیجیتال</small></span><i>↗</i></a>
+      <a class="site-search-result" href="blog.html"><span class="site-search-result-icon">▤</span><span><strong>وبلاگ و مقالات</strong><small>مطالب آموزشی و راهنماهای کاربردی</small></span><i>↗</i></a>
+      <a class="site-search-result" href="tools.html"><span class="site-search-result-icon">⌘</span><span><strong>ابزارهای رایگان</strong><small>ابزارهای آنلاین و کاربردی استودیو</small></span><i>↗</i></a>
+      <a class="site-search-result" href="case-studies/baladi.html"><span class="site-search-result-icon">✦</span><span><strong>بازی بلدی؟</strong><small>معرفی بازی واژه‌سازی و امکانات آن</small></span><i>↗</i></a>
+      <a class="site-search-result" href="website-care.html"><span class="site-search-result-icon">⌁</span><span><strong>نگهداری و پشتیبانی سایت</strong><small>اشتراک‌های ماهانه و خدمات مراقبت سایت</small></span><i>↗</i></a>
+    </div>
+    <div class="site-search-foot"><span>برای جست‌وجوی سریع‌تر، عبارتت را تایپ کن</span><span><kbd>Ctrl</kbd> + <kbd>K</kbd></span></div>
+  </section>
+</div>
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eyebrow">استودیو دیجیتال علی شمس · ۱۴۰۵</span><h1>طراحی سایت، طراحی لوگو<br>و خدمات دیجیتال <span class="accent">با امضای <span class="signature-mark">علی شمس</span>.</span></h1><p>از موشن‌گرافیک و ویدئو تا طراحی وب و محتوای دیجیتال؛ کمک می‌کنم ایده‌ات فقط دیده نشه، بلکه در ذهن مخاطب بمونه.</p><div class="hero-actions"><a class="btn btn-primary" href="https://alishams.ir/#services">پروژه‌ات رو شروع کن <span class="arrow">↗︎</span></a><a class="btn btn-quiet" href="#work">دیدن نمونه‌کارها <span class="arrow">↓︎</span></a></div><div class="hero-meta"><div class="avatars service-avatars" aria-label="موشن‌گرافیک، طراحی وب‌سایت و ویدئوی تبلیغاتی">
 <span class="avatar-motion" aria-label="موشن‌گرافیک"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2 14.3 8l5.2-1.1-1.1 5.2 4.4 2.7-4.4 2.7 1.1 5.2-5.2-1.1L12 26l-2.3-4.4-5.2 1.1 1.1-5.2-4.4-2.7 4.4-2.7-1.1-5.2L9.7 8z" transform="translate(0 -2) scale(1 .92)"/><circle cx="12" cy="12" r="3.1"/></svg></span>
@@ -4893,6 +4909,47 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
 @media(max-width:430px){#video-showcase .video-showcase-static-art{min-height:330px;padding:15px 13px;border-radius:20px 4px 20px 4px}#video-showcase .fresh-art-stage{grid-template-columns:.9fr 1.1fr;min-height:225px}#video-showcase .fresh-art-wordmark>span{font-size:11px}#video-showcase .fresh-art-wordmark strong{font-size:47px;letter-spacing:-2px}#video-showcase .fresh-art-wordmark small{font-size:9px}#video-showcase .fresh-art-composition{min-height:210px}#video-showcase .fresh-art-vertical{font-size:8px}#video-showcase .fresh-art-top{font-size:9px}#video-showcase .fresh-art-top span:last-child{font-size:8px}#video-showcase .fresh-art-bottom{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#video-showcase .video-showcase-static-art,#video-showcase .video-showcase-static-art *{animation:none!important;transition:none!important}}
 </style>
+<style id="site-search-preview-style">
+.site-search-trigger{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:0 13px;border:1px solid #d9ff7245;border-radius:13px;background:linear-gradient(145deg,#d9ff7218,#ffffff04);color:#eaf3d7;font:600 12px Estedad,Tahoma,sans-serif;cursor:pointer;transition:.2s}
+.site-search-trigger:hover{border-color:#d9ff72;background:#d9ff7224;transform:translateY(-1px)}
+.site-search-trigger svg,.site-search-field svg{width:18px;height:18px;fill:none;stroke:#d9ff72;stroke-width:1.8;stroke-linecap:round}
+.site-search-overlay{position:fixed;inset:0;z-index:10050;display:grid;place-items:start center;padding:clamp(16px,7vh,72px) 16px 24px;background:#050609c9;backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px);opacity:0;visibility:hidden;transition:opacity .22s,visibility .22s}
+.site-search-overlay.is-open{opacity:1;visibility:visible}
+.site-search-dialog{width:min(100%,650px);max-height:min(760px,88vh);overflow:auto;border:1px solid #d9ff7240;border-radius:23px;background:radial-gradient(ellipse at 92% 0%,#d9ff7210,transparent 42%),#11141b;box-shadow:0 28px 100px #000b;padding:clamp(18px,4vw,28px);transform:translateY(12px) scale(.985);transition:transform .22s}
+.site-search-overlay.is-open .site-search-dialog{transform:translateY(0) scale(1)}
+.site-search-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:22px}
+.site-search-kicker{color:#d9ff72;font:600 9px Estedad,Tahoma,sans-serif;letter-spacing:1.5px}
+.site-search-top h2{margin:7px 0 0;color:#f4f6ef;font:700 clamp(19px,4vw,25px) Estedad,Tahoma,sans-serif}
+.site-search-close{width:36px;height:36px;flex:none;border:1px solid #ffffff20;border-radius:12px;background:#ffffff08;color:#dce2d7;font-size:25px;line-height:1;cursor:pointer}
+.site-search-field{display:flex;align-items:center;gap:12px;min-height:58px;padding:0 16px;border:1px solid #d9ff7270;border-radius:15px;background:#080b10;box-shadow:0 0 0 4px #d9ff720a}
+.site-search-field input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;font:500 13px Estedad,Tahoma,sans-serif}
+.site-search-field input::placeholder{color:#7f8981}
+.site-search-field kbd,.site-search-foot kbd{padding:3px 7px;border:1px solid #ffffff20;border-radius:6px;color:#aab3a7;background:#ffffff08;font:10px Estedad,Tahoma,sans-serif;white-space:nowrap}
+.site-search-meta,.site-search-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#88938a;font:10px Estedad,Tahoma,sans-serif}
+.site-search-meta{margin:19px 2px 10px}
+.site-search-results{display:grid;gap:7px}
+.site-search-result{display:flex;align-items:center;gap:12px;min-height:66px;padding:10px 12px;border:1px solid #ffffff0c;border-radius:13px;background:#ffffff05;color:#f0f3eb;text-decoration:none;transition:.18s}
+.site-search-result:hover,.site-search-result:focus-visible{border-color:#d9ff7260;background:#d9ff720d;outline:none}
+.site-search-result-icon{display:grid;place-items:center;width:39px;height:39px;flex:none;border:1px solid #d9ff7235;border-radius:12px;background:#d9ff720c;color:#d9ff72;font-size:19px}
+.site-search-result>span:nth-child(2){display:grid;gap:3px;min-width:0}
+.site-search-result strong{font:650 12px Estedad,Tahoma,sans-serif}
+.site-search-result small{color:#9ba59a;font:400 10px/1.8 Estedad,Tahoma,sans-serif}
+.site-search-result i{margin-right:auto;color:#d9ff72;font-style:normal}
+.site-search-empty{padding:28px 12px;text-align:center;color:#c1c9bd;font:500 12px/2 Estedad,Tahoma,sans-serif}
+.site-search-foot{margin-top:16px;padding-top:13px;border-top:1px solid #ffffff12}
+body.site-search-locked{overflow:hidden}
+@media(max-width:760px){.site-search-trigger{width:42px;height:42px;padding:0;border-radius:13px}.site-search-trigger span{display:none}.site-search-overlay{padding:12px 10px 18px;place-items:start center}.site-search-dialog{max-height:calc(100dvh - 24px);border-radius:19px;padding:17px}.site-search-field{min-height:54px}.site-search-result{min-height:62px}}
+@media(prefers-reduced-motion:reduce){.site-search-overlay,.site-search-dialog,.site-search-result,.site-search-trigger{transition:none}}
+</style>
+<script id="site-search-preview-script">
+(()=>{const overlay=document.getElementById('siteSearchOverlay'),open=document.getElementById('siteSearchOpen'),close=document.getElementById('siteSearchClose'),input=document.getElementById('siteSearchInput'),results=document.getElementById('siteSearchResults'),count=document.getElementById('siteSearchCount');if(!overlay||!open||!input||!results)return;
+const normalize=s=>(s||'').toString().toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u200c\sـ]+/g,' ').trim();
+const items=[...results.querySelectorAll('.site-search-result')].map(a=>({html:a.outerHTML,text:normalize(a.innerText)}));
+function show(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('site-search-locked');setTimeout(()=>input.focus(),80)}
+function hide(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('site-search-locked');open.focus()}
+function search(){const q=normalize(input.value);const found=q?items.filter(x=>x.text.includes(q)):items;results.innerHTML=found.length?found.map(x=>x.html).join(''):'<div class="site-search-empty">نتیجه‌ای در این پیش‌نمایش پیدا نشد.<br>عبارت دیگری را امتحان کن.</div>';count.textContent=q?found.length+' نتیجه در پیش‌نمایش':'چند پیشنهاد برای شروع'}
+open.addEventListener('click',show);close?.addEventListener('click',hide);overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});input.addEventListener('input',search);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))hide();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();show()}});})();
+</script>
 </body>
 <style id="remove-visible-legacy-order-service">
 /* Keep the native select only as the form's hidden data source; the custom picker below is the sole visible control. */
