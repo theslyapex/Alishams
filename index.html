@@ -1407,9 +1407,11 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <style id="hero-signature-desktop-scale">
 @media (min-width:761px){.hero h1 .signature-mark{font-size:.78em;}}
 </style>
+<link rel="stylesheet" href="/assets/css/search-engine.css?v=20261129">
+<script defer src="/assets/js/search-engine.js?v=20261129"></script>
 </head>
 <body>
-<header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="علی شمس"><span class="brand-mark brand-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span>علی شمس<small>Alishams DIGITAL STUDIO</small></span></a><nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
+<header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="علی شمس"><span class="brand-mark brand-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span class="brand-copy">علی شمس<small>Alishams DIGITAL STUDIO</small></span></a><nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
 <a href="#services">خدمات</a>
 <div class="nav-dropdown">
 <button class="nav-dropdown-toggle" type="button" aria-expanded="false">وبلاگ و ابزار رایگان <span aria-hidden="true">⌄</span></button>
@@ -1481,7 +1483,19 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <a href="https://www.instagram.com/alishams.studio/" target="_blank" rel="noopener noreferrer">اینستاگرام استودیو</a>
 <a href="https://t.me/theslyapex" target="_blank" rel="noopener noreferrer">تلگرام</a>
 </div></div>
-</nav><div class="nav-actions"><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button><a class="account-cta" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg><span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a></div></div></header>
+</nav><div class="nav-actions"><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button><a class="account-cta" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg><span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a><div class="home-search" id="homeSearch">
+<button class="home-search-toggle" id="homeSearchToggle" type="button" aria-label="باز کردن جست‌وجوی سایت" aria-expanded="false" aria-controls="homeSearchInput">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+</button>
+<div class="home-search-panel">
+<div class="home-search-field">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+<input id="homeSearchInput" type="search" autocomplete="off" placeholder="جست‌وجو در تمام صفحات سایت..." aria-label="جست‌وجو در سایت">
+<button class="home-search-clear" id="homeSearchClear" type="button" aria-label="پاک کردن عبارت">×</button>
+</div>
+<div class="home-search-results" id="homeSearchResults" role="listbox" hidden><div class="home-search-hint">عبارت موردنظرت را وارد کن</div></div>
+</div>
+</div></div></div></header>
 
 <main id="top">
 <section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><span class="eyebrow">استودیو دیجیتال علی شمس · ۱۴۰۵</span><h1>طراحی سایت، طراحی لوگو<br>و خدمات دیجیتال <span class="accent">با امضای <span class="signature-mark">علی شمس</span>.</span></h1><p>از موشن‌گرافیک و ویدئو تا طراحی وب و محتوای دیجیتال؛ کمک می‌کنم ایده‌ات فقط دیده نشه، بلکه در ذهن مخاطب بمونه.</p><div class="hero-actions"><a class="btn btn-primary" href="https://alishams.ir/#services">پروژه‌ات رو شروع کن <span class="arrow">↗︎</span></a><a class="btn btn-quiet" href="#work">دیدن نمونه‌کارها <span class="arrow">↓︎</span></a></div><div class="hero-meta"><div class="avatars service-avatars" aria-label="موشن‌گرافیک، طراحی وب‌سایت و ویدئوی تبلیغاتی">
