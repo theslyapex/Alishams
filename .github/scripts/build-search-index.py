@@ -50,7 +50,7 @@ for page in ROOT.rglob('*.html'):
     if EXCLUDED.search(rel) or rel.startswith('admin') or rel.startswith('automation-admin'): continue
     try:
         html=page.read_text(encoding='utf-8', errors='ignore')
-        if 'site-search.js' not in html and 'site-header.js' not in html and 'share-page.js' not in html:
+        if rel == 'index.html' and 'site-search.js' not in html and 'site-header.js' not in html and 'share-page.js' not in html:
             tag=chr(10)+'<script src="/site-search.js?v=4" defer></script>'+chr(10)
             if re.search(r'</body>', html, re.I):
                 html=re.sub(r'</body>', lambda m: tag + m.group(0), html, count=1, flags=re.I)
