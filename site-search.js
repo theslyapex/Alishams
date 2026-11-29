@@ -1,7 +1,7 @@
 (()=>{'use strict';
 if(window.__alishamsGlobalSearch)return;window.__alishamsGlobalSearch=true;
 const normalize=s=>(s||'').toString().toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u200c\sـ]+/g,' ').trim();
-const addCss=()=>{if(document.getElementById('alishamsSearchCss'))return;const l=document.createElement('link');l.id='alishamsSearchCss';l.rel='stylesheet';l.href='/site-search.css?v=1';document.head.appendChild(l)};
+const addCss=()=>{if(document.getElementById('alishamsSearchCss'))return;const l=document.createElement('link');l.id='alishamsSearchCss';l.rel='stylesheet';l.href='/site-search.css?v=2';document.head.appendChild(l)};
 function ensureUI(){
  let trigger=document.getElementById('siteSearchOpen');
  if(!trigger){
