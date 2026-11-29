@@ -1,235 +1,336 @@
-<?xml version="1.0" encoding="UTF-8"?>
+<?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url>
+  <url>
     <loc>https://alishams.ir/about.html</loc>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/ali-shams-portrait.jpg</image:loc>
-          <image:title>علی شمس؛ معرفی و فعالیت‌های دیجیتال</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/ali-shams-portrait.jpg</image:loc>
+      <image:title>علی شمس؛ معرفی و فعالیت‌های دیجیتال</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/</loc>
     <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/homepage-media/homepage/poster-1794152712702-1g2p6k.png</image:loc>
       <image:title>ویدئوی معرفی استودیو علی شمس؛ خلاقیت را از نزدیک تماشا کن</image:title>
     </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/alishams-studio-workspace.jpg</image:loc>
-          <image:title>فضای کاری استودیو دیجیتال علی شمس</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/alishams-studio-workspace.jpg</image:loc>
+      <image:title>فضای کاری استودیو دیجیتال علی شمس</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-01.jpg</image:loc>
       <image:title>پیش‌نمایش اپلیکیشن سخت‌افزار شناس در صفحه اصلی</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/portfolio.html</loc>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-website-preview.jpg</image:loc>
-          <image:title>پیش‌نمایش وب‌سایت ایران‌ما</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-website-preview.jpg</image:loc>
+      <image:title>پیش‌نمایش وب‌سایت ایران‌ما</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-01.jpg</image:loc>
       <image:title>پیش‌نمایش پروژه سخت‌افزار شناس در فهرست نمونه‌کارها</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/iran-ma.html</loc>
-    
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-social-content.jpg</image:loc>
-          <image:title>محتوای شبکه‌های اجتماعی پروژه ایران‌ما</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-social-content.jpg</image:loc>
+      <image:title>محتوای شبکه‌های اجتماعی پروژه ایران‌ما</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-01.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 1</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-01.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 1</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-02.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 2</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-02.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 2</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-03.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 3</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-03.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 3</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-04.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 4</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-04.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 4</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-05.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 5</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-05.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 5</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-06.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 6</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-06.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 6</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-07.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 7</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-07.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 7</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-08.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 8</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-08.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 8</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-09.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 9</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-09.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 9</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-10.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 10</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-10.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 10</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-11.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 11</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-11.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 11</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-12.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 12</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-12.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 12</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-13.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 13</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-13.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 13</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-14.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 14</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-14.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 14</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-15.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 15</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-15.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 15</image:title>
+    </image:image>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/iran-ma-detail-16.jpg</image:loc>
-          <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 16</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/iran-ma-detail-16.jpg</image:loc>
+      <image:title>جزئیات تصویری پروژه ایران‌ما، تصویر 16</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/apex.html</loc>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/apex-video-compressor.jpg</image:loc>
-          <image:title>پروژه Apex Video Compressor؛ ابزار فشرده‌سازی ویدئو</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/apex-video-compressor.jpg</image:loc>
+      <image:title>پروژه Apex Video Compressor؛ ابزار فشرده‌سازی ویدئو</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/nova.html</loc>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/nova-image-lab.jpg</image:loc>
-          <image:title>پروژه Nova Image Lab؛ ابزار تصویری آنلاین</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/nova-image-lab.jpg</image:loc>
+      <image:title>پروژه Nova Image Lab؛ ابزار تصویری آنلاین</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/abzarino.html</loc>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/abzarino.jpg</image:loc>
-          <image:title>پروژه ابزارینو؛ مجموعه ابزارهای کاربردی</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/abzarino.jpg</image:loc>
+      <image:title>پروژه ابزارینو؛ مجموعه ابزارهای کاربردی</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/shirazeh.html</loc>
     <image:image>
-          <image:loc>https://alishams.ir/assets/images/shirazeh.jpg</image:loc>
-          <image:title>پروژه شیرازه؛ رزومه‌ساز آنلاین</image:title>
-        </image:image>
+      <image:loc>https://alishams.ir/assets/images/shirazeh.jpg</image:loc>
+      <image:title>پروژه شیرازه؛ رزومه‌ساز آنلاین</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/videos.html?v=motion-graphic-05</loc>
     <image:image>
       <image:loc>https://my.uploadkon.ir/d/P4GHXS6AAoDszXI88o0KSJAk3KP5Aq/MTEwODIxfHBhZA.jpg</image:loc>
       <image:title>پوستر تیزر تبلیغاتی دکتر مریم احسانی</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/videos.html?v=motion-graphic-01</loc>
     <image:image>
       <image:loc>https://my.uploadkon.ir/d/CXhEd1GQWzE6l8QtL0uazSJ2UHj6dM/NzgxOTl8cGFkZA.jpg</image:loc>
       <image:title>پوستر تیزر تبلیغاتی موشن‌گرافیک استودیو علی شمس</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/videos.html?v=motion-graphic-02</loc>
     <image:image>
       <image:loc>https://my.uploadkon.ir/d/eZe7S7kXP3ug7dgyaWbT4kmy4geVzG/NzgzNTZ8cGFkZA.jpg</image:loc>
       <image:title>پوستر محتوای شبکه‌های اجتماعی با موشن‌گرافیک</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/videos.html?v=motion-graphic-03</loc>
     <image:image>
       <image:loc>https://my.uploadkon.ir/d/xUuN3Xlg8PwIm0AU2DmVVDPl4O1m8a/ODE4MDl8cGFkZA.png</image:loc>
       <image:title>پوستر تیزر موشن‌گرافیک فایل املاک ارژنگ</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/videos.html?v=motion-graphic-04</loc>
     <image:image>
       <image:loc>https://my.uploadkon.ir/d/bSSgeTgUnqp0o7HRvKaMNGxcLgneEn/OTUxNzZ8cGFkZA.jpg</image:loc>
       <image:title>پوستر تیزر پک اقتصادی طراحی سایت</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/homagram.html</loc>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/cover.jpg</image:loc><image:title>تصویر اصلی اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-01.jpg</image:loc><image:title>تصویر 1 از گالری اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-02.jpg</image:loc><image:title>تصویر 2 از گالری اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-03.jpg</image:loc><image:title>تصویر 3 از گالری اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-04.jpg</image:loc><image:title>تصویر 4 از گالری اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-05.jpg</image:loc><image:title>تصویر 5 از گالری اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-06.jpg</image:loc><image:title>تصویر 6 از گالری اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-07.jpg</image:loc><image:title>تصویر 7 از گالری اپلیکیشن هماگرام</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-08.jpg</image:loc><image:title>تصویر 8 از گالری اپلیکیشن هماگرام</image:title></image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/cover.jpg</image:loc>
+      <image:title>تصویر اصلی اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-01.jpg</image:loc>
+      <image:title>تصویر 1 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-02.jpg</image:loc>
+      <image:title>تصویر 2 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-03.jpg</image:loc>
+      <image:title>تصویر 3 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-04.jpg</image:loc>
+      <image:title>تصویر 4 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-05.jpg</image:loc>
+      <image:title>تصویر 5 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-06.jpg</image:loc>
+      <image:title>تصویر 6 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-07.jpg</image:loc>
+      <image:title>تصویر 7 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/gallery-08.jpg</image:loc>
+      <image:title>تصویر 8 از گالری اپلیکیشن هماگرام</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/mobile-apps/social-network/homagram_app_icon.png</image:loc>
       <image:title>آیکون اپلیکیشن هومگرام</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/studio-ordering.html</loc>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/cover.jpg</image:loc><image:title>تصویر اصلی اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-01.jpg</image:loc><image:title>تصویر 1 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-02.jpg</image:loc><image:title>تصویر 2 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-03.jpg</image:loc><image:title>تصویر 3 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-04.jpg</image:loc><image:title>تصویر 4 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-05.jpg</image:loc><image:title>تصویر 5 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-06.jpg</image:loc><image:title>تصویر 6 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-07.jpg</image:loc><image:title>تصویر 7 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-08.jpg</image:loc><image:title>تصویر 8 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-09.jpg</image:loc><image:title>تصویر 9 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-10.jpg</image:loc><image:title>تصویر 10 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-11.jpg</image:loc><image:title>تصویر 11 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-12.jpg</image:loc><image:title>تصویر 12 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/bazaar-badge.jpg</image:loc><image:title>نشان دریافت اپلیکیشن سفارش‌گیری از کافه‌بازار</image:title></image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/cover.jpg</image:loc>
+      <image:title>تصویر اصلی اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-01.jpg</image:loc>
+      <image:title>تصویر 1 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-02.jpg</image:loc>
+      <image:title>تصویر 2 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-03.jpg</image:loc>
+      <image:title>تصویر 3 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-04.jpg</image:loc>
+      <image:title>تصویر 4 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-05.jpg</image:loc>
+      <image:title>تصویر 5 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-06.jpg</image:loc>
+      <image:title>تصویر 6 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-07.jpg</image:loc>
+      <image:title>تصویر 7 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-08.jpg</image:loc>
+      <image:title>تصویر 8 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-09.jpg</image:loc>
+      <image:title>تصویر 9 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-10.jpg</image:loc>
+      <image:title>تصویر 10 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-11.jpg</image:loc>
+      <image:title>تصویر 11 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/gallery-12.jpg</image:loc>
+      <image:title>تصویر 12 از گالری اپلیکیشن سفارش‌گیری استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/bazaar-badge.jpg</image:loc>
+      <image:title>نشان دریافت اپلیکیشن سفارش‌گیری از کافه‌بازار</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/mobile-apps/studio-ordering/AlishamsDigitalStudio_app_icon.png</image:loc>
       <image:title>آیکون اپلیکیشن سفارش استودیو دیجیتال علی شمس</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/hardware-shenas.html</loc>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-01.jpg</image:loc><image:title>تصویر 1 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-02.jpg</image:loc><image:title>تصویر 2 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-03.jpg</image:loc><image:title>تصویر 3 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-04.jpg</image:loc><image:title>تصویر 4 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-05.jpg</image:loc><image:title>تصویر 5 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-06.jpg</image:loc><image:title>تصویر 6 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-07.jpg</image:loc><image:title>تصویر 7 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-08.jpg</image:loc><image:title>تصویر 8 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-09.jpg</image:loc><image:title>تصویر 9 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
-    <image:image><image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-10.jpg</image:loc><image:title>تصویر 10 از گالری اپلیکیشن سخت‌افزار شناس</image:title></image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-01.jpg</image:loc>
+      <image:title>تصویر 1 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-02.jpg</image:loc>
+      <image:title>تصویر 2 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-03.jpg</image:loc>
+      <image:title>تصویر 3 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-04.jpg</image:loc>
+      <image:title>تصویر 4 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-05.jpg</image:loc>
+      <image:title>تصویر 5 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-06.jpg</image:loc>
+      <image:title>تصویر 6 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-07.jpg</image:loc>
+      <image:title>تصویر 7 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-08.jpg</image:loc>
+      <image:title>تصویر 8 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-09.jpg</image:loc>
+      <image:title>تصویر 9 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/portfolio/hardware-shenas/gallery-10.jpg</image:loc>
+      <image:title>تصویر 10 از گالری اپلیکیشن سخت‌افزار شناس</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/midwifery-document.html</loc>
-    <image:image><image:loc>https://alishams.ir/assets/images/midwifery-document-preview.svg</image:loc><image:title>پیش‌نمایش پروژه طراحی سند تخصصی مامایی</image:title></image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/midwifery-document-preview.svg</image:loc>
+      <image:title>پیش‌نمایش پروژه طراحی سند تخصصی مامایی</image:title>
+    </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/tools.html</loc>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/alishams-studio-logo.png</image:loc>
       <image:title>لوگوی استودیو دیجیتال علی شمس در آزمایشگاه ابزارهای آنلاین</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/case-studies/baladi.html</loc>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/mobile-apps/baladi/cover.jpg</image:loc>
@@ -304,14 +405,14 @@
       <image:title>تصویر 17 از گالری بازی بلدی؟</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/game-coins.html</loc>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/mobile-apps/baladi/cover.jpg</image:loc>
       <image:title>تصویر معرفی بازی بلدی؟ در صفحه خرید سکه</image:title>
     </image:image>
   </url>
-<url>
+  <url>
     <loc>https://alishams.ir/videos.html?v=motion-graphic-06</loc>
     <image:image>
       <image:loc>https://alishams.ir/assets/images/alishams-studio-workspace.jpg</image:loc>
@@ -355,6 +456,10 @@
   </url>
   <url>
     <loc>https://alishams.ir/ad-image-portfolio.html</loc>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1795907576164-05b078db-7105-4345-9060-b4504bcbd799.jpg</image:loc>
+      <image:title>کارشناس مامایی با تم رنگی استودیو دیجیتال علی شمس</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1795816118230-087c9af1-71b4-4925-9408-70259e7af221.jpg</image:loc>
       <image:title>تیزر تبلیغاتی کارشناس</image:title>
