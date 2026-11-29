@@ -33,7 +33,7 @@
 .nav.search-open .brand{gap:0}
 .nav .brand-copy{display:inline-block;white-space:nowrap;transition:opacity .25s,width .3s,max-width .3s,margin .3s}
 .nav-actions{position:relative}
-@media(max-width:760px){.home-search{height:42px;flex-basis:42px;width:42px}.home-search-toggle{width:42px;height:42px}.home-search.is-open .home-search-panel{width:min(330px,calc(100vw - 116px))}.home-search-results{max-height:58vh}.nav.search-open .brand-mark{width:34px;height:34px}}
+@media(max-width:760px){.home-search{height:42px;flex-basis:42px;width:42px}.home-search-toggle{width:42px;height:42px}.home-search.is-open .home-search-panel{width:min(330px,max(130px,calc(100vw - 190px)))}.home-search-results{max-height:58vh}.nav.search-open .brand-mark{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.home-search-panel,.home-search-toggle,.nav .brand-copy{transition:none!important}}
 .search-page{min-height:100vh;padding:54px 0 90px;background:radial-gradient(ellipse at 85% 0%,rgba(217,255,114,.07),transparent 35%),#090a0d;color:#f5f3ee;font-family:Estedad,Tahoma,sans-serif}
 .search-page-wrap{width:min(1120px,calc(100% - 36px));margin:auto}
