@@ -2,6 +2,7 @@
 'use strict';
 if(location.pathname==='/'||location.pathname==='/index.html'||document.getElementById('alishamsShareRoot'))return;
 function init(){
+ if(!document.getElementById('alishamsGlobalSearchLoader')){var ss=document.createElement('script');ss.id='alishamsGlobalSearchLoader';ss.src='/site-search.js?v=1';ss.defer=true;document.head.appendChild(ss);}
  if(!document.body||document.getElementById('alishamsShareRoot'))return;
  var url=location.href.split('#')[0], title=(document.querySelector('meta[property="og:title"]')||{}).content||document.title||'Alishams';
  var encUrl=encodeURIComponent(url),encTitle=encodeURIComponent(title);
