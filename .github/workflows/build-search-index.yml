@@ -30,6 +30,11 @@ jobs:
           ref: main
           fetch-depth: 1
 
+      - name: Validate search assets
+        run: |
+          python3 -m py_compile scripts/build-search-index.py
+          node --check assets/js/search-engine.js
+
       - name: Build search index
         run: python3 scripts/build-search-index.py
 
