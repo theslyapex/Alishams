@@ -491,3 +491,33 @@ body:has(> .search-page) > .search-page{
     display:none!important;
   }
 }
+
+
+/* Fix sorting popup stacking and clipping above search results. */
+.search-page{
+  overflow:visible!important;
+}
+.search-page .full-search-toolbar{
+  position:relative!important;
+  z-index:40!important;
+  overflow:visible!important;
+}
+.search-page .search-sort,
+.search-page .search-sort-control{
+  position:relative!important;
+  z-index:50!important;
+  overflow:visible!important;
+}
+.search-page .search-sort-control{isolation:auto!important}
+.search-page .search-sort-menu{
+  position:absolute!important;
+  z-index:9999!important;
+  top:calc(100% + 8px)!important;
+  right:0!important;
+  left:auto!important;
+}
+.search-page .search-filters,
+.search-page .full-search-results{
+  position:relative!important;
+  z-index:1!important;
+}
