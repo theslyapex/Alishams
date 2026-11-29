@@ -142,3 +142,32 @@
   }
   .topbar .nav-actions .home-search-panel{left:42px!important;top:10px!important}
 }
+
+
+/* Compact search icon with its Persian caption. */
+.topbar .nav-actions .home-search-toggle{
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:flex-start!important;
+  gap:1px!important;
+  height:42px!important;
+  min-height:42px!important;
+  padding:0!important;
+  transform:translateX(4px)!important;
+}
+.topbar .nav-actions .home-search-toggle svg{
+  width:19px!important;
+  height:19px!important;
+  flex:0 0 19px!important;
+}
+.topbar .nav-actions .home-search-label{
+  display:block!important;
+  color:currentColor!important;
+  font:500 9px/1.5 Estedad,Tahoma,sans-serif!important;
+  white-space:nowrap!important;
+  line-height:15px!important;
+}
+.topbar .nav-actions .home-search-toggle:hover,
+.topbar .nav-actions .home-search.is-open .home-search-toggle{
+  transform:translateX(4px)!important;
+}
