@@ -11,10 +11,12 @@ const markup =
 '<div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">پیگیری <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu"><a href="/project-tracking.html">پیگیری پروژه</a><a href="/order-tracking.html">پیگیری سفارش</a><a href="/account.html">حساب کاربری</a></div></div>'+
 '<div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">پرسش و گفت‌وگو <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu"><a href="/#faq">پرسش‌های متداول</a><a href="/#conversation">گفت‌وگو</a></div></div>'+
 '</nav><div class="nav-actions"><button class="menu-toggle" id="alishamsSharedMenuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button>'+
+'<button class="site-search-trigger" id="siteSearchOpen" type="button" aria-label="جست‌وجو در تمام سایت" title="جست‌وجو در تمام سایت"><span class="search-trigger-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></span><span class="search-trigger-label">جست‌وجو در سایت</span></button>'+ 
 '<a class="account-cta" id="alishamsSharedAccount" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام">'+
 '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg>'+
 '<span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a></div></div></header>';
 function install(){
+ const searchScript=document.createElement('script');searchScript.src='/site-search.js?v=1';searchScript.defer=true;document.head.appendChild(searchScript);
  if(document.getElementById(HEADER_ID))return;
  const existing=document.querySelector('header');
  const template=document.createElement('template');template.innerHTML=markup.trim();
