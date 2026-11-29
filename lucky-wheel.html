@@ -49,4 +49,4 @@ draw();W.auth.onAuthStateChange((_event,s)=>{session=s;if(s)status();else{setSta
 fetch("/sitemap.xml").then(r=>r.text()).then(xml=>{const doc=new DOMParser().parseFromString(xml,"application/xml"),urls=[...doc.querySelectorAll("loc")].map(x=>x.textContent.trim()).filter(x=>x.startsWith(location.origin)&&!x.endsWith("sitemap.xml")&&!x.endsWith("sitemap_index.xml"));const box=$("allPages");const seen=new Set();for(const url of urls){if(seen.has(url))continue;seen.add(url);const a=document.createElement("a");a.href=url;const path=new URL(url).pathname;a.textContent=path==="/"?"صفحه اصلی":decodeURIComponent(path.split("/").filter(Boolean).pop().replace(/\.html?$/,"")).replace(/[-_]/g," ");box.appendChild(a)}}).catch(()=>{});
 })();
 </script>
-</body></html>
+\n<script src="/site-search.js?v=1" defer></script>\n</body></html>

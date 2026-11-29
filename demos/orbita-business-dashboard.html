@@ -122,4 +122,4 @@ let toastTimer;function notify(t){const el=document.getElementById('toast');el.t
 document.getElementById('period').addEventListener('change',e=>{const vals={month:['۸۴۲,۵۰۰,۰۰۰','۱,۲۸۴','۳,۶۴۲','۶۵۶,۰۰۰'],week:['۲۱۴,۸۰۰,۰۰۰','۳۲۸','۳,۵۹۱','۶۵۴,۸۷۸'],year:['۹,۶۸۰,۰۰۰,۰۰۰','۱۴,۸۲۰','۴,۲۰۸','۶۵۳,۱۷۵']}[e.target.value];['revenue','ordersMetric','customersMetric','average'].forEach((id,i)=>document.getElementById(id).textContent=vals[i]);notify('بازه گزارش به‌روزرسانی شد')});
 document.getElementById('today').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 renderRecent();renderOrders();renderCustomers();save();
-</script></body></html>
+</script>\n<script src="/site-search.js?v=1" defer></script>\n</body></html>

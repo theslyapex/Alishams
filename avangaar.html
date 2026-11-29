@@ -239,4 +239,4 @@ document.addEventListener('dragstart',e=>{if(!e.target.closest('input,textarea,[
 document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
 async function boot(){const {data}=await sb.auth.getSession();session=data.session;renderTopics();setupForm();await load();const id=new URLSearchParams(location.search).get('id');if(id)openPost(id)}
 boot();
-</script></body></html>
+</script>\n<script src="/site-search.js?v=1" defer></script>\n</body></html>

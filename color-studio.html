@@ -149,4 +149,4 @@ $('#mainNav').addEventListener('click',e=>{if(e.target.closest('a')){$('#mainNav
 let initial=new URLSearchParams(location.search).get('color');if(initial&&/^[0-9a-f]{6}$/i.test(initial))current='#'+initial.toUpperCase();setColor(current);renderPalette();$('#year').textContent=new Date().getFullYear();
 document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());document.addEventListener('copy',e=>e.preventDefault());document.addEventListener('cut',e=>e.preventDefault());document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','u','s'].includes(e.key.toLowerCase()))e.preventDefault()});
 })();
-</script></body></html>
+</script>\n<script src="/site-search.js?v=1" defer></script>\n</body></html>
