@@ -532,8 +532,21 @@ body:has(> .search-page) > .search-page{
   transform:none!important;
 }
 @media (max-width:760px){
-  .home-search .home-search-results{
-    width:min(340px,calc(100vw - 24px))!important;
-    max-width:calc(100vw - 24px)!important;
+  /* Keep the suggestions panel inside the mobile viewport, independent of the search icon position. */
+  .topbar .nav-actions .home-search-panel,
+  .topbar .nav-actions .home-search.is-open .home-search-panel{
+    transform:none!important;
+  }
+  .topbar .nav-actions .home-search-results{
+    position:fixed!important;
+    top:78px!important;
+    left:12px!important;
+    right:12px!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    max-height:calc(100vh - 100px)!important;
+    transform:none!important;
+    z-index:99999!important;
   }
 }
