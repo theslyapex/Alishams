@@ -115,7 +115,7 @@ def fetch(url: str):
     try:
         with urllib.request.urlopen(req, timeout=18) as response:
             ctype = response.headers.get("Content-Type", "")
-            if "html" not in ctype and not url.endswith((".html", ".htm", "/")):
+            if "html" not in ctype and not url.endswith((".html", ".htm", "/", ".xml")):
                 return None
             raw = response.read(2_500_000)
             charset = response.headers.get_content_charset() or "utf-8"
