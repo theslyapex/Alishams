@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/search-engine.css?v=20261129-r2">
+<link rel="stylesheet" href="/assets/css/search-engine.css?v=20261129-r3">
 <title>جست‌وجوی سایت | علی شمس</title>
 </head>
 <body>
@@ -29,12 +29,20 @@
   </form>
   <div class="full-search-toolbar">
    <span id="fullSearchCount" aria-live="polite">در حال آماده‌سازی جست‌وجو…</span>
-   <label class="search-sort">مرتب‌سازی
-    <select id="searchSort">
-     <option value="relevance">مرتبط‌ترین</option>
-     <option value="title">عنوان صفحه</option>
-    </select>
-   </label>
+   <div class="search-sort" id="searchSortWrap">
+    <span class="search-sort-label">مرتب‌سازی</span>
+    <div class="search-sort-control">
+     <button class="search-sort-trigger" id="searchSortTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+      <img src="https://img.icons8.com/fluency-systems-regular/48/9AA4AE/sorting-arrows.png" alt="" width="17" height="17">
+      <span id="searchSortValue">مرتبط‌ترین</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+     </button>
+     <div class="search-sort-menu" id="searchSortMenu" role="listbox" aria-label="روش مرتب‌سازی" hidden>
+      <button type="button" role="option" aria-selected="true" data-sort="relevance"><span>مرتبط‌ترین</span><i></i></button>
+      <button type="button" role="option" aria-selected="false" data-sort="title"><span>عنوان صفحه</span><i></i></button>
+     </div>
+    </div>
+   </div>
   </div>
   <div class="search-filters" id="searchFilters" aria-label="فیلتر نوع نتیجه">
    <button type="button" class="active" data-filter="همه">همه نتایج</button>
@@ -49,6 +57,6 @@
   </section>
  </div>
 </main>
-<script src="/assets/js/search-engine.js?v=20261129-r2" defer></script>
+<script src="/assets/js/search-engine.js?v=20261129-r3" defer></script>
 </body>
 </html>
