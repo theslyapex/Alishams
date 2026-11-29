@@ -171,3 +171,30 @@
 .topbar .nav-actions .home-search.is-open .home-search-toggle{
   transform:translateX(4px)!important;
 }
+
+
+/* RTL alignment for homepage search input and suggestion dropdown. */
+.topbar .nav-actions .home-search-field,
+.topbar .nav-actions .home-search-field input,
+.topbar .nav-actions .home-search-results{
+  direction:rtl!important;
+  text-align:right!important;
+}
+.topbar .nav-actions .home-search-results-head{
+  direction:rtl!important;
+  text-align:right!important;
+}
+.topbar .nav-actions .home-search-hint,
+.topbar .nav-actions .home-search-empty,
+.topbar .nav-actions .search-result-card,
+.topbar .nav-actions .search-result-meta,
+.topbar .nav-actions .search-result-card strong,
+.topbar .nav-actions .search-result-description,
+.topbar .nav-actions .home-search-all{
+  direction:rtl!important;
+  text-align:right!important;
+}
+.topbar .nav-actions .search-result-url{
+  direction:ltr!important;
+  text-align:left!important;
+}
