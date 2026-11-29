@@ -35,7 +35,7 @@ jobs:
 
       - name: Commit index when changed
         run: |
-          if git diff --quiet -- search-index.json; then
+          if git ls-files --error-unmatch search-index.json >/dev/null 2>&1 && git diff --quiet -- search-index.json; then
             echo "Search index is already up to date."
             exit 0
           fi
