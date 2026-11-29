@@ -198,3 +198,18 @@
   direction:ltr!important;
   text-align:left!important;
 }
+
+
+/* Keep only the custom clear control; hide the browser's native search X. */
+.topbar .nav-actions .home-search-field input[type="search"]::-webkit-search-cancel-button,
+.topbar .nav-actions .home-search-field input[type="search"]::-webkit-search-decoration,
+.topbar .nav-actions .home-search-field input[type="search"]::-webkit-search-results-button,
+.topbar .nav-actions .home-search-field input[type="search"]::-webkit-search-results-decoration{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+  display:none!important;
+}
+.topbar .nav-actions .home-search-field input[type="search"]{
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
