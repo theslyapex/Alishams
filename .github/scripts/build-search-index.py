@@ -51,7 +51,7 @@ for page in ROOT.rglob('*.html'):
     try:
         html=page.read_text(encoding='utf-8', errors='ignore')
         if 'site-search.js' not in html and 'site-header.js' not in html and 'share-page.js' not in html:
-            tag='\\n<script src="/site-search.js?v=1" defer></script>\\n'
+            tag=chr(10)+'<script src="/site-search.js?v=1" defer></script>'+chr(10)
             if re.search(r'</body>', html, re.I):
                 html=re.sub(r'</body>', lambda m: tag + m.group(0), html, count=1, flags=re.I)
             else:
