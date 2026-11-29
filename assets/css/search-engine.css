@@ -523,22 +523,17 @@ body:has(> .search-page) > .search-page{
 }
 
 
-/* Wider homepage suggestion panel than the compact search field. */
-@media (min-width:761px){
-  .home-search .home-search-results{
-    left:50%!important;
-    right:auto!important;
-    width:min(580px,calc(100vw - 40px))!important;
-    max-width:calc(100vw - 40px)!important;
-    transform:translateX(-50%)!important;
-  }
+/* Homepage suggestions: moderately wider than the field, anchored to the viewport-safe right edge. */
+.home-search .home-search-results{
+  left:auto!important;
+  right:0!important;
+  width:min(380px,calc(100vw - 32px))!important;
+  max-width:calc(100vw - 32px)!important;
+  transform:none!important;
 }
 @media (max-width:760px){
   .home-search .home-search-results{
-    left:50%!important;
-    right:auto!important;
-    width:min(420px,calc(100vw - 24px))!important;
+    width:min(340px,calc(100vw - 24px))!important;
     max-width:calc(100vw - 24px)!important;
-    transform:translateX(-50%)!important;
   }
 }
