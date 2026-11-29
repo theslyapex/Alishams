@@ -1487,7 +1487,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   <section class="site-search-dialog" role="dialog" aria-modal="true" aria-labelledby="siteSearchTitle">
     <div class="site-search-top"><div><span class="site-search-kicker">ALISHAMS DIGITAL STUDIO</span><h2 id="siteSearchTitle">دنبال چه چیزی می‌گردی؟</h2></div><button class="site-search-close" id="siteSearchClose" type="button" aria-label="بستن جست‌وجو">×</button></div>
     <label class="site-search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input id="siteSearchInput" type="search" placeholder="نام خدمت، مقاله، ابزار یا نمونه‌کار..." autocomplete="off"><kbd>ESC</kbd></label>
-    <div class="site-search-meta"><span id="siteSearchCount">چند پیشنهاد برای شروع</span><span>پیش‌نمایش جست‌وجو</span></div>
+    <div class="site-search-meta"><span id="siteSearchCount">جست‌وجو در تمام وب‌سایت</span><span>جست‌وجو در محتوای عمومی سایت</span></div>
     <div class="site-search-results" id="siteSearchResults" aria-live="polite">
       <a class="site-search-result" href="pricing.html"><span class="site-search-result-icon"><img src="https://img.icons8.com/ios/50/d9ff72/price-tag.png" alt="" loading="lazy"></span><span><strong>قیمت‌گذاری خدمات</strong><small>پلن‌ها، هزینه طراحی سایت و خدمات استودیو</small></span><i>↗</i></a>
       <a class="site-search-result" href="portfolio.html"><span class="site-search-result-icon"><img src="https://img.icons8.com/ios/50/d9ff72/portfolio.png" alt="" loading="lazy"></span><span><strong>نمونه‌کارهای استودیو</strong><small>پروژه‌های طراحی سایت، لوگو و محتوای دیجیتال</small></span><i>↗</i></a>
@@ -4940,15 +4940,7 @@ body.site-search-locked{overflow:hidden}
 @media(max-width:760px){.site-search-trigger{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transform:translateY(-7px);overflow:visible}.site-search-trigger:hover{transform:translateY(-8px);background:transparent;box-shadow:none}.site-search-trigger:active{transform:translateY(-7px)}.site-search-trigger .search-trigger-label,.site-search-trigger kbd{display:none}.site-search-trigger .search-trigger-icon{width:32px;height:32px;border:0;border-radius:0;background:transparent;box-shadow:none}.site-search-trigger .search-trigger-icon svg{width:25px;height:25px;stroke:#d9ff72;stroke-width:1.9}.site-search-overlay{padding:12px 10px 18px;place-items:start center}.site-search-dialog{max-height:calc(100dvh - 24px);border-radius:19px;padding:17px}.site-search-field{min-height:54px}.site-search-result{min-height:62px}}
 @media(prefers-reduced-motion:reduce){.site-search-overlay,.site-search-dialog,.site-search-result,.site-search-trigger{transition:none}}
 </style>
-<script id="site-search-preview-script">
-(()=>{const overlay=document.getElementById('siteSearchOverlay'),open=document.getElementById('siteSearchOpen'),close=document.getElementById('siteSearchClose'),input=document.getElementById('siteSearchInput'),results=document.getElementById('siteSearchResults'),count=document.getElementById('siteSearchCount');if(!overlay||!open||!input||!results)return;
-const normalize=s=>(s||'').toString().toLowerCase().replace(/[يى]/g,'ی').replace(/ك/g,'ک').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[\u200c\sـ]+/g,' ').trim();
-const items=[...results.querySelectorAll('.site-search-result')].map(a=>({html:a.outerHTML,text:normalize(a.innerText)}));
-function show(){overlay.classList.add('is-open');overlay.setAttribute('aria-hidden','false');document.body.classList.add('site-search-locked');setTimeout(()=>input.focus(),80)}
-function hide(){overlay.classList.remove('is-open');overlay.setAttribute('aria-hidden','true');document.body.classList.remove('site-search-locked');open.focus()}
-function search(){const q=normalize(input.value);const found=q?items.filter(x=>x.text.includes(q)):items;results.innerHTML=found.length?found.map(x=>x.html).join(''):'<div class="site-search-empty">نتیجه‌ای در این پیش‌نمایش پیدا نشد.<br>عبارت دیگری را امتحان کن.</div>';count.textContent=q?found.length+' نتیجه در پیش‌نمایش':'چند پیشنهاد برای شروع'}
-open.addEventListener('click',show);close?.addEventListener('click',hide);overlay.addEventListener('click',e=>{if(e.target===overlay)hide()});input.addEventListener('input',search);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('is-open'))hide();if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();show()}});})();
-</script>
+<script src="/site-search.js?v=1" defer></script>
 </body>
 <style id="remove-visible-legacy-order-service">
 /* Keep the native select only as the form's hidden data source; the custom picker below is the sole visible control. */
