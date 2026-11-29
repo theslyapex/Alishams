@@ -62,11 +62,11 @@ class PageParser(HTMLParser):
         self.noindex = False
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag in SKIP_TAGS or a.get("aria-hidden") == "true" or "hidden" in a:
+        if tag in SKIP_TAGS or (a.get("aria-hidden") == "true" and tag not in {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}):
             self.skip_stack.append(tag)
             self.skip_depth += 1
             return
-        if tag in ("header", "nav", "footer"):
+        if tag in ("nav", "footer"):
             self.skip_stack.append(tag)
             self.skip_depth += 1
             return
