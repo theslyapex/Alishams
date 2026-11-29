@@ -466,3 +466,28 @@ body:has(> .search-page) > .search-page{
     height:42px!important;min-height:42px!important;font-size:10px!important;
   }
 }
+
+
+/* Desktop search layout: preserve the complete brand and temporarily hide navigation links */
+@media (min-width:761px){
+  .topbar .nav.search-open .brand{
+    gap:12px!important;
+    flex:0 0 auto!important;
+    min-width:max-content!important;
+  }
+  .topbar .nav.search-open .brand-copy{
+    display:inline-block!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+    opacity:1!important;
+    visibility:visible!important;
+    overflow:visible!important;
+    pointer-events:auto!important;
+  }
+  .topbar .nav.search-open .navlinks{
+    display:none!important;
+  }
+}
