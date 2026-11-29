@@ -521,3 +521,24 @@ body:has(> .search-page) > .search-page{
   position:relative!important;
   z-index:1!important;
 }
+
+
+/* Wider homepage suggestion panel than the compact search field. */
+@media (min-width:761px){
+  .home-search .home-search-results{
+    left:50%!important;
+    right:auto!important;
+    width:min(580px,calc(100vw - 40px))!important;
+    max-width:calc(100vw - 40px)!important;
+    transform:translateX(-50%)!important;
+  }
+}
+@media (max-width:760px){
+  .home-search .home-search-results{
+    left:50%!important;
+    right:auto!important;
+    width:min(420px,calc(100vw - 24px))!important;
+    max-width:calc(100vw - 24px)!important;
+    transform:translateX(-50%)!important;
+  }
+}
