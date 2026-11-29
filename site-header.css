@@ -138,3 +138,6 @@
   body.site-menu-open .site-floating-chat,
   body.site-menu-open .site-floating-order{visibility:hidden!important;opacity:0!important;pointer-events:none!important;transform:translateY(12px) scale(.94)!important;}
 }
+
+/* Slightly shift the account caption left beneath its icon. */
+.site-shared-header .nav-actions .account-cta .account-cta-label{transform:translateX(-2px)!important}
