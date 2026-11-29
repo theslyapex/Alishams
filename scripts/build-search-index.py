@@ -36,7 +36,7 @@ def clean_url(raw: str) -> str | None:
     if not path.startswith("/") or path.startswith("//"):
         return None
     low = path.lower()
-    if any(seg.lower() in PRIVATE_SEGMENTS for seg in PurePosixPath(low).parts):
+    if PurePosixPath(low).stem.lower() in PRIVATE_SEGMENTS or any(seg.lower() in PRIVATE_SEGMENTS for seg in PurePosixPath(low).parts):
         return None
     if PurePosixPath(low).name in EXCLUDED_FILES:
         return None
