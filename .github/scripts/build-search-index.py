@@ -44,6 +44,22 @@ class Extractor(HTMLParser):
             self.parts.append(s)
             if self.heading_level: self.heading_text.append(s)
 
+# Ensure every public page without a shared loader receives the global search UI.
+for page in ROOT.rglob('*.html'):
+    rel=page.relative_to(ROOT).as_posix()
+    if EXCLUDED.search(rel) or rel.startswith('admin') or rel.startswith('automation-admin'): continue
+    try:
+        html=page.read_text(encoding='utf-8', errors='ignore')
+        if 'site-search.js' not in html and 'site-header.js' not in html and 'share-page.js' not in html:
+            tag='\\n<script src="/site-search.js?v=1" defer></script>\\n'
+            if re.search(r'</body>', html, re.I):
+                html=re.sub(r'</body>', lambda m: tag + m.group(0), html, count=1, flags=re.I)
+            else:
+                html += tag
+            page.write_text(html, encoding='utf-8')
+    except Exception as exc:
+        print(f'Could not install search loader in {rel}: {exc}')
+
 items=[]
 for path in sorted(ROOT.rglob('*.html')):
     rel=path.relative_to(ROOT).as_posix()
