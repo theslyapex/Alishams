@@ -282,10 +282,10 @@ begin
       v_reason := 'مبلغ خرید سکه با مبلغ تراکنش مطابقت ندارد.';
     else
       begin
-        v_coin_result := public.baladi_admin_review_coin_request(
+        v_coin_result := public.finalize_zibal_baladi_coin_request(
           v_coin.id,
-          'approve',
-          'تأیید خودکار پرداخت اینترنتی زیبال، سفارش ' || t.order_id
+          t.id,
+          coalesce(v_ref, t.zibal_track_id::text)
         );
         if coalesce((v_coin_result->>'ok')::boolean,false) is not true then
           v_reason := 'شارژ خودکار سکه‌ها تأیید نشد و نیازمند بررسی مدیریت است.';
