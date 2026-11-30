@@ -240,6 +240,10 @@
 .finance-project-remaining{display:block;max-width:100%;font-size:12px;color:var(--lime);line-height:2;overflow-wrap:anywhere}
 .finance-project-track{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;max-width:100%;white-space:normal;text-align:center;margin:0}
 @media(max-width:600px){.finance-project-actions{gap:13px;margin-top:14px}.finance-project-track{min-height:48px;padding:11px 17px}}
+
+/* Separate the document-center action from the receipt list. */
+.finance-documents-link{display:inline-flex;align-items:center;justify-content:center;margin-top:18px!important;min-height:48px;max-width:100%;white-space:normal;text-align:center}
+#financeReceipts{margin-bottom:4px}
 </style>
 <link rel="stylesheet" href="/comments.css?v=4">
 <link rel="stylesheet" href="/share-page.css?v=2"><script src="/share-page.js?v=2" defer></script>
@@ -522,7 +526,7 @@ body{font-family:Estedad,Tahoma,sans-serif;background:radial-gradient(ellipse at
  <div class="list" id="financeTransactions"><div class="empty">در حال دریافت سوابق مالی…</div></div>
 </section>
 <section class="card"><div class="section-head"><h2>تسویه و مانده پروژه‌ها</h2><small>مبالغ توافق‌شده در برابر پرداخت‌های تأییدشده</small></div><div id="financeProjects"><div class="empty">در حال محاسبه…</div></div></section>
-<section class="card"><div class="section-head"><h2>رسیدها و اسناد مالی</h2><small>فاکتورها و رسیدهای ثبت‌شده</small></div><div id="financeReceipts"><div class="empty">در حال بررسی اسناد…</div></div><button type="button" class="btn" data-tab="documentsPanel">رفتن به مرکز اسناد و مدارک</button></section>
+<section class="card"><div class="section-head"><h2>رسیدها و اسناد مالی</h2><small>فاکتورها و رسیدهای ثبت‌شده</small></div><div id="financeReceipts"><div class="empty">در حال بررسی اسناد…</div></div><button type="button" class="btn finance-documents-link" data-tab="documentsPanel">رفتن به مرکز اسناد و مدارک</button></section>
 <section class="card" style="grid-column:1/-1">
  <div class="section-head"><div><h2>خریدهای پیشنهادی</h2><small>همه مسیرهای سفارش و خرید خدمات و محصولات سایت در یکجا</small></div><a class="btn" href="/pricing.html">مشاهده همه قیمت‌ها ↗</a></div>
  <div class="finance-note">هر گزینه تو را مستقیماً به صفحه معرفی، انتخاب بسته یا ثبت سفارش همان خدمت می‌برد. قبل از پرداخت می‌توانی جزئیات و شرایط خرید را بررسی کنی.</div>
@@ -908,6 +912,37 @@ $("documentTypeFilters")?.addEventListener("click",e=>{const b=e.target.closest(
 $("documentProjectTrigger")?.addEventListener("click",()=>{const picker=$("documentProjectPicker"),open=picker.classList.toggle("open");$("documentProjectTrigger").setAttribute("aria-expanded",open?"true":"false")});
 $("documentProjectMenu")?.addEventListener("click",e=>{const option=e.target.closest("[data-value]");if(!option)return;const select=$("documentProjectFilter");select.value=option.dataset.value;$("documentProjectPicker").classList.remove("open");$("documentProjectTrigger").setAttribute("aria-expanded","false");renderDocuments(dashboardData?.projects||[],dashboardData?.projectFiles||[],dashboardData?.payments||[])});
 document.addEventListener("click",e=>{const picker=$("documentProjectPicker");if(picker&&!picker.contains(e.target)){picker.classList.remove("open");$("documentProjectTrigger")?.setAttribute("aria-expanded","false")}});
+
+// Finance receipt preview: open a temporary tab synchronously, then attach the secure URL.
+$("financeReceipts")?.addEventListener("click", async e => {
+  const btn = e.target.closest(".project-file-download");
+  if (!btn) return;
+  const previewTab = window.open("about:blank", "_blank");
+  const oldText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = "در حال آماده‌سازی…";
+  try {
+    const result = await api("download_project_file", { file_id: btn.dataset.fileId });
+    if (previewTab && !previewTab.closed) {
+      previewTab.location.replace(result.signed_url);
+    } else {
+      const link = document.createElement("a");
+      link.href = result.signed_url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.append(link);
+      link.click();
+      link.remove();
+    }
+    btn.textContent = "رسید باز شد ✓";
+  } catch (error) {
+    if (previewTab && !previewTab.closed) previewTab.close();
+    notice("dashNotice", error.message || "نمایش رسید انجام نشد.", "error");
+    btn.textContent = oldText;
+    btn.disabled = false;
+  }
+});
+
 $("documentsList")?.addEventListener("click",async e=>{const btn=e.target.closest(".project-file-download");if(!btn)return;btn.disabled=true;const old=btn.textContent;btn.textContent="در حال آماده‌سازی…";try{const d=await api("download_project_file",{file_id:btn.dataset.fileId});const a=document.createElement("a");a.href=d.signed_url;a.download=d.file_name||"";a.rel="noopener";document.body.append(a);a.click();a.remove();const f=(dashboardData?.projectFiles||[]).find(x=>x.id===btn.dataset.fileId);const p=(dashboardData?.projects||[]).find(x=>x.id===f?.project_id);await saveDocumentHistory({id:btn.dataset.fileId,name:d.file_name||f?.file_name||"سند",project:p?.title||"پروژه",downloaded_at:new Date().toISOString()});renderDocuments(dashboardData?.projects||[],dashboardData?.projectFiles||[],dashboardData?.payments||[]);btn.textContent="دانلود شد ✓"}catch(err){notice("dashNotice",err.message||"دانلود سند انجام نشد.","error");btn.textContent=old;btn.disabled=false}});
 function requestPriority(r){const raw=String(r.priority||r.urgency||"").toLowerCase();if(/urgent|critical|فوری/.test(raw))return {label:"فوری",cls:"urgent"};if(/high|important|زیاد|مهم/.test(raw))return {label:"مهم",cls:"high"};if(/normal|medium|عادی/.test(raw))return {label:"عادی",cls:""};return null}
 function requestResponseEta(r){const raw=r.estimated_response_at||r.expected_response_at||r.response_due_at||r.eta_response_at;if(!raw)return "";const d=new Date(raw);return Number.isNaN(d.getTime())?"":dateTime(d.toISOString())}
