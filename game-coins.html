@@ -229,13 +229,13 @@ img,svg,a,button{-webkit-user-drag:none!important;user-drag:none!important}
 <button type="button" class="coin-option is-featured" data-coin-option="5000"><span class="coin-option-icon"><img src="https://img.icons8.com/fluency/96/coins.png" alt="" loading="lazy"></span><span class="coin-option-copy"><b>۵٬۰۰۰ سکه</b><small>پیشنهاد ویژه</small></span><strong>۴۴٬۵۰۰ <small>تومان</small></strong><i class="coin-option-check">✓</i></button>
 <button type="button" class="coin-option" data-coin-option="10000"><span class="coin-option-icon"><img src="https://img.icons8.com/fluency/96/money-bag.png" alt="" loading="lazy"></span><span class="coin-option-copy"><b>۱۰٬۰۰۰ سکه</b><small>بسته پرقدرت</small></span><strong>۸۹٬۰۰۰ <small>تومان</small></strong><i class="coin-option-check">✓</i></button></div><div class="coin-picker-foot"><img src="https://img.icons8.com/fluency/48/verified-badge.png" alt="" loading="lazy"><span>انتخاب بسته در هر زمان قابل تغییر است.</span></div></section></div>
     <div class="amount"><span>مبلغ قابل پرداخت</span><strong id="amount">۸٬۹۰۰ تومان</strong></div>
-    <label class="field"><span>شماره پیگیری یا شناسه تراکنش (در صورت وجود)</span><input name="transaction_reference" maxlength="120" placeholder="شناسه تراکنش"></label>
+    <label class="field"><span>روش پرداخت</span><select id="paymentMethod" name="payment_method"><option value="zibal">پرداخت آنلاین با زیبال</option><option value="card_transfer">کارت‌به‌کارت و ارسال رسید</option></select><small>برای پرداخت آنلاین باید وارد حساب کاربری سایت باشی.</small></label><label class="field" id="transactionReferenceWrap"><span>شماره پیگیری یا شناسه تراکنش (در صورت وجود)</span><input name="transaction_reference" maxlength="120" placeholder="شناسه تراکنش"></label>
     <label class="field"><span>توضیحات تکمیلی</span><textarea name="description" maxlength="1500" placeholder="اگر نکته‌ای درباره پرداخت یا حساب بازی وجود دارد بنویس"></textarea></label>
-    <label class="field"><span>تصویر یا فایل رسید پرداخت، حداکثر ۴ مگابایت *</span><input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
+    <label class="field" id="coinReceiptWrap"><span>تصویر یا فایل رسید پرداخت، حداکثر ۴ مگابایت *</span><input name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required></label>
     <button class="submit" id="submit" type="submit">ثبت درخواست خرید سکه <span aria-hidden="true">←</span></button>
     <div class="status" id="status" role="status" aria-live="polite"></div>
    </form>
-   <p class="fine">اطلاعات واردشده برای بررسی همین درخواست استفاده می‌شود. رسید پرداخت را فقط در همین فرم رسمی ارسال کن.</p>
+   <p class="fine">در پرداخت آنلاین، شارژ سکه پس از تأیید خودکار زیبال انجام می‌شود. در کارت‌به‌کارت، رسید توسط مدیریت بررسی خواهد شد.</p>
   </section>
  </div>
 </section>
@@ -455,10 +455,13 @@ img,svg,a,button{-webkit-user-drag:none!important;user-drag:none!important}
 <a href="https://alishams.ir/articles/business-website-without-coding.html">Business Website Without Coding</a>
 <a href="https://alishams.ir/articles/website-builder-cost-comparison.html">Website Builder Cost Comparison</a></nav></section></div></details></section>
 <div class="footer-bottom"><span>© ۲۰۲۶ استودیو دیجیتال علی شمس. تمامی حقوق محفوظ است.</span><a href="https://alishams.ir/terms.html">قوانین و حریم خصوصی</a><a href="https://alishams.ir/">ALISHAMS.IR</a></div></footer>
-<script>
-const form=document.getElementById('coinForm'),coins=document.getElementById('coins'),amount=document.getElementById('amount'),statusBox=document.getElementById('status'),submit=document.getElementById('submit');
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+const SUPABASE_URL="https://srfldjfrzmtnlabusssq.supabase.co",SUPABASE_KEY="sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB",ZIBAL_API="https://api.alishams.ir",sb=createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+const form=document.getElementById('coinForm'),coins=document.getElementById('coins'),amount=document.getElementById('amount'),statusBox=document.getElementById('status'),submit=document.getElementById('submit'),paymentMethod=document.getElementById('paymentMethod');
 const toman=n=>new Intl.NumberFormat('fa-IR').format(n),coinLabels={1000:['۱٬۰۰۰ سکه','بسته شروع ماجراجویی'],3000:['۳٬۰۰۰ سکه','بسته یک قدم جلوتر'],5000:['۵٬۰۰۰ سکه','پیشنهاد ویژه'],10000:['۱۰٬۰۰۰ سکه','بسته پرقدرت']},coinPrices={1000:8900,3000:26700,5000:44500,10000:89000};
 const picker=document.getElementById('coinPickerBackdrop'),pickerDialog=document.getElementById('coinPickerDialog'),pickerTrigger=document.getElementById('coinPickerTrigger'),pickerClose=document.getElementById('coinPickerClose'),pickerValue=document.getElementById('coinPickerValue'),pickerHint=document.getElementById('coinPickerHint'),pickerPrice=document.getElementById('coinPickerPrice');let pickerReturnFocus=null;
+function syncPaymentFields(){const online=paymentMethod.value==='zibal';document.getElementById('transactionReferenceWrap').hidden=online;document.getElementById('coinReceiptWrap').hidden=online;form.elements.transaction_reference.required=!online;form.elements.receipt.required=!online}paymentMethod.addEventListener('change',syncPaymentFields);syncPaymentFields();
 function updateAmount(){const value=Number(coins.value),price=coinPrices[value]||0;amount.textContent=toman(price)+' تومان';pickerValue.textContent=coinLabels[value][0];pickerHint.textContent=coinLabels[value][1];pickerPrice.textContent=toman(price)+' تومان';document.querySelectorAll('[data-coin-option]').forEach(b=>{const active=Number(b.dataset.coinOption)===value;b.classList.toggle('is-selected',active);b.setAttribute('aria-pressed',String(active))})}
 function openCoinPicker(){pickerReturnFocus=document.activeElement;picker.hidden=false;document.body.classList.add('coin-picker-open');pickerTrigger.setAttribute('aria-expanded','true');requestAnimationFrame(()=>{picker.classList.add('is-visible');pickerDialog.focus()})}
 function closeCoinPicker(){picker.classList.remove('is-visible');document.body.classList.remove('coin-picker-open');pickerTrigger.setAttribute('aria-expanded','false');setTimeout(()=>{picker.hidden=true;if(pickerReturnFocus&&pickerReturnFocus.focus)pickerReturnFocus.focus()},220)}
@@ -472,17 +475,30 @@ document.querySelectorAll('.price-card').forEach(card=>{
  card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--mx',(e.clientX-r.left)+'px');card.style.setProperty('--my',(e.clientY-r.top)+'px')});
 });
 form.addEventListener('submit',async e=>{
- e.preventDefault();statusBox.className='status';statusBox.textContent='در حال ارسال امن درخواست…';submit.disabled=true;
+ e.preventDefault();statusBox.className='status';statusBox.textContent='در حال ثبت درخواست…';submit.disabled=true;
  try{
-  const data=new FormData(form),file=data.get('receipt');
-  if(!file||file.size>4*1024*1024)throw new Error('فایل رسید باید انتخاب شود و حداکثر ۴ مگابایت باشد.');
-  const base64=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(new Error('خواندن فایل رسید ناموفق بود.'));r.readAsDataURL(file)});
-  const payload={full_name:data.get('full_name'),email:data.get('email'),phone:data.get('phone'),coins:Number(data.get('coins')),transaction_reference:data.get('transaction_reference'),description:data.get('description'),receipt_mime:file.type,receipt_base64:base64};
-  const response=await fetch('https://srfldjfrzmtnlabusssq.supabase.co/functions/v1/baladi-coin-order',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB'},body:JSON.stringify(payload)});
+  const data=new FormData(form),method=paymentMethod.value,file=data.get('receipt');
+  let payload={full_name:data.get('full_name'),email:data.get('email'),phone:data.get('phone'),coins:Number(data.get('coins')),transaction_reference:data.get('transaction_reference'),description:data.get('description'),payment_method:method};
+  let session=null;
+  if(method==='zibal'){
+   const auth=await sb.auth.getSession();if(auth.error||!auth.data.session)throw new Error('برای پرداخت آنلاین ابتدا وارد حساب کاربری شو: /login.html?redirect=%2Fgame-coins.html');
+   session=auth.data.session;payload.email=session.user.email||payload.email;
+  }else{
+   if(!file||file.size>4*1024*1024)throw new Error('فایل رسید باید انتخاب شود و حداکثر ۴ مگابایت باشد.');
+   const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]);reader.onerror=()=>reject(new Error('خواندن فایل رسید ناموفق بود.'));reader.readAsDataURL(file)});
+   payload.receipt_mime=file.type;payload.receipt_base64=base64;
+  }
+  const headers={'Content-Type':'application/json','apikey':SUPABASE_KEY};if(session)headers.Authorization='Bearer '+session.access_token;
+  const response=await fetch(SUPABASE_URL+'/functions/v1/baladi-coin-order',{method:'POST',headers,body:JSON.stringify(payload)});
   const result=await response.json().catch(()=>({}));
   if(!response.ok||!result.ok)throw new Error(result.error||'ثبت درخواست انجام نشد.');
-  statusBox.className='status success';statusBox.textContent='درخواست ثبت شد. کد پیگیری: '+result.request_code+' · '+toman(result.amount_toman)+' تومان. این کد را نگه دار؛ پس از بررسی با تو تماس گرفته می‌شود.';
-  form.reset();updateAmount();
+  if(method==='zibal'){
+   const paymentResponse=await fetch(ZIBAL_API+'/create.php',{method:'POST',headers:{'Content-Type':'application/json','apikey':SUPABASE_KEY,'Authorization':'Bearer '+session.access_token},body:JSON.stringify({source_type:'baladi_coin_order',source_id:result.id})});
+   const payment=await paymentResponse.json().catch(()=>({}));if(!paymentResponse.ok||!payment.ok)throw new Error(payment.error||'درخواست ثبت شد، اما ساخت لینک پرداخت انجام نشد. از حساب کاربری وضعیت را بررسی کن.');
+   statusBox.className='status success';statusBox.textContent='در حال انتقال به درگاه امن زیبال…';location.assign(payment.payment_url);return;
+  }
+  statusBox.className='status success';statusBox.textContent='درخواست ثبت شد. کد پیگیری: '+result.request_code+' · '+toman(result.amount_toman)+' تومان. رسید برای بررسی مدیریت ارسال شد.';
+  form.reset();syncPaymentFields();updateAmount();
  }catch(error){statusBox.className='status error';statusBox.textContent=error.message||'خطایی رخ داد.'}
  finally{submit.disabled=false}
 });
