@@ -25,7 +25,7 @@ async function loadGallery(category){
   document.getElementById("itemCount").textContent=faNum(items.length);
   document.getElementById("sortOrder")?.addEventListener("change",()=>render(items,category,sb),{once:true});
   window.__portfolioItems=items;window.__portfolioCategory=category;document.body.dataset.portfolioCategory=category;render(items,category,sb);
- }catch(e){grid.innerHTML='<div class="empty">اتصال به پایگاه داده هنوز آماده نیست. ابتدا فایل <b>portfolio-backend-setup.sql</b> را در SQL Editor پروژه Supabase اجرا کنید.<br><small>'+escapeHTML(e.message||"")+'</small></div>';}
+ }catch(e){grid.innerHTML='<div class="empty">دریافت نمونه‌کارها با خطا مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.<br><small>'+escapeHTML(e.message||"خطای نامشخص")+'</small></div>';}
 }
 function render(items,category,sb){
  const grid=document.getElementById("galleryGrid");const sort=document.getElementById("sortOrder")?.value||"new";
