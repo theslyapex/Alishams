@@ -33,6 +33,7 @@ button,input,textarea,select{font:inherit}
 .brand{display:flex;align-items:center;gap:11px;font-size:17px;font-weight:850;color:var(--gold2)}
 .brand-mark{width:38px;height:38px;display:grid;place-items:center;border:1px solid rgba(243,201,110,.34);border-radius:13px;background:linear-gradient(145deg,rgba(243,201,110,.18),rgba(100,223,189,.08));box-shadow:inset 0 1px rgba(255,255,255,.1)}
 .brand small{display:block;font-size:10px;line-height:1.2;color:var(--muted);font-weight:500}
+.brand-logo{width:46px;height:46px;padding:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:13px;box-shadow:0 5px 22px #0005}.brand-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px}
 .back{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(100,223,189,.3);border-radius:999px;padding:8px 16px;color:var(--mint);font-size:12px;transition:.25s}
 .back:hover{background:rgba(100,223,189,.1);transform:translateY(-2px)}
 .hero{position:relative;isolation:isolate;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:28px;padding:76px 0 56px;min-height:400px}
@@ -180,7 +181,7 @@ img,svg,a,button{-webkit-user-drag:none!important;user-drag:none!important}
 <body>
 <header class="wrap top">
  <a class="brand" href="https://alishams.ir/" aria-label="علی شمس، استودیو دیجیتال">
-  <span class="brand-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2.8 21 8v8l-9 5.2L3 16V8l9-5.2Z" stroke="#f3c96e" stroke-width="1.5"/><path d="m8 14 4-7 4 7m-6.3-2h4.6" stroke="#64dfbd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+  <span class="brand-mark brand-logo" aria-hidden="true"><img src="/assets/images/alishams-studio-logo.png" alt="" width="46" height="46" decoding="async"></span>
   <span>علی شمس<small>استودیو دیجیتال</small></span>
  </a>
  <a class="back" href="https://alishams.ir/"><span aria-hidden="true">↩</span> بازگشت به وب‌سایت</a>
