@@ -1736,7 +1736,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   </div>
   <div class="game-topups-list">
    <a class="game-topup-link reveal" href="https://alishams.ir/codm-cp.html" aria-label="خرید CP بازی کالاف دیوتی موبایل">
-    <span class="game-topup-art"><img src="/assets/images/codm-cp.webp" alt="" width="144" height="144" loading="lazy" decoding="async"></span>
+    <span class="game-topup-art game-topup-art-codm"><img src="/assets/images/codm-cp.webp" alt="" width="144" height="144" loading="lazy" decoding="async"></span>
     <span class="game-topup-title">خرید CP بازی کالاف دیوتی موبایل</span>
     <span class="game-topup-action">مشاهده بسته‌ها <b aria-hidden="true">↗</b></span>
    </a>
@@ -5003,11 +5003,15 @@ html body dialog#orderDialog select#serviceSelect {
 .game-topup-art{position:relative;display:grid;place-items:center;width:clamp(112px,17vw,156px);aspect-ratio:1;isolation:isolate}
 .game-topup-art:before{content:"";position:absolute;inset:17%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(217,255,114,.16),rgba(217,255,114,.035) 54%,transparent 73%);filter:blur(9px);opacity:.7;transition:opacity .28s ease,transform .28s ease}
 .game-topup-art img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.24));transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.game-topup-art-codm img{transform:scale(.88)}
 .game-topup-title{max-width:100%;font-size:clamp(13px,1.5vw,16px);font-weight:800;line-height:1.9;transition:color .25s ease}
 .game-topup-action{display:inline-flex;align-items:center;gap:8px;color:var(--muted,#a5a99b);font-size:11px;font-weight:650;transition:color .25s ease,gap .25s ease}
 .game-topup-action b{color:var(--lime,#d9ff72);font-size:16px;font-weight:500}
 .game-topup-link:hover,.game-topup-link:focus-visible{transform:translateY(-5px);outline:none}
-.game-topup-link:hover .game-topup-art img,.game-topup-link:focus-visible .game-topup-art img{transform:translateY(-5px) scale(1.055);filter:drop-shadow(0 14px 22px rgba(217,255,114,.18))}
+.game-topup-link:hover .game-topup-art img,.game-topup-link:focus-visible .game-topup-art img{transform:translateY(-5px) scale(1.055)}
+.game-topup-link:hover .game-topup-art-codm img,.game-topup-link:focus-visible .game-topup-art-codm img{transform:translateY(-5px) scale(.94)}
+/* preserve shared hover shadow */
+.game-topup-link:hover .game-topup-art img,.game-topup-link:focus-visible .game-topup-art img{filter:drop-shadow(0 14px 22px rgba(217,255,114,.18))}
 .game-topup-link:hover .game-topup-art:before,.game-topup-link:focus-visible .game-topup-art:before{opacity:1;transform:scale(1.22)}
 .game-topup-link:hover .game-topup-title,.game-topup-link:focus-visible .game-topup-title{color:var(--lime,#d9ff72)}
 .game-topup-link:hover .game-topup-action,.game-topup-link:focus-visible .game-topup-action{color:#eef5df;gap:12px}
