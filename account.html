@@ -736,10 +736,35 @@ const URL="https://srfldjfrzmtnlabusssq.supabase.co";
 const KEY="sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB";
 const API=URL+"/functions/v1/customer-account";
 const BALE_API=URL+"/functions/v1/bale-payment";
+ const ZIBAL_API="https://api.alishams.ir";
 const REDIRECT="https://alishams.ir/account.html";
 const sb=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 let session=null, dashboardData=null, clubDashboardData=null;
+ let zibalReturnChecked=false;
+async function checkZibalReturn(){
+ if(zibalReturnChecked)return;
+ const orderId=new URLSearchParams(location.search).get("zibal_order");
+ if(!orderId||!/^ALS-[A-F0-9]{12}$/.test(orderId))return;
+ zibalReturnChecked=true;
+ try{
+  const {data,error}=await sb.auth.getSession();if(error||!data.session)throw new Error("برای مشاهده نتیجه پرداخت دوباره وارد حساب شو.");
+  const response=await fetch(ZIBAL_API+"/status.php?order_id="+encodeURIComponent(orderId),{headers:{"apikey":KEY,"Authorization":"Bearer "+data.session.access_token}});
+  const result=await response.json().catch(()=>({}));if(!response.ok||!result.ok)throw new Error(result.error||"استعلام پرداخت انجام نشد.");
+  const p=result.payment||{},messages={
+   paid:["پرداخت توسط زیبال تأیید و در سوابق مالی ثبت شد.","success"],
+   sandbox_paid:["تراکنش آزمایشی موفق بود؛ سوابق مالی واقعی تغییر نکرد.","success"],
+   paid_review:["زیبال پرداخت را تأیید کرده، اما تطبیق سفارش در انتظار بررسی مدیریت است. دوباره پرداخت نکن.","error"],
+   failed:["پرداخت ناموفق بود؛ مبلغی به‌عنوان پرداخت‌شده ثبت نشد.","error"],
+   expired:["مهلت درخواست پرداخت پایان یافته است.","error"],
+   verification_pending:["تأیید پرداخت هنوز قطعی نیست. تا مشخص‌شدن وضعیت، دوباره پرداخت نکن.","error"]
+  };
+  const entry=messages[p.status]||["وضعیت پرداخت: "+(p.status||"نامشخص"),"error"];
+  notice("dashNotice",entry[0]+(p.order_id?" کد سفارش: "+p.order_id:""),entry[1]);
+  const url=new URL(location.href);url.searchParams.delete("zibal_order");history.replaceState({}, "", url.pathname+url.search+url.hash);
+ }catch(err){notice("dashNotice",err.message||"استعلام پرداخت انجام نشد.","error")}
+}
+
 async function recordAccountSecurityEvent(event){
  try{
   if(!session?.access_token)return;
@@ -843,7 +868,7 @@ function renderProjects(projects,payments=[],history=[],files=[],intents=[]){
   const discountInfo=discountAmount>0?'<div class="project-discount-summary"><p>مبلغ اولیه توافق‌شده: <strong>'+faNum(base)+' تومان</strong></p><p>تخفیف '+(p.plus_discount_applied?'عضویت پلاس+':('کد '+esc(p.discount_code||'تخفیف')))+' ('+faNum(discountPercent)+'٪): <strong>−'+faNum(discountAmount)+' تومان</strong></p><p>مبلغ نهایی پس از تخفیف: <strong>'+faNum(payable)+' تومان</strong></p></div>':'<p>مبلغ کل توافق‌شده: '+faNum(base)+' تومان</p>';
   const discountBox=p.discount_eligible&&remaining>0?'<section class="project-downloads project-discount-box" style="margin-bottom:13px;border-color:#a58bff55;background:linear-gradient(135deg,#a58bff10,#d9ff7208)"><div class="row"><h4 style="margin:0">تخفیف پروژه</h4><span class="badge">پلاس+ / کد تخفیف</span></div>'+(discountAmount>0?'<p class="muted" style="margin:9px 0;color:var(--lime)">'+(p.plus_discount_applied?'تخفیف پلاس+ اعمال شده است.':'کد تخفیف '+esc(p.discount_code||'')+' اعمال شده است.')+' مبلغ تخفیف: <strong>'+faNum(discountAmount)+' تومان</strong> ('+faNum(discountPercent)+'٪)</p>':'<p class="muted" style="margin:9px 0">اگر عضویت پلاس+ فعال داشته باشی، تخفیف آن به‌صورت خودکار بررسی می‌شود.</p>')+(paid===0&&!p.discount_redeemed?'<div class="field" style="margin:10px 0"><label for="projectDiscountCode_'+esc(p.id)+'">کد تخفیف (اختیاری)</label><div class="project-discount-entry"><input id="projectDiscountCode_'+esc(p.id)+'" type="text" maxlength="32" autocomplete="off" placeholder="کد تخفیف را وارد کن" data-project-discount-input="'+esc(p.id)+'"><button type="button" class="btn primary apply-project-discount" data-project-id="'+esc(p.id)+'">اعمال تخفیف</button></div></div><p class="notice project-discount-status" data-project-id="'+esc(p.id)+'" aria-live="polite"></p>':'<p class="muted">پس از ثبت اولین پرداخت، تخفیف انتخاب‌شده ثابت می‌ماند.</p>')+'</section>':"";
   const paymentStatus=paymentIntents.length?paymentIntents.map(i=>'<div class="bale-payment-status"><strong>'+esc(({pending:"در انتظار پرداخت",precheckout:"در حال تأیید پرداخت",paid:"پرداخت تکمیل‌شده",test_paid:"پرداخت آزمایشی موفق",failed:"ایجاد فاکتور ناموفق",expired:"منقضی‌شده"}[i.status]||i.status||"وضعیت درخواست"))+(i.payment_mode==="test"?" · آزمایشی":"")+'</strong><p>'+faNum(i.amount_toman)+' تومان · ثبت '+esc(dateTime(i.created_at))+(i.paid_at?' · پرداخت '+esc(dateTime(i.paid_at)):i.expires_at?' · اعتبار تا '+esc(dateTime(i.expires_at)):"")+'</p></div>').join(""):"";
-  const paymentBox=remaining>0?'<section class="project-downloads" style="border-color:#d9ff7240;background:linear-gradient(135deg,#d9ff720b,#a78bfa0b)"><div class="row"><h4 style="margin:0">پرداخت پروژه</h4><a href="https://ble.ir/alishamsbot" target="_blank" rel="noopener noreferrer" aria-label="ورود به بازوی استودیو دیجیتال علی شمس در بله" title="ورود به بله" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;overflow:hidden;flex:0 0 30px"><img src="https://my.uploadkon.ir/d/kiP0xiuBYqVontnfzC50W89KMlD17F/MTA3ODU0fHBhZA.png" alt="بله" width="30" height="30" style="width:30px;height:30px;object-fit:contain;border-radius:9px;display:block"></a><span class="badge">کیف پول بله</span>'+(balePaymentConfig.mode==="test"?' <span class="bale-test-badge">محیط آزمایشی</span>':"")+'</div><p class="muted" style="margin:10px 0 6px">مانده قابل پرداخت: <strong style="color:var(--lime)">'+faNum(remaining)+' تومان</strong></p><button type="button" class="btn primary bale-pay-btn" data-project-id="'+esc(p.id)+'" '+(!balePaymentConfig.enabled?'disabled':"")+'>پرداخت با کیف پول بله</button><div class="muted" style="font-size:12px;line-height:2;margin:10px 0 0">'+(!balePaymentConfig.enabled?'درگاه پرداخت در حال حاضر غیرفعال است.':('امکان پرداخت از طریق این دکمه، فقط در اپلیکیشن بله و با طی مراحل زیر فراهم است:<ol style="padding-right:20px;margin:6px 0"><li><a href="https://ble.ir/alishamsbot" target="_blank" rel="noopener" style="color:var(--lime)">بازوی استودیو دیجیتال علی شمس</a> را باز کن.</li><li>از سمت چپ صفحه‌کلید بله، گزینه «پرداخت» را بزن.</li><li>وارد حساب کاربری‌ات شو.</li><li>در پیشخوان حساب، بخش «پروژه‌ها» را باز کن.</li><li>روی همین دکمه «پرداخت با کیف پول بله» بزن و پرداخت را در بله تأیید کن.</li></ol>'))+'</div></section>':'<section class="project-downloads"><h4>وضعیت تسویه</h4><p style="color:var(--lime)">این پروژه تسویه شده است. ✓</p></section>';
+  const paymentBox=remaining>0?'<section class="project-downloads" style="border-color:#d9ff7240;background:linear-gradient(135deg,#d9ff720b,#a78bfa0b)"><div class="row"><h4 style="margin:0">پرداخت پروژه</h4><a href="https://ble.ir/alishamsbot" target="_blank" rel="noopener noreferrer" aria-label="ورود به بازوی استودیو دیجیتال علی شمس در بله" title="ورود به بله" style="display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:9px;overflow:hidden;flex:0 0 30px"><img src="https://my.uploadkon.ir/d/kiP0xiuBYqVontnfzC50W89KMlD17F/MTA3ODU0fHBhZA.png" alt="بله" width="30" height="30" style="width:30px;height:30px;object-fit:contain;border-radius:9px;display:block"></a><span class="badge">کیف پول بله</span>'+(balePaymentConfig.mode==="test"?' <span class="bale-test-badge">محیط آزمایشی</span>':"")+'</div><p class="muted" style="margin:10px 0 6px">مانده قابل پرداخت: <strong style="color:var(--lime)">'+faNum(remaining)+' تومان</strong></p><button type="button" class="btn primary zibal-pay-btn" data-project-id="'+esc(p.id)+'">پرداخت آنلاین با زیبال</button><button type="button" class="btn primary bale-pay-btn" data-project-id="'+esc(p.id)+'" '+(!balePaymentConfig.enabled?'disabled':"")+'>پرداخت با کیف پول بله</button><div class="muted" style="font-size:12px;line-height:2;margin:10px 0 0">'+(!balePaymentConfig.enabled?'درگاه پرداخت در حال حاضر غیرفعال است.':('امکان پرداخت از طریق این دکمه، فقط در اپلیکیشن بله و با طی مراحل زیر فراهم است:<ol style="padding-right:20px;margin:6px 0"><li><a href="https://ble.ir/alishamsbot" target="_blank" rel="noopener" style="color:var(--lime)">بازوی استودیو دیجیتال علی شمس</a> را باز کن.</li><li>از سمت چپ صفحه‌کلید بله، گزینه «پرداخت» را بزن.</li><li>وارد حساب کاربری‌ات شو.</li><li>در پیشخوان حساب، بخش «پروژه‌ها» را باز کن.</li><li>روی همین دکمه «پرداخت با کیف پول بله» بزن و پرداخت را در بله تأیید کن.</li></ol>'))+'</div></section>':'<section class="project-downloads"><h4>وضعیت تسویه</h4><p style="color:var(--lime)">این پروژه تسویه شده است. ✓</p></section>';
   const cardPaymentBox=remaining>0?'<section class="project-downloads" style="margin-top:14px;border-color:#d9ff7240"><div class="row"><h4 style="margin:0">پرداخت کارت‌به‌کارت</h4><span class="badge">انتقال بانکی</span></div><p class="muted" style="margin:8px 0">شماره کارت: <strong dir="ltr" style="font-size:16px;color:var(--lime)"><span>6219</span>&nbsp;<span>8619</span>&nbsp;<span>2709</span>&nbsp;<span>9035</span></strong></p><p class="muted" style="margin:4px 0 10px">به نام: <strong style="color:var(--text)">علی شمس الدینی</strong></p><button type="button" class="btn copy-card-number" style="margin-bottom:12px">کپی شماره کارت</button><div class="field" style="margin:8px 0"><label>تصویر فاکتور یا رسید پرداخت (JPG، PNG یا WebP — حداکثر ۵ مگابایت)</label><input type="file" accept="image/jpeg,image/png,image/webp" class="payment-receipt-input" data-project-id="'+esc(p.id)+'" style="width:100%;padding:10px;background:#0b0c12;border:1px solid #ffffff19;border-radius:12px;color:var(--text)"></div><button type="button" class="btn primary upload-payment-receipt" data-project-id="'+esc(p.id)+'">ارسال تصویر فاکتور</button><p class="notice payment-receipt-status" data-project-id="'+esc(p.id)+'" aria-live="polite" style="margin-top:10px"></p></section>':"";
   return '<article class="item"><h3>'+esc(p.title)+'</h3>'+discountInfo+'<p>پرداخت‌شده: '+faNum(paid)+' تومان · مانده قابل پرداخت: <strong style="color:var(--lime)">'+faNum(remaining)+' تومان</strong></p>'+(ps.length?ps.map(x=>'<div class="message"><strong>'+esc(x.confirmed?'پرداخت تأییدشده':'در انتظار تأیید')+'</strong><p>'+faNum(x.amount)+' تومان · '+esc(({cash:"نقدی",bank_transfer:"انتقال بانکی",online:"آنلاین",other:"سایر"})[x.method]||x.method||"—")+' · '+esc(date(x.paid_at))+'</p>'+(x.note?'<p>'+esc(x.note)+'</p>':"")+'</div>').join(""):'<p class="muted">هنوز پرداختی ثبت نشده است.</p>')+paymentStatus+discountBox+paymentBox+cardPaymentBox+receiptSection+fileSection+(hs.length?hs.map(x=>'<div class="message"><strong>'+esc(statusLabel(x.status))+' · '+faNum(x.progress)+'٪</strong><p>'+esc(x.note||"به‌روزرسانی مرحله پروژه")+'</p><time>'+esc(date(x.created_at))+'</time></div>').join(""):"")+'</article>';
  }).join("");
@@ -1144,6 +1169,17 @@ $("projectDetailsList").addEventListener("click",async e=>{
   }catch(err){if(status){status.textContent=err.message||"اعمال تخفیف انجام نشد.";status.className="notice project-discount-status error"}applyDiscount.disabled=false;applyDiscount.textContent="اعمال تخفیف"}
   return;
  }
+ const zibalPay=e.target.closest(".zibal-pay-btn");
+ if(zibalPay){
+  zibalPay.disabled=true;const old=zibalPay.textContent;zibalPay.textContent="در حال ایجاد پرداخت…";
+  try{
+   const {data,error}=await sb.auth.getSession();if(error||!data.session)throw new Error("نشست شما منقضی شده؛ دوباره وارد شو.");session=data.session;
+   const response=await fetch(ZIBAL_API+"/create.php",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+session.access_token},body:JSON.stringify({source_type:"client_project",source_id:zibalPay.dataset.projectId})});
+   const result=await response.json().catch(()=>({}));if(!response.ok||!result.ok)throw new Error(result.error||"ایجاد پرداخت زیبال انجام نشد.");
+   notice("dashNotice","در حال انتقال به درگاه امن زیبال…","success");location.assign(result.payment_url);
+  }catch(err){notice("dashNotice",err.message||"ایجاد پرداخت زیبال انجام نشد.","error");zibalPay.disabled=false;zibalPay.textContent=old}
+  return;
+ }
  const pay=e.target.closest(".bale-pay-btn");
  if(pay){
   pay.disabled=true;const old=pay.textContent;pay.textContent="در حال ایجاد فاکتور…";
@@ -1439,13 +1475,13 @@ function renderAccountAccessHistory(){
  $("knownDevicesCount").textContent=faNum(devices.length)+" دستگاه";
  $("knownDevicesList").innerHTML=devices.length?devices.map(x=>'<div class="activity-session-row"><div><strong>'+esc(x.label||"دستگاه ثبت‌شده")+'</strong><small style="display:block;color:var(--muted);margin-top:4px">'+(x.id===current?'<span style="color:var(--lime)">این دستگاه</span>':"دستگاه ثبت‌شده")+'</small></div><strong>'+esc(dateTime(x.last_seen))+'</strong></div>').join(""):'<div class="empty">پس از ورود با دستگاه‌های مختلف، این فهرست تکمیل می‌شود.</div>';
 }
-sb.auth.onAuthStateChange((event,newSession)=>{if(event==="PASSWORD_RECOVERY"){session=newSession;showRecovery()}else if(newSession&&event==="SIGNED_IN"){session=newSession;recordAccountLogin(newSession).catch(err=>console.warn("Login history error:",err));loadDashboard()}else if(!newSession&&event==="SIGNED_OUT"){session=null;showAuth()}});
+sb.auth.onAuthStateChange((event,newSession)=>{if(event==="PASSWORD_RECOVERY"){session=newSession;showRecovery()}else if(newSession&&event==="SIGNED_IN"){session=newSession;recordAccountLogin(newSession).catch(err=>console.warn("Login history error:",err));loadDashboard().then(checkZibalReturn)}else if(!newSession&&event==="SIGNED_OUT"){session=null;showAuth()}});
 async function initializeAccount(){
  const {data:{session:initialSession}}=await sb.auth.getSession();
  const requestedNext=new URLSearchParams(location.search).get("next");
  if(initialSession&&requestedNext){try{const target=new URL(requestedNext,location.origin);if(target.origin===location.origin){location.replace(target.pathname+target.search+target.hash)}else{session=initialSession;await loadDashboard()}}catch{session=initialSession;await loadDashboard()}}
  else if(location.hash.includes("type=recovery")){session=initialSession;showRecovery()}
- else if(initialSession){session=initialSession;await loadDashboard()}
+ else if(initialSession){session=initialSession;await loadDashboard();await checkZibalReturn()}
  else{session=null;location.replace("/login.html"+(location.search||""))}
 }
 initializeAccount().catch(error=>{
