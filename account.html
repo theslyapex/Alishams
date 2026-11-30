@@ -718,7 +718,7 @@ body{font-family:Estedad,Tahoma,sans-serif;background:radial-gradient(ellipse at
   <span id="mfaStatusBadge" style="font-size:11px;border:1px solid #ffffff22;border-radius:99px;padding:6px 10px;color:#c8cbd5">بررسی…</span>
  </div>
  <div id="mfaEnrollArea" style="margin-top:14px">
-  <button id="mfaStartEnroll" class="btn primary" type="button">فعال‌سازی Authenticator</button>
+  <button id="mfaStartEnroll" class="btn primary" type="button">افزودن Authenticator / دستگاه پشتیبان</button>
   <div id="mfaSetupBox" hidden style="margin-top:14px;padding:16px;border:1px solid #d9ff7240;border-radius:16px;background:#d9ff7208">
    <p class="muted">این QR را با Google Authenticator، Microsoft Authenticator یا برنامه مشابه اسکن کن. اگر امکان اسکن نداری، کلید زیر را دستی وارد کن.</p>
    <img id="mfaQr" alt="کد QR راه‌اندازی Authenticator" style="display:block;width:190px;max-width:100%;margin:12px auto;padding:10px;background:#fff;border-radius:12px">
@@ -728,14 +728,9 @@ body{font-family:Estedad,Tahoma,sans-serif;background:radial-gradient(ellipse at
   </div>
  </div>
  <div id="mfaManageArea" hidden style="margin-top:14px">
-  <button id="mfaGenerateRecovery" class="btn" type="button">ساخت کدهای بازیابی</button>
+  <p class="muted">برای پشتیبان‌گیری، یک Authenticator دوم روی دستگاه دیگری اضافه کن. تا ۱۰ عامل احراز هویت قابل ثبت است.</p>
   <button id="mfaDisable" class="btn" type="button" style="margin-inline-start:8px">غیرفعال‌سازی</button>
-  <div id="mfaRecoveryBox" hidden style="margin-top:14px;padding:16px;border:1px solid #b6a0ff55;border-radius:16px;background:#b6a0ff0b">
-   <strong>کدهای بازیابی</strong><p class="muted">هر کد فقط یک‌بار قابل استفاده است. این کدها فقط همین یک‌بار نمایش داده می‌شوند؛ آن‌ها را در جای امن ذخیره کن.</p>
-   <div id="mfaRecoveryCodes" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;direction:ltr"></div>
-   <button id="mfaCopyRecovery" class="btn" type="button" style="margin-top:12px">کپی کدها</button>
   </div>
- </div>
  <p id="securityNotice" class="notice" aria-live="polite"></p>
  <div style="margin-top:18px;padding-top:14px;border-top:1px solid #ffffff12"><p class="muted">برای تغییر رمز عبور، لینک بازیابی به ایمیل حساب ارسال می‌شود.</p><button id="profileResetBtn" class="btn" type="button">ارسال لینک تغییر رمز</button></div>
  <p class="muted" style="margin-top:14px">اطلاعات سفارش‌ها، پروژه‌ها و مکاتبات فقط برای حساب مالک آن‌ها قابل مشاهده است.</p>
@@ -770,7 +765,7 @@ const API=URL+"/functions/v1/customer-account";
 const BALE_API=URL+"/functions/v1/bale-payment";
  const ZIBAL_API="https://api.alishams.ir";
 const REDIRECT="https://alishams.ir/account.html";
-const sb=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,experimental:{recoveryCodes:true}}});
+const sb=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
 const $=id=>document.getElementById(id);
 let session=null, dashboardData=null, clubDashboardData=null;
  let zibalReturnChecked=false;
@@ -804,7 +799,7 @@ async function refreshMfaSecurity(){
   const verified=(data?.totp||[]).filter(x=>x.status==="verified"),pending=(data?.totp||[]).filter(x=>x.status==="unverified");
   $("mfaStatus").textContent=verified.length?"تأیید دومرحله‌ای فعال است.":"تأیید دومرحله‌ای هنوز فعال نشده است.";
   $("mfaStatusBadge").textContent=verified.length?"فعال":"غیرفعال";$("mfaStatusBadge").style.color=verified.length?"#d9ff72":"#c8cbd5";
-  $("mfaEnrollArea").hidden=verified.length>0;$("mfaManageArea").hidden=verified.length===0;
+  $("mfaEnrollArea").hidden=false;$("mfaManageArea").hidden=verified.length===0;
   if(pending.length)pendingTotpFactorId=pending[0].id;
  }catch(e){$("mfaStatus").textContent="وضعیت امنیت حساب دریافت نشد.";$("mfaStatusBadge").textContent="نامشخص";notice("securityNotice",e.message||"بررسی MFA انجام نشد.","error")}
 }
@@ -825,15 +820,6 @@ async function verifyTotpEnrollment(){
   $("mfaSetupBox").hidden=true;$("mfaEnrollCode").value="";notice("securityNotice","تأیید دومرحله‌ای فعال شد.","success");await refreshMfaSecurity();
  }catch(e){notice("securityNotice",e.message||"کد تأیید معتبر نیست.","error")}finally{btn.disabled=false}
 }
-async function generateRecoveryCodes(){
- const btn=$("mfaGenerateRecovery");btn.disabled=true;
- try{
-  const {data,error}=await sb.auth.mfa.recoveryCodes.generate({friendlyName:"Alishams recovery codes"});if(error)throw error;
-  const codes=data.codes||[];$("mfaRecoveryCodes").innerHTML=codes.map(code=>'<code style="display:block;padding:9px;border:1px solid #ffffff20;border-radius:9px;background:#08090d;color:#d9ff72;text-align:center">'+esc(code)+'</code>').join("");
-  $("mfaRecoveryBox").hidden=false;$("mfaCopyRecovery").onclick=()=>navigator.clipboard?.writeText(codes.join("\n")).then(()=>notice("securityNotice","کدهای بازیابی کپی شدند.","success")).catch(()=>notice("securityNotice","کپی خودکار در دسترس نیست؛ کدها را دستی ذخیره کن."));
-  notice("securityNotice","کدهای بازیابی فقط همین یک‌بار نمایش داده می‌شوند؛ آن‌ها را ذخیره کن.","success");
- }catch(e){notice("securityNotice",e.message||"ساخت کدهای بازیابی انجام نشد.","error")}finally{btn.disabled=false}
-}
 async function disableTotp(){
  const code=prompt("برای غیرفعال‌سازی، کد فعلی Authenticator را وارد کن:");if(!code)return;
  try{
@@ -842,12 +828,12 @@ async function disableTotp(){
   const {data:ch,error:ce}=await sb.auth.mfa.challenge({factorId:factor.id});if(ce)throw ce;
   const {error:ve}=await sb.auth.mfa.verify({factorId:factor.id,challengeId:ch.id,code:code.trim()});if(ve)throw ve;
   const {error:ue}=await sb.auth.mfa.unenroll({factorId:factor.id});if(ue)throw ue;
-  $("mfaRecoveryBox").hidden=true;notice("securityNotice","تأیید دومرحله‌ای غیرفعال شد.","success");await refreshMfaSecurity();
+  notice("securityNotice","تأیید دومرحله‌ای غیرفعال شد.","success");await refreshMfaSecurity();
  }catch(e){notice("securityNotice",e.message||"غیرفعال‌سازی انجام نشد.","error")}
 }
 $("mfaStartEnroll").addEventListener("click",startTotpEnrollment);
 $("mfaVerifyEnroll").addEventListener("click",verifyTotpEnrollment);
-$("mfaGenerateRecovery").addEventListener("click",generateRecoveryCodes);
+
 $("mfaDisable").addEventListener("click",disableTotp);
 async function recordAccountSecurityEvent(event){
  try{
