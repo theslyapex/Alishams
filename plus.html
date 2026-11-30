@@ -261,7 +261,7 @@ function renderPaymentState(data){
  const latestZibal=(data?.purchase_history||[]).find(p=>p.payment_provider==="zibal")||null;
  if(latestZibal?.payment_status==="pending"){
   showStatus("درخواست پرداخت آنلاین پلاس+ در تاریخ "+new Date(latestZibal.created_at).toLocaleString("fa-IR")+" ثبت شده است. تا تعیین وضعیت تراکنش، پرداخت دیگری انجام نده.","pending");
-  btn.disabled=true;zibalBtn.disabled=true;btn.textContent="درخواست آنلاین در انتظار تعیین وضعیت";zibalBtn.textContent="پرداخت در حال بررسی";return;
+  btn.disabled=true;zibalBtn.disabled=false;btn.textContent="درخواست آنلاین در انتظار تعیین وضعیت";zibalBtn.textContent="ادامه پرداخت با زیبال";return;
  }
  if(manual?.payment_status==="pending"){
   showStatus("رسید شما در تاریخ "+new Date(manual.created_at).toLocaleString("fa-IR")+" ثبت شده و در انتظار بررسی مدیریت است. تا اعلام نتیجه، درخواست پرداخت دیگری ثبت نکن.","pending");
