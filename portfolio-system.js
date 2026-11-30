@@ -2,7 +2,7 @@ const SB_URL="https://srfldjfrzmtnlabusssq.supabase.co";
 const SB_KEY="sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB";
 const PORTFOLIO_CONFIG={url:SB_URL,key:SB_KEY,bucket:"portfolio-images"};
 let portfolioSB;
-async function getPortfolioSB(){if(!portfolioSB){const m=await import("https://esm.sh/@supabase/supabase-js@2");portfolioSB=m.createClient(SB_URL,SB_KEY);}return portfolioSB;}
+async function getPortfolioSB(){if(!portfolioSB){const m=await import("https://esm.sh/@supabase/supabase-js@2");portfolioSB=m.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});}return portfolioSB;}
 function escapeHTML(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function faNum(n){return new Intl.NumberFormat("fa-IR").format(Number(n)||0);}
 function imageURL(sb,path){if(!path)return "";if(/^https?:\/\//i.test(path))return path;return sb.storage.from(PORTFOLIO_CONFIG.bucket).getPublicUrl(path).data.publicUrl;}
