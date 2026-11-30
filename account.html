@@ -797,7 +797,7 @@ async function refreshMfaSecurity(){
  try{
   const {data,error}=await sb.auth.mfa.listFactors();if(error)throw error;
   const verified=(data?.totp||[]).filter(x=>x.status==="verified"),pending=(data?.totp||[]).filter(x=>x.status==="unverified");
-  $("mfaStatus").textContent=verified.length?"تأیید دومرحله‌ای فعال است.":"تأیید دومرحله‌ای هنوز فعال نشده است.";
+  $("mfaStatus").textContent=verified.length?("تأیید دومرحله‌ای فعال است · "+verified.length+" عامل ثبت‌شده"):"تأیید دومرحله‌ای هنوز فعال نشده است.";
   $("mfaStatusBadge").textContent=verified.length?"فعال":"غیرفعال";$("mfaStatusBadge").style.color=verified.length?"#d9ff72":"#c8cbd5";
   $("mfaEnrollArea").hidden=false;$("mfaManageArea").hidden=verified.length===0;
   if(pending.length)pendingTotpFactorId=pending[0].id;
