@@ -4228,7 +4228,8 @@ rows.innerHTML=list.slice(3,10).map(x=>'<div class="club-row '+(x.is_me?"me":"")
   position:fixed!important;
   left:max(22px,env(safe-area-inset-left))!important;
   right:auto!important;
-  bottom:98px!important;
+  bottom:160px!important;
+  direction:rtl!important;
   width:min(380px,calc(100vw - 44px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
   max-width:calc(100vw - 30px)!important;
   height:min(510px,calc(100dvh - 125px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
@@ -4260,7 +4261,8 @@ rows.innerHTML=list.slice(3,10).map(x=>'<div class="club-row '+(x.is_me?"me":"")
   #alishams-ai-launcher .aai-panel{
     left:max(15px,env(safe-area-inset-left))!important;
     right:auto!important;
-    bottom:84px!important;
+    bottom:142px!important;
+    direction:rtl!important;
     width:min(380px,calc(100vw - 30px - env(safe-area-inset-left) - env(safe-area-inset-right)))!important;
     height:min(500px,calc(100dvh - 112px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
     min-height:260px!important;
@@ -4278,7 +4280,7 @@ rows.innerHTML=list.slice(3,10).map(x=>'<div class="club-row '+(x.is_me?"me":"")
 }
 @media(max-width:350px){
   #alishams-ai-launcher .aai-online{display:none!important}
-  #alishams-ai-launcher .aai-panel{width:calc(100vw - 24px)!important;left:12px!important}
+  #alishams-ai-launcher .aai-panel{width:calc(100vw - 24px)!important;left:12px!important;bottom:142px!important}
 }
 @media(prefers-reduced-motion:reduce){
   #alishams-ai-launcher .aai-trigger:before,
