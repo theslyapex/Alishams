@@ -5382,3 +5382,18 @@ html body dialog#orderDialog select#serviceSelect {
 @media(prefers-reduced-motion:reduce){.game-topup-link,.game-topup-art img,.game-topup-art:before,.game-topup-title,.game-topup-action{transition:none!important}}
 
 </style>
+
+
+<style id="popup-over-ai-layer-fix">
+/* Keep the floating AI assistant below either expanded quick-access popup.
+   Raise the launcher stacking context, not only its panel, so child panels
+   can correctly appear above the AI launcher on mobile and desktop. */
+#site-chat-launcher.is-open,
+#website-order-launcher.is-open{
+  z-index:10020!important;
+}
+#site-chat-launcher.is-open .scl-panel,
+#website-order-launcher.is-open .wol-panel{
+  z-index:1!important;
+}
+</style>
