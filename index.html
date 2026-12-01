@@ -4370,7 +4370,7 @@ rows.innerHTML=list.slice(3,10).map(x=>'<div class="club-row '+(x.is_me?"me":"")
 const trigger=root.querySelector('.aai-trigger'),panel=root.querySelector('.aai-panel'),close=root.querySelector('.aai-close'),form=root.querySelector('.aai-compose'),input=root.querySelector('.aai-input'),messages=root.querySelector('.aai-messages'),send=root.querySelector('.aai-send');const history=[];let busy=false;
 const scroll=()=>{messages.scrollTop=messages.scrollHeight};
 const previewPages={
-'/codm-cp.html':{title:'خرید CP کالاف دیوتی موبایل',desc:'بسته‌های سی‌پی را بررسی کن، روش پرداخت را انتخاب کن و سفارش خودت را ثبت کن.',tag:'فروشگاه بازی',image:'https://alishams.ir/assets/images/codm-cp-cover.jpg'},
+'/codm-cp.html':{title:'خرید CP کالاف دیوتی موبایل',desc:'بسته‌های سی‌پی را بررسی کن، روش پرداخت را انتخاب کن و سفارش خودت را ثبت کن.',tag:'فروشگاه بازی'},
 '/case-studies/baladi.html':{title:'بلدی؟ | بازی واژه‌سازی فارسی',desc:'با بازی فارسی بلدی؟ آشنا شو، مرحله‌ها را پشت سر بگذار و مهارت واژه‌سازی‌ات را محک بزن.',tag:'بازی اندرویدی',image:'https://raw.githubusercontent.com/theslyapex/Alishams/main/assets/images/mobile-apps/baladi/cover.jpg'},
 '/game-coins.html':{title:'خرید سکه بازی بلدی؟',desc:'بسته سکه موردنظرت را انتخاب کن و درخواست شارژ حساب بازی را ثبت کن.',tag:'فروشگاه بازی',image:'https://raw.githubusercontent.com/theslyapex/Alishams/main/assets/images/mobile-apps/baladi/cover.jpg'},
 '/pricing.html':{title:'تعرفه و قیمت خدمات',desc:'خدمات استودیو را بررسی کن و گزینه متناسب با نیاز پروژه‌ات را انتخاب کن.',tag:'خدمات استودیو',image:'https://alishams.ir/assets/images/alishams-studio-workspace.jpg'},
@@ -4378,8 +4378,8 @@ const previewPages={
 '/services/custom-logo-design.html':{title:'طراحی لوگو و هویت بصری',desc:'برای برندت هویت بصری متمایز و لوگوی اختصاصی سفارش بده.',tag:'خدمات طراحی',image:'https://alishams.ir/assets/images/alishams-studio-logo.png'},
 '/services/android-app-game-development.html':{title:'توسعه اپلیکیشن و بازی اندروید',desc:'ایده‌ات را به اپلیکیشن یا بازی اندرویدی تبدیل کن، از طراحی تا آماده‌سازی انتشار.',tag:'توسعه نرم‌افزار',image:'https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=1200&q=85'},
 '/services/motion-graphics.html':{title:'ساخت موشن‌گرافیک تبلیغاتی',desc:'پیام برندت را با موشن‌گرافیک حرفه‌ای و متناسب با بستر انتشار نمایش بده.',tag:'خدمات خلاق',image:'https://alishams.ir/assets/images/iran-ma-social-content.jpg'},
-'/portfolio.html':{title:'نمونه‌کارهای استودیو',desc:'بخشی از پروژه‌ها و تجربه‌های اجرایی استودیو دیجیتال علی شمس را ببین.',tag:'نمونه‌کارها',image:'https://alishams.ir/assets/images/alishams-studio-workspace.jpg'},
-'/tools.html':{title:'ابزارهای آنلاین رایگان',desc:'مجموعه‌ای از ابزارهای کاربردی آنلاین برای کارهای روزمره و تخصصی.',tag:'امکانات رایگان',image:'https://alishams.ir/assets/images/alishams-studio-workspace.jpg'},
+'/portfolio.html':{title:'نمونه‌کارهای استودیو',desc:'بخشی از پروژه‌ها و تجربه‌های اجرایی استودیو دیجیتال علی شمس را ببین.',tag:'نمونه‌کارها'},
+'/tools.html':{title:'ابزارهای آنلاین رایگان',desc:'مجموعه‌ای از ابزارهای کاربردی آنلاین برای کارهای روزمره و تخصصی.',tag:'امکانات رایگان'},
 '/contact-center.html':{title:'مرکز گفت‌وگو و پشتیبانی',desc:'برای دریافت راهنمایی و ارتباط با پشتیبانی از این بخش استفاده کن.',tag:'پشتیبانی',image:'https://alishams.ir/assets/images/alishams-studio-logo.png'}
 };
 const safePreviewUrl=value=>{try{const u=new URL(value);if(u.protocol!=='https:'||!['alishams.ir','www.alishams.ir'].includes(u.hostname))return null;return u}catch{return null}};
