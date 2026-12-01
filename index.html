@@ -1487,6 +1487,32 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 </style>
 </head>
 <body>
+<style id="alishams-vpn-notification-style">
+#alishams-vpn-notification[hidden]{display:none!important}
+#alishams-vpn-notification{position:fixed;z-index:100500;top:calc(14px + env(safe-area-inset-top,0px));right:16px;width:min(390px,calc(100vw - 28px));box-sizing:border-box;direction:rtl;color:#f5f6ef;font-family:Estedad,Tahoma,sans-serif;border:1px solid rgba(217,255,114,.28);border-radius:19px;overflow:hidden;background:linear-gradient(145deg,rgba(30,35,38,.97),rgba(17,20,27,.97) 58%,rgba(28,24,42,.97));box-shadow:0 18px 55px rgba(0,0,0,.42),0 4px 18px rgba(217,255,114,.09),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);opacity:0;transform:translate3d(0,-24px,0) scale(.97);pointer-events:none;transition:transform .42s cubic-bezier(.2,.85,.25,1),opacity .32s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#alishams-vpn-notification.is-visible{opacity:1;transform:translate3d(0,0,0) scale(1);pointer-events:auto}
+#alishams-vpn-notification:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#b6a0ff,#d9ff72,#b6a0ff);opacity:.9}
+#alishams-vpn-notification .avn-head{display:flex;align-items:center;gap:10px;padding:13px 14px 10px}
+#alishams-vpn-notification .avn-logo{width:39px;height:39px;flex:0 0 39px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,rgba(217,255,114,.17),rgba(182,160,255,.16));border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+#alishams-vpn-notification .avn-logo img{width:29px;height:29px;object-fit:contain}
+#alishams-vpn-notification .avn-brand{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
+#alishams-vpn-notification .avn-brand strong{font-size:11px;font-weight:800;color:#e8f2c8;line-height:1.7}
+#alishams-vpn-notification .avn-brand small{font:700 8px/1.5 Manrope,Arial,sans-serif;letter-spacing:.65px;color:#9ea4ad;direction:ltr;text-align:right}
+#alishams-vpn-notification .avn-close{width:28px;height:28px;flex:0 0 28px;border:1px solid rgba(255,255,255,.1);border-radius:50%;background:rgba(255,255,255,.055);color:#b9bdc6;font:500 17px/1 Estedad,Tahoma,sans-serif;cursor:pointer;display:grid;place-items:center}
+#alishams-vpn-notification .avn-body{padding:0 15px 13px}
+#alishams-vpn-notification .avn-title{margin:0 0 5px;color:#d9ff72;font-size:12px;font-weight:800;line-height:1.9}
+#alishams-vpn-notification .avn-message{margin:0;color:#d0d3d9;font-size:10px;font-weight:400;line-height:2.05}
+#alishams-vpn-notification .avn-foot{display:flex;align-items:center;gap:6px;margin-top:9px;color:#9da4ae;font-size:8px;line-height:1.7}
+#alishams-vpn-notification .avn-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#d9ff72;box-shadow:0 0 8px rgba(217,255,114,.65)}
+#alishams-vpn-notification.is-leaving-left{transform:translate3d(-115%,0,0) rotate(-5deg)!important;opacity:0!important}
+#alishams-vpn-notification.is-leaving-right{transform:translate3d(115%,0,0) rotate(5deg)!important;opacity:0!important}
+@media(max-width:600px){#alishams-vpn-notification{top:calc(10px + env(safe-area-inset-top,0px));right:10px;width:calc(100vw - 20px);border-radius:17px}#alishams-vpn-notification .avn-head{padding:11px 12px 8px}#alishams-vpn-notification .avn-body{padding:0 13px 11px}#alishams-vpn-notification .avn-message{font-size:9px;line-height:1.95}}
+@media(prefers-reduced-motion:reduce){#alishams-vpn-notification{transition:none!important}}
+</style>
+<div id="alishams-vpn-notification" role="status" aria-live="polite" aria-label="اعلان امنیت اتصال" hidden>
+ <div class="avn-head"><span class="avn-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی استودیو دیجیتال علی شمس" loading="eager" decoding="async"></span><span class="avn-brand"><strong>اعلان امنیت اتصال</strong><small>ALISHAMS DIGITAL STUDIO</small></span><button class="avn-close" type="button" aria-label="بستن اعلان">×</button></div>
+ <div class="avn-body"><p class="avn-title">کاربر گرامی، سلام</p><p class="avn-message">سامانه هوشمند Alishams Ai با بررسی نشانه‌های اتصال اینترنت شما، احتمال استفاده از VPN یا ابزار تغییر IP را تشخیص داده است. برای انجام مطمئن پرداخت‌های آنلاین و مشاهده صحیح نمادهای اعتماد و اعتبار، از جمله اینماد و زیبال، پیشنهاد می‌کنیم VPN را خاموش کنید و سپس صفحه را دوباره بارگذاری کنید.</p><div class="avn-foot"><span class="avn-dot" aria-hidden="true"></span><span>با سپاس، تیم Alishams Digital Studio</span></div></div>
+</div>
 <script id="footer-vpn-detection">
 (() => {
   const notice = document.getElementById('alishams-vpn-notification');
@@ -1541,6 +1567,8 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   });
 })();
 </script>
+
+
 </body>
 <style id="remove-visible-legacy-order-service">
 /* Keep the native select only as the form's hidden data source; the custom picker below is the sole visible control. */
