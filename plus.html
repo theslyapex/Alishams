@@ -218,7 +218,7 @@ body,button,input,a,.btn,.faq summary{font-family:"Estedad",Tahoma,sans-serif}
 </div>
 <div id="transferPaymentPanel" class="payment-method-panel" hidden>
 <div class="payment-panel-caption"><strong>کارت‌به‌کارت و ارسال رسید</strong><span>ابتدا مبلغ را به شماره کارت زیر واریز کن و سپس تصویر رسید را بفرست.</span></div>
-<div class="transfer-card"><small>شماره کارت جهت واریز</small><strong class="card-number">6219 8619 2709 9035</strong><div class="card-owner">به نام: علی شمس الدینی</div><button type="button" class="btn ghost" id="copyPlusCard" style="margin-top:12px">کپی شماره کارت</button></div>
+<div class="transfer-card"><small>شماره کارت جهت واریز</small><strong class="card-number">۵۰۲۲ ۲۲۹۱ ۵۰۹۲ ۹۶۵۵ ۲</strong><div class="card-owner">به نام: علی شمس الدینی</div><button type="button" class="btn ghost" id="copyPlusCard" style="margin-top:12px">کپی شماره کارت</button></div>
 <label class="file-label" for="plusReceipt"><strong>＋ انتخاب تصویر رسید واریز</strong><small>فرمت‌های JPG، PNG یا WebP · حداکثر حجم ۵ مگابایت</small><input id="plusReceipt" type="file" accept="image/jpeg,image/png,image/webp"></label>
 <div class="file-meta"><img class="preview" id="receiptPreview" alt="پیش‌نمایش رسید"><span class="file-name" id="receiptName">هنوز تصویری انتخاب نشده است.</span></div>
 <button id="buyPlus" type="button" class="btn primary payment-action-button">ارسال رسید برای بررسی مدیریت</button>
@@ -350,7 +350,7 @@ $("choosePlusZibal").addEventListener("click",()=>selectPaymentMethod("zibal"));
 $("choosePlusTransfer").addEventListener("click",()=>selectPaymentMethod("transfer"));
 $("backToPaymentChoicesFromZibal").addEventListener("click",returnToPaymentChoices);
 $("backToPaymentChoicesFromTransfer").addEventListener("click",returnToPaymentChoices);
-$("copyPlusCard").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("6219861927099035");say("شماره کارت کپی شد.","success")}catch{say("کپی انجام نشد؛ شماره کارت را دستی انتخاب کن.","error")}});
+$("copyPlusCard").addEventListener("click",async()=>{try{await navigator.clipboard.writeText("5022291509296552");say("شماره کارت کپی شد.","success")}catch{say("کپی انجام نشد؛ شماره کارت را دستی انتخاب کن.","error")}});
 input.addEventListener("change",()=>{const file=input.files?.[0],preview=$("receiptPreview");if(!file){preview.style.display="none";$("receiptName").textContent="هنوز تصویری انتخاب نشده است.";return}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){input.value="";preview.style.display="none";$("receiptName").textContent="هنوز تصویری انتخاب نشده است.";say("فقط تصویر JPG، PNG یا WebP تا حجم ۵ مگابایت مجاز است.","error");return}preview.src=URL.createObjectURL(file);preview.style.display="block";$("receiptName").textContent=file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";say("")});
 zibalBtn.addEventListener("click",async()=>{
  if(!level3Approved){say("برای خرید پلاس+ باید احراز سطح ۳ حساب کاربری تأیید شده باشد.","error");return}
