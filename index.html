@@ -4286,6 +4286,28 @@ rows.innerHTML=list.slice(3,10).map(x=>'<div class="club-row '+(x.is_me?"me":"")
   #alishams-ai-launcher .aai-trigger:before,
   #alishams-ai-launcher .aai-trigger:after{animation:none!important}
 }
+
+</style>
+<style id="alishams-ai-icon-centering-fix">
+/* Keep the Icon8 image and SVG fallback in one exact centered layer. */
+#alishams-ai-launcher .aai-trigger{position:relative!important;display:grid!important;place-items:center!important}
+#alishams-ai-launcher .aai-trigger img,
+#alishams-ai-launcher .aai-trigger svg{
+  position:absolute!important;
+  left:50%!important;
+  top:50%!important;
+  display:block!important;
+  margin:0!important;
+  padding:0!important;
+  transform:translate(-50%,-50%)!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
+#alishams-ai-launcher .aai-trigger img[hidden],
+#alishams-ai-launcher .aai-trigger svg[hidden]{display:none!important}
+#alishams-ai-launcher .aai-trigger img{width:27px!important;height:27px!important}
+#alishams-ai-launcher .aai-trigger svg{width:27px!important;height:27px!important}
+#alishams-ai-launcher .aai-trigger:hover img{transform:translate(-50%,-50%) rotate(-8deg) scale(1.08)!important}
 </style>
 
 <div id="alishams-ai-launcher">
