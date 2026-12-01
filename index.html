@@ -3423,7 +3423,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
     <div class="footer-enamad-official"><a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=8351537&Code=i249fenOsdRVKRmBs8hLEgsCrTirXrSG" aria-label="مشاهده نماد اعتماد الکترونیکی علی شمس"><img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=8351537&Code=i249fenOsdRVKRmBs8hLEgsCrTirXrSG" alt="نماد اعتماد الکترونیکی" style="cursor:pointer" code="i249fenOsdRVKRmBs8hLEgsCrTirXrSG"></a></div>
     <div id="zibal" class="footer-zibal-trust" aria-label="نشان اعتماد زیبال"><script src="https://zibal.ir/trust/scripts/zibal-trust-v4.js?theme=dark" type="text/javascript"></script></div>
    </div>
-   <span class="footer-vpn-note" aria-label="VPN خود را خاموش کنید">VPN خود را خاموش کنید</span>
+   <span class="footer-vpn-note" aria-label="VPN خود را خاموش کنید" hidden>VPN خود را خاموش کنید</span>
   </section>
   <div class="foot-bottom"><span>© <span id="year"></span> استودیو دیجیتال علی شمس · تمامی حقوق محفوظ است.</span><div class="footer-legal-links"><a href="/terms.html">قوانین و مقررات</a><a href="/contact-center.html">ارتباط با ما</a><a href="/#top">بازگشت به بالا ↑</a></div></div>
  </div>
@@ -5318,6 +5318,57 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
 @media(max-width:430px){#video-showcase .video-showcase-static-art{min-height:330px;padding:15px 13px;border-radius:20px 4px 20px 4px}#video-showcase .fresh-art-stage{grid-template-columns:.9fr 1.1fr;min-height:225px}#video-showcase .fresh-art-wordmark>span{font-size:11px}#video-showcase .fresh-art-wordmark strong{font-size:47px;letter-spacing:-2px}#video-showcase .fresh-art-wordmark small{font-size:9px}#video-showcase .fresh-art-composition{min-height:210px}#video-showcase .fresh-art-vertical{font-size:8px}#video-showcase .fresh-art-top{font-size:9px}#video-showcase .fresh-art-top span:last-child{font-size:8px}#video-showcase .fresh-art-bottom{font-size:9px}}
 @media(prefers-reduced-motion:reduce){#video-showcase .video-showcase-static-art,#video-showcase .video-showcase-static-art *{animation:none!important;transition:none!important}}
 </style>
+<script id="footer-vpn-detection">
+(() => {
+  const note = document.querySelector('.footer-trust-section .footer-vpn-note');
+  if (!note) return;
+
+  const endpoint = 'https://srfldjfrzmtnlabusssq.supabase.co/functions/v1/vpn-status';
+  const publicKey = 'sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB';
+  let lastCheck = 0;
+  let checking = false;
+
+  const hideNotice = () => { note.hidden = true; };
+  const showNotice = () => { note.hidden = false; };
+
+  async function checkVpn(force = false) {
+    const now = Date.now();
+    if (checking || (!force && now - lastCheck < 180000)) return;
+    checking = true;
+    lastCheck = now;
+    try {
+      const response = await fetch(endpoint, {
+        method: 'GET',
+        headers: { apikey: publicKey },
+        cache: 'no-store',
+        credentials: 'omit'
+      });
+      if (!response.ok) throw new Error('VPN lookup unavailable');
+      const result = await response.json();
+      if (result?.ok === true && typeof result.is_vpn === 'boolean') {
+        result.is_vpn ? showNotice() : hideNotice();
+      } else {
+        hideNotice();
+      }
+    } catch {
+      hideNotice();
+    } finally {
+      checking = false;
+    }
+  }
+
+  hideNotice();
+  checkVpn(true);
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible') checkVpn();
+  }, 180000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastCheck >= 180000) {
+      checkVpn(true);
+    }
+  });
+})();
+</script>
 </body>
 <style id="remove-visible-legacy-order-service">
 /* Keep the native select only as the form's hidden data source; the custom picker below is the sole visible control. */
