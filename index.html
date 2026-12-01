@@ -5451,37 +5451,38 @@ html body dialog#orderDialog select#serviceSelect {
 
 
 <style id="footer-vpn-note-persian-style">
-/* Tiny Persian VPN notice, centered at the bottom with a soft alternating glow. */
+/* Compact 3D VPN warning chip, shown only when the visitor's connection is flagged. */
 .footer-trust-section .footer-vpn-note{
   left:50%!important;
   right:auto!important;
   bottom:7px!important;
-  transform:translateX(-50%)!important;
+  box-sizing:border-box!important;
+  padding:3px 10px 4px!important;
+  border:1px solid rgba(217,255,114,.28)!important;
+  border-radius:999px!important;
+  background:linear-gradient(145deg,rgba(217,255,114,.13),rgba(189,162,255,.12) 55%,rgba(12,15,20,.92))!important;
+  box-shadow:0 2px 0 rgba(217,255,114,.16),0 4px 9px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.16),0 0 12px rgba(189,162,255,.12)!important;
+  transform:translateX(-50%) perspective(90px) rotateX(7deg)!important;
   direction:rtl!important;
   font-family:Estedad,Tahoma,sans-serif!important;
-  font-size:7px!important;
-  font-weight:500!important;
-  line-height:1.5!important;
+  font-size:8px!important;
+  font-weight:700!important;
+  line-height:1.45!important;
   letter-spacing:0!important;
   text-transform:none!important;
   white-space:nowrap!important;
-  animation:footerVpnColorPulse 6s ease-in-out infinite!important;
+  color:#e5e9d2!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.65),0 0 7px rgba(217,255,114,.2)!important;
+  animation:footerVpn3DGlow 3.8s ease-in-out infinite!important;
 }
-@keyframes footerVpnColorPulse{
-  0%, 42%{
-    color:#bda2ff;
-    text-shadow:0 0 4px rgba(189,162,255,.28),0 0 9px rgba(189,162,255,.14);
-  }
-  50%, 92%{
-    color:#d9ff72;
-    text-shadow:0 0 4px rgba(217,255,114,.3),0 0 10px rgba(217,255,114,.16);
-  }
-  100%{
-    color:#bda2ff;
-    text-shadow:0 0 4px rgba(189,162,255,.28),0 0 9px rgba(189,162,255,.14);
-  }
+@keyframes footerVpn3DGlow{
+  0%,100%{filter:brightness(.96);box-shadow:0 2px 0 rgba(217,255,114,.14),0 4px 9px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.14),0 0 9px rgba(189,162,255,.1)}
+  50%{filter:brightness(1.12);box-shadow:0 2px 0 rgba(217,255,114,.24),0 5px 12px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.2),0 0 14px rgba(217,255,114,.16)}
+}
+@media(max-width:760px){
+  .footer-trust-section .footer-vpn-note{font-size:7px!important;padding:2px 8px 3px!important;bottom:6px!important}
 }
 @media(prefers-reduced-motion:reduce){
-  .footer-trust-section .footer-vpn-note{animation:none!important;color:#bda2ff!important;text-shadow:none!important}
+  .footer-trust-section .footer-vpn-note{animation:none!important;filter:none!important}
 }
 </style>
