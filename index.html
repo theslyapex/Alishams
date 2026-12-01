@@ -1104,6 +1104,48 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 @media(max-width:480px){#site-chat-launcher{left:max(15px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom))}#site-chat-launcher .scl-trigger{width:56px;height:56px;border-radius:19px}#site-chat-launcher .scl-panel{bottom:72px;width:min(350px,calc(100vw - 30px));padding:15px;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){#site-chat-launcher *,#site-chat-launcher *:before{animation:none!important;transition:none!important}}
 </style>
+
+<style id="alishams-ai-launcher-styles">
+#alishams-ai-launcher{position:fixed;left:max(22px,env(safe-area-inset-left));bottom:102px;z-index:9998;direction:rtl;font-family:Estedad,Tahoma,sans-serif}
+#alishams-ai-launcher .aai-trigger{position:relative;display:grid;place-items:center;width:62px;height:62px;padding:0;border:1px solid #efffb2;border-radius:50%;cursor:pointer;overflow:visible;background:radial-gradient(circle at 32% 24%,#f3ffd0,#dfff8d 38%,#b9e83d);box-shadow:0 12px 34px #0009,0 0 0 6px #d9ff7217,0 0 28px #d9ff7240;transition:transform .28s,box-shadow .28s}
+#alishams-ai-launcher .aai-trigger:before{content:"";position:absolute;inset:-7px;border:1px solid #d9ff7250;border-radius:50%;animation:aaiHalo 3s ease-out infinite;pointer-events:none}
+#alishams-ai-launcher .aai-trigger:after{content:"";position:absolute;top:-35%;left:-65%;width:45%;height:170%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,#ffffffa8,transparent);animation:aaiShine 5.2s ease-in-out infinite;pointer-events:none}
+#alishams-ai-launcher .aai-trigger:hover{transform:translateY(-5px) scale(1.045);box-shadow:0 17px 42px #000a,0 0 0 9px #d9ff7220,0 0 38px #d9ff7260}
+#alishams-ai-launcher .aai-trigger:active{transform:scale(.94)}
+#alishams-ai-launcher .aai-trigger img{position:relative;z-index:1;width:34px;height:34px;object-fit:contain;filter:brightness(0) saturate(100%) invert(10%) sepia(25%) saturate(1060%) hue-rotate(40deg) brightness(93%) contrast(95%);transition:transform .3s}
+#alishams-ai-launcher .aai-trigger:hover img{transform:rotate(-8deg) scale(1.08)}
+#alishams-ai-launcher .aai-trigger svg{position:relative;z-index:1;width:32px;height:32px;fill:none;stroke:#17200b;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#alishams-ai-launcher .aai-label{position:absolute;left:74px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:6px 10px;border:1px solid #d9ff7233;border-radius:999px;background:#151a12ed;color:#e8f5d1;font-size:10px;font-weight:750;opacity:0;visibility:hidden;transition:.2s}
+#alishams-ai-launcher .aai-trigger:hover .aai-label,#alishams-ai-launcher .aai-trigger:focus-visible .aai-label{opacity:1;visibility:visible;transform:translate(-3px,-50%)}
+#alishams-ai-launcher .aai-panel{position:absolute;left:0;bottom:76px;display:flex;flex-direction:column;width:min(370px,calc(100vw - 30px));height:min(490px,calc(100dvh - 205px));min-height:330px;overflow:hidden;border:1px solid #d9ff7238;border-radius:23px;background:linear-gradient(155deg,#1c2119f7,#101310fa 70%);box-shadow:0 25px 80px #000c,0 0 42px #d9ff7210;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(13px) scale(.97);transform-origin:bottom left;transition:opacity .22s,transform .22s,visibility .22s}
+#alishams-ai-launcher.is-open .aai-panel{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1)}
+#alishams-ai-launcher .aai-head{display:flex;align-items:center;gap:10px;padding:14px;border-bottom:1px solid #ffffff16;background:linear-gradient(100deg,#d9ff7210,transparent)}
+#alishams-ai-launcher .aai-head-icon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #d9ff7244;border-radius:12px;background:#d9ff7214}
+#alishams-ai-launcher .aai-head-icon img{width:25px;height:25px;object-fit:contain}
+#alishams-ai-launcher .aai-head-copy{flex:1;min-width:0}
+#alishams-ai-launcher .aai-head-copy strong{display:block;color:#f4f6ec;font-size:13px;font-weight:850}
+#alishams-ai-launcher .aai-head-copy small{display:block;margin-top:3px;color:#a8b29a;font-size:9px}
+#alishams-ai-launcher .aai-online{color:#cce99b;font-size:9px;white-space:nowrap}
+#alishams-ai-launcher .aai-close{display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;border:1px solid #ffffff1c;border-radius:10px;background:#ffffff08;color:#d8dfce;font-size:19px;cursor:pointer}
+#alishams-ai-launcher .aai-messages{display:flex;flex:1;flex-direction:column;gap:10px;overflow:auto;padding:15px 13px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d9ff7240 transparent}
+#alishams-ai-launcher .aai-message{max-width:88%;padding:10px 12px;border:1px solid #ffffff13;border-radius:15px 15px 5px 15px;background:#ffffff09;color:#e8ebdf;font-size:11px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+#alishams-ai-launcher .aai-message.assistant{align-self:flex-start;border-color:#d9ff7226;border-radius:15px 15px 15px 5px;background:linear-gradient(135deg,#d9ff7210,#ffffff06)}
+#alishams-ai-launcher .aai-message.user{align-self:flex-end;background:#d9ff7216;border-color:#d9ff7238}
+#alishams-ai-launcher .aai-message.error{color:#ffd7bd;border-color:#ff9b6840}
+#alishams-ai-launcher .aai-typing{display:inline-flex;gap:4px}.aai-typing i{width:5px;height:5px;border-radius:50%;background:#d9ff72;animation:aaiDot 1s ease-in-out infinite}.aai-typing i:nth-child(2){animation-delay:.15s}.aai-typing i:nth-child(3){animation-delay:.3s}
+#alishams-ai-launcher .aai-compose{display:flex;align-items:flex-end;gap:8px;padding:11px;border-top:1px solid #ffffff16;background:#0d100de8}
+#alishams-ai-launcher .aai-input{flex:1;min-width:0;max-height:90px;min-height:42px;resize:none;padding:10px 12px;border:1px solid #ffffff20;border-radius:13px;outline:none;background:#ffffff08;color:#f5f6ef;font:10px/1.9 Estedad,Tahoma,sans-serif}
+#alishams-ai-launcher .aai-input::placeholder{color:#858e7b}#alishams-ai-launcher .aai-input:focus{border-color:#d9ff7270;box-shadow:0 0 0 3px #d9ff7210}
+#alishams-ai-launcher .aai-send{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border:0;border-radius:13px;background:linear-gradient(145deg,#e5ff9b,#c8f34e);color:#17200b;cursor:pointer;transition:transform .2s,opacity .2s}
+#alishams-ai-launcher .aai-send:hover{transform:translateY(-2px)}#alishams-ai-launcher .aai-send:disabled{opacity:.45;cursor:wait;transform:none}
+#alishams-ai-launcher .aai-send svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#alishams-ai-launcher .aai-note{padding:0 13px 9px;background:#0d100de8;color:#77816c;font-size:8px;text-align:center}
+@keyframes aaiHalo{0%{transform:scale(.92);opacity:.8}75%,100%{transform:scale(1.28);opacity:0}}
+@keyframes aaiShine{0%,65%,100%{left:-65%;opacity:0}72%{opacity:.8}88%{left:125%;opacity:0}}
+@keyframes aaiDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
+@media(max-width:480px){#alishams-ai-launcher{left:max(15px,env(safe-area-inset-left));bottom:86px}#alishams-ai-launcher .aai-trigger{width:56px;height:56px}#alishams-ai-launcher .aai-trigger img{width:31px;height:31px}#alishams-ai-launcher .aai-panel{bottom:69px;width:min(350px,calc(100vw - 30px));height:min(470px,calc(100dvh - 175px));min-height:300px;border-radius:20px}#alishams-ai-launcher .aai-label{display:none}}
+@media(prefers-reduced-motion:reduce){#alishams-ai-launcher *,#alishams-ai-launcher *:before{animation:none!important;transition:none!important}}
+</style>
 <style id="active-store-package-layout">.home-packages-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%;max-width:none;margin-inline:0}.plans-grid{grid-template-columns:minmax(0,1fr)!important;max-width:760px;margin-inline:auto}@media(max-width:760px){.home-packages-grid{grid-template-columns:minmax(0,1fr)!important;max-width:560px;margin-inline:auto}}</style>
 <style id="inactive-home-package-cards">
 .home-package-card.is-inactive{opacity:.74;filter:saturate(.55);cursor:not-allowed;pointer-events:none;transform:none!important;border-color:#ff555566;background:linear-gradient(145deg,#251719,#111318 78%)}
@@ -4149,6 +4191,36 @@ rows.innerHTML=list.slice(3,10).map(x=>'<div class="club-row '+(x.is_me?"me":"")
 }
 #website-order-launcher .wol-close{display:flex!important;align-items:center!important;justify-content:center!important;flex:0 0 31px!important;padding:0!important;line-height:1!important;font-family:Arial,sans-serif!important}
 </style>
+
+<div id="alishams-ai-launcher">
+ <button class="aai-trigger" type="button" aria-label="گفت‌وگو با هوش مصنوعی Alishams AI" aria-expanded="false" aria-controls="alishams-ai-panel">
+  <img src="https://img.icons8.com/ios-filled/100/d9ff72/artificial-intelligence.png" alt="" aria-hidden="true" loading="lazy" decoding="async">
+  <svg viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M12 3.2 14.1 8l4.7 2.1-4.7 2.1-2.1 4.7-2.1-4.7-4.7-2.1L9.9 8 12 3.2Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+  <span class="aai-label">پرسش از Alishams AI</span>
+ </button>
+ <section class="aai-panel" id="alishams-ai-panel" aria-label="گفت‌وگو با Alishams AI" aria-hidden="true">
+  <header class="aai-head"><span class="aai-head-icon"><img src="https://img.icons8.com/ios-filled/100/d9ff72/artificial-intelligence.png" alt="" loading="lazy" decoding="async"></span><span class="aai-head-copy"><strong>Alishams AI</strong><small>دستیار هوشمند استودیو دیجیتال علی شمس</small></span><span class="aai-online">آماده پاسخ‌گویی</span><button class="aai-close" type="button" aria-label="بستن پنجره">×</button></header>
+  <div class="aai-messages" role="log" aria-live="polite"><div class="aai-message assistant">سلام! من دستیار هوشمند Alishams هستم. درباره خدمات، تعرفه‌ها، قوانین، نمونه‌کارها و بخش‌های سایت هر سؤالی داری بپرس.</div></div>
+  <form class="aai-compose"><textarea class="aai-input" rows="1" maxlength="2000" placeholder="سؤالت رو اینجا بنویس..." aria-label="متن پرسش"></textarea><button class="aai-send" type="submit" aria-label="ارسال پرسش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg></button></form>
+  <div class="aai-note">پاسخ‌ها بر اساس اطلاعات عمومی وب‌سایت ارائه می‌شوند.</div>
+ </section>
+</div>
+<script id="alishams-ai-launcher-script">
+(()=>{const root=document.getElementById('alishams-ai-launcher');if(!root||root.dataset.ready)return;root.dataset.ready='1';
+const trigger=root.querySelector('.aai-trigger'),panel=root.querySelector('.aai-panel'),close=root.querySelector('.aai-close'),form=root.querySelector('.aai-compose'),input=root.querySelector('.aai-input'),messages=root.querySelector('.aai-messages'),send=root.querySelector('.aai-send');const history=[];let busy=false;
+const scroll=()=>{messages.scrollTop=messages.scrollHeight};
+const addMessage=(text,kind='assistant')=>{const node=document.createElement('div');node.className='aai-message '+kind;node.textContent=text;messages.appendChild(node);scroll();return node};
+const setOpen=open=>{root.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));panel.setAttribute('aria-hidden',String(!open));if(open)input.focus();else trigger.focus()};
+const setBusy=value=>{busy=value;send.disabled=value;input.disabled=value};
+const sendMessage=async value=>{const message=value.trim();if(!message||busy)return;addMessage(message,'user');input.value='';setBusy(true);const typing=document.createElement('div');typing.className='aai-message assistant';typing.innerHTML='<span class="aai-typing" aria-label="در حال نوشتن"><i></i><i></i><i></i></span>';messages.appendChild(typing);scroll();
+try{const response=await fetch('https://ai.alishams.ir/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,history})});let data={};try{data=await response.json()}catch{}typing.remove();if(!response.ok){addMessage(data.message||'در حال حاضر امکان پاسخ‌گویی وجود ندارد. لطفاً کمی بعد دوباره تلاش کن.','error');return}const answer=typeof data.answer==='string'?data.answer:'پاسخی دریافت نشد. لطفاً دوباره تلاش کن.';addMessage(answer);history.push({role:'user',content:message},{role:'assistant',content:answer});if(history.length>6)history.splice(0,history.length-6);
+}catch(error){typing.remove();addMessage('ارتباط با دستیار برقرار نشد. اتصال اینترنت را بررسی کن و دوباره تلاش کن.','error')}finally{setBusy(false);input.focus()}};
+trigger.addEventListener('click',()=>setOpen(!root.classList.contains('is-open')));close.addEventListener('click',()=>setOpen(false));form.addEventListener('submit',event=>{event.preventDefault();sendMessage(input.value)});input.addEventListener('keydown',event=>{if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();form.requestSubmit()}});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&root.classList.contains('is-open'))setOpen(false)});document.addEventListener('click',event=>{if(root.classList.contains('is-open')&&!root.contains(event.target))setOpen(false)});
+root.querySelector('.aai-trigger img').addEventListener('error',event=>{event.currentTarget.hidden=true;root.querySelector('.aai-trigger svg').hidden=false});
+})();
+</script>
+
 <div id="site-chat-launcher">
  <button class="scl-trigger" type="button" aria-label="باز کردن گزینه‌های گفت‌وگو" aria-expanded="false" aria-controls="site-chat-panel">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.5a8.2 8.2 0 0 1-8.5 8 9.5 9.5 0 0 1-4.1-.9L3 20l1.5-4.2A7.6 7.6 0 0 1 3.5 11.5a8.1 8.1 0 0 1 8.5-8 8.1 8.1 0 0 1 8.5 8Z"/><path d="M8 10h8M8 13.5h5"/></svg>
