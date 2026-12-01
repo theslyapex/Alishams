@@ -5423,6 +5423,49 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
   });
 })();
 </script>
+<style id="alishams-ai-and-vpn-position-fixes">
+/* Keep the AI panel fully inside the viewport above its launcher. */
+#alishams-ai-launcher .aai-panel{
+  height:min(510px,calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+  min-height:min(280px,calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+  max-height:calc(100dvh - 220px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+}
+@media(max-width:480px){
+  #alishams-ai-launcher .aai-panel{
+    height:min(500px,calc(100dvh - 202px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+    min-height:min(260px,calc(100dvh - 202px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+    max-height:calc(100dvh - 202px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  }
+}
+@media(max-width:350px){
+  #alishams-ai-launcher .aai-panel{
+    height:min(480px,calc(100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+    min-height:min(240px,calc(100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))!important;
+    max-height:calc(100dvh - 192px - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important;
+  }
+}
+/* Shift the VPN callout slightly right, with a safe viewport edge on narrow screens. */
+#alishams-vpn-notification{
+  left:auto!important;
+  right:clamp(18px,calc(50% - 165px),calc(100vw - 300px))!important;
+  transform:translate3d(0,calc(-50% - 20px),0) scale(.96)!important;
+}
+#alishams-vpn-notification.is-visible{
+  transform:translate3d(0,-50%,0) scale(1)!important;
+}
+#alishams-vpn-notification.is-leaving-left{
+  transform:translate3d(-120%,-50%,0) rotate(-4deg)!important;
+}
+#alishams-vpn-notification.is-leaving-right{
+  transform:translate3d(120%,-50%,0) rotate(4deg)!important;
+}
+@media(max-width:350px){
+  #alishams-vpn-notification{
+    right:18px!important;
+    width:calc(100vw - 54px)!important;
+  }
+}
+</style>
 </body>
 <style id="remove-visible-legacy-order-service">
 /* Keep the native select only as the form's hidden data source; the custom picker below is the sole visible control. */
