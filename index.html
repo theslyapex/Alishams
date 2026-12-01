@@ -5322,10 +5322,10 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
 
 <style id="alishams-vpn-notification-style">
 #alishams-vpn-notification[hidden]{display:none!important}
-#alishams-vpn-notification{position:fixed;z-index:100500;top:68vh;left:50%;right:auto;width:min(310px,calc(100vw - 42px));box-sizing:border-box;direction:rtl;color:#f5f7f0;font-family:Estedad,Tahoma,sans-serif;border:1px solid rgba(217,255,114,.2);border-radius:19px;overflow:visible;background:linear-gradient(145deg,rgba(25,30,33,.985),rgba(13,16,22,.985) 64%,rgba(27,23,39,.985));box-shadow:0 16px 42px rgba(0,0,0,.42),0 4px 17px rgba(185,160,255,.1),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;transform:translate3d(-50%,calc(-50% - 20px),0) scale(.96);pointer-events:none;transition:transform .42s cubic-bezier(.2,.85,.25,1),opacity .3s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#alishams-vpn-notification{position:fixed;z-index:100500;top:68vh;left:50%;right:auto;width:min(282px,calc(100vw - 54px));box-sizing:border-box;direction:rtl;color:#f5f7f0;font-family:Estedad,Tahoma,sans-serif;border:1px solid rgba(217,255,114,.2);border-radius:22px 22px 22px 7px;background:linear-gradient(145deg,rgba(25,30,33,.985),rgba(13,16,22,.985) 64%,rgba(27,23,39,.985));box-shadow:0 16px 42px rgba(0,0,0,.42),0 4px 17px rgba(185,160,255,.1),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;transform:translate3d(-50%,calc(-50% - 20px),0) scale(.96);pointer-events:none;transition:transform .42s cubic-bezier(.2,.85,.25,1),opacity .3s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #alishams-vpn-notification.is-visible{opacity:1;transform:translate3d(-50%,-50%,0) scale(1);pointer-events:auto}
-#alishams-vpn-notification:before{content:"";position:absolute;z-index:0;top:1px;left:1px;right:1px;height:2px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,#b6a0ff 0%,#d9ff72 48%,#b6a0ff 100%);pointer-events:none}
-#alishams-vpn-notification:after{content:"";position:absolute;z-index:-1;bottom:-9px;left:34px;width:19px;height:11px;background:#151820;clip-path:polygon(0 0,100% 0,0 100%);filter:drop-shadow(0 3px 3px rgba(0,0,0,.22));pointer-events:none}
+#alishams-vpn-notification:before{content:none!important}
+#alishams-vpn-notification:after{content:none!important}
 #alishams-vpn-notification .avn-head{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 12px 7px}
 #alishams-vpn-notification .avn-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none}
 #alishams-vpn-notification .avn-icon img{display:block;width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(217,255,114,.3))}
@@ -5340,11 +5340,11 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
 #alishams-vpn-notification .avn-message{margin:0;color:#d0d4dc;font-size:9px;font-weight:400;line-height:1.85;text-align:justify}
 #alishams-vpn-notification .avn-foot{display:flex;align-items:center;gap:6px;margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07);color:#9ca4af;font-size:7px;line-height:1.6}
 #alishams-vpn-notification .avn-dot{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#d9ff72;box-shadow:0 0 8px rgba(217,255,114,.7)}
-#alishams-vpn-notification .avn-progress{position:relative;z-index:1;height:2px;margin:0 1px 1px;overflow:hidden;border-radius:0 0 17px 17px;background:rgba(255,255,255,.07);direction:ltr}
+#alishams-vpn-notification .avn-progress{position:absolute;z-index:3;top:0;left:18px;right:18px;height:2px;margin:0;overflow:hidden;border-radius:0 0 5px 5px;background:rgba(255,255,255,.07);direction:ltr}
 #alishams-vpn-notification .avn-progress span{display:block;width:100%;height:100%;transform-origin:left center;background:linear-gradient(90deg,#b6a0ff,#d9ff72);transition:width 1s linear}
 #alishams-vpn-notification.is-leaving-left{transform:translate3d(calc(-50% - 115%),-50%,0) rotate(-4deg)!important;opacity:0!important}
 #alishams-vpn-notification.is-leaving-right{transform:translate3d(calc(-50% + 115%),-50%,0) rotate(4deg)!important;opacity:0!important}
-@media(max-width:600px){#alishams-vpn-notification{top:68vh;width:min(310px,calc(100vw - 42px));border-radius:18px}#alishams-vpn-notification .avn-head{padding:9px 11px 6px}#alishams-vpn-notification .avn-body{padding:0 11px 8px}#alishams-vpn-notification .avn-message{font-size:8.5px;line-height:1.8}}
+@media(max-width:600px){#alishams-vpn-notification{top:68vh;width:min(282px,calc(100vw - 54px));border-radius:21px 21px 21px 7px}#alishams-vpn-notification .avn-head{padding:8px 10px 5px}#alishams-vpn-notification .avn-body{padding:0 10px 7px}#alishams-vpn-notification .avn-message{font-size:8px;line-height:1.75}}#alishams-vpn-notification .avn-head{padding:9px 11px 6px}#alishams-vpn-notification .avn-body{padding:0 11px 8px}#alishams-vpn-notification .avn-message{font-size:8.5px;line-height:1.8}}
 @media(prefers-reduced-motion:reduce){#alishams-vpn-notification{transition:none!important}#alishams-vpn-notification .avn-progress span{transition:none!important}}
 </style>
 <div id="alishams-vpn-notification" role="status" aria-live="polite" aria-label="اعلان امنیت اتصال" hidden>
