@@ -5400,20 +5400,37 @@ html body dialog#orderDialog select#serviceSelect {
 
 
 <style id="footer-vpn-note-persian-style">
-/* Persian VPN notice: small, centered at the bottom of the trust card. */
+/* Tiny Persian VPN notice, centered at the bottom with a soft alternating glow. */
 .footer-trust-section .footer-vpn-note{
   left:50%!important;
   right:auto!important;
-  bottom:9px!important;
+  bottom:7px!important;
   transform:translateX(-50%)!important;
   direction:rtl!important;
   font-family:Estedad,Tahoma,sans-serif!important;
-  font-size:9px!important;
+  font-size:7px!important;
   font-weight:500!important;
-  line-height:1.6!important;
+  line-height:1.5!important;
   letter-spacing:0!important;
   text-transform:none!important;
   white-space:nowrap!important;
-  color:rgba(222,225,239,.62)!important;
+  animation:footerVpnColorPulse 6s ease-in-out infinite!important;
+}
+@keyframes footerVpnColorPulse{
+  0%, 42%{
+    color:#bda2ff;
+    text-shadow:0 0 4px rgba(189,162,255,.28),0 0 9px rgba(189,162,255,.14);
+  }
+  50%, 92%{
+    color:#d9ff72;
+    text-shadow:0 0 4px rgba(217,255,114,.3),0 0 10px rgba(217,255,114,.16);
+  }
+  100%{
+    color:#bda2ff;
+    text-shadow:0 0 4px rgba(189,162,255,.28),0 0 9px rgba(189,162,255,.14);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .footer-trust-section .footer-vpn-note{animation:none!important;color:#bda2ff!important;text-shadow:none!important}
 }
 </style>
