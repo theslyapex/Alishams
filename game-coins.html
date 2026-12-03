@@ -178,6 +178,7 @@ img,svg,a,button{-webkit-user-drag:none!important;user-drag:none!important}
  ]
 }
 </script>
+<script src="/payment-vpn-guard.js" defer></script>
 </head>
 <body>
 <header class="wrap top">
@@ -494,6 +495,7 @@ form.addEventListener('submit',async e=>{
   location.assign('/login.html?next='+encodeURIComponent(next.pathname+next.search));
   return;
  }
+ if(paymentMethod.value==='zibal' && await window.alishamsPaymentVpnCheck?.())return;
  statusBox.className='status';statusBox.textContent='در حال ثبت درخواست…';submit.disabled=true;
  try{
   const data=new FormData(form),method=paymentMethod.value,file=data.get('receipt');
