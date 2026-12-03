@@ -71,15 +71,16 @@ Deno.serve(async (req: Request) => {
     const authHeader = req.headers.get("Authorization") || "";
     let userId: string | null = null;
     let userEmail = "";
+    let emailConfirmed = false;
     if (authHeader.startsWith("Bearer ") && ANON) {
       const auth = createClient(URL, ANON, { auth: { persistSession: false, autoRefreshToken: false } });
       const { data } = await auth.auth.getUser(authHeader.slice(7));
       userId = data?.user?.id || null;
       userEmail = String(data?.user?.email || "").trim().toLowerCase();
+      emailConfirmed = !!data?.user?.email_confirmed_at;
     }
-    if (paymentProvider === "zibal") {
-      if (!userId || !userEmail) return out({ error: "برای پرداخت آنلاین ابتدا وارد حساب کاربری شو." }, 401, origin);
-      email = userEmail;
+    if (paymentProvider === "zibal" && (!userId || !userEmail || !emailConfirmed || userEmail !== email)) {
+      return out({ error: "برای پرداخت آنلاین باید وارد حساب کاربری شوی و ایمیل فرم با ایمیل حساب یکسان باشد." }, 401, origin);
     }
 
     let bytes = new Uint8Array();
@@ -106,19 +107,18 @@ Deno.serve(async (req: Request) => {
     const { count, error: rateError } = await db.from("baladi_coin_purchase_requests")
       .select("id", { count: "exact", head: true }).eq("email", email)
       .gte("created_at", new Date(Date.now() - 60 * 60 * 1000).toISOString())
-      .neq("status", "rejected");
+      .neq("payment_status", "failed");
     if (rateError) throw rateError;
     if ((count || 0) >= 3) return out({ error: "برای این ایمیل در یک ساعت اخیر سه درخواست ثبت شده است. کمی بعد دوباره تلاش کن." }, 429, origin);
 
     if (paymentProvider === "card_transfer") {
       const ext = mime === "application/pdf" ? "pdf" : mime === "image/png" ? "png" : mime === "image/webp" ? "webp" : "jpg";
-      const requestCodeForPath = "BAL-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomUUID().slice(0, 6).toUpperCase();
-      path = new Date().toISOString().slice(0, 10) + "/" + requestCodeForPath + "." + ext;
+      const requestCode = "BAL-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomUUID().slice(0, 6).toUpperCase();
+      path = new Date().toISOString().slice(0, 10) + "/" + requestCode + "." + ext;
       const { error: uploadError } = await db.storage.from("baladi-coin-receipts").upload(path, bytes, { contentType: mime, upsert: false });
       if (uploadError) throw uploadError;
     }
 
-    const requestCode = "BAL-" + Date.now().toString(36).toUpperCase() + "-" + crypto.randomUUID().slice(0, 6).toUpperCase();
     const { data: inserted, error: insertError } = await db.from("baladi_coin_purchase_requests").insert({
       request_code: requestCode,
       user_id: userId,
