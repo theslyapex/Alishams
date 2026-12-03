@@ -1542,9 +1542,10 @@ const requestedSection=new URLSearchParams(location.search).get("section");if(re
 let aiHistoryActiveId=null;
 async function loadAiHistory(){
  const list=$("aiConversationList"),thread=$("aiConversationMessages"),heading=$("aiConversationHeading"),noticeBox=$("aiHistoryNotice"),continueWrap=$("aiContinueWrap");
- if(!list||!session?.user?.id){if(noticeBox)noticeBox.textContent="برای مشاهده تاریخچه، ابتدا وارد حساب کاربری شو.";return}
+ if(!list)return;
  list.innerHTML='<div class="empty">در حال دریافت مکالمات…</div>';noticeBox.textContent="در حال همگام‌سازی تاریخچه…";
  try{
+  const {data:authData,error:authError}=await sb.auth.getSession();if(authError)throw authError;if(!authData.session){noticeBox.textContent="برای مشاهده تاریخچه، ابتدا وارد حساب کاربری شو.";list.innerHTML='<div class="empty">ورود به حساب لازم است.</div>';return}session=authData.session;
   const {data,error}=await sb.from("ai_conversations").select("id,title,created_at,last_message_at").order("last_message_at",{ascending:false}).limit(1000);
   if(error)throw error;
   list.replaceChildren();aiHistoryActiveId=null;continueWrap.hidden=true;heading.textContent="یک مکالمه را انتخاب کن";thread.innerHTML='<div class="empty">برای مشاهده پیام‌ها، یکی از مکالمات را انتخاب کن.</div>';
