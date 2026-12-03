@@ -1,0 +1,2 @@
+alter table public.baladi_coin_purchase_requests drop constraint if exists baladi_coin_purchase_requests_check;
+alter table public.baladi_coin_purchase_requests drop constraint if exists baladi_coin_purchase_requests_amount_toman_check;
