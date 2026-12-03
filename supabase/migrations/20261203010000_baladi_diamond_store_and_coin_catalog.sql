@@ -9,6 +9,7 @@ alter table public.baladi_coin_purchase_requests
 alter table public.baladi_coin_purchase_requests
   drop constraint if exists baladi_coin_purchase_requests_coins_check,
   drop constraint if exists baladi_coin_purchase_requests_amount_toman_check,
+  drop constraint if exists baladi_coin_purchase_requests_check,
   drop constraint if exists baladi_coin_purchase_requests_product_type_check,
   drop constraint if exists baladi_coin_purchase_requests_diamonds_check,
   drop constraint if exists baladi_coin_purchase_requests_package_amount_check;
