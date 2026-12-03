@@ -24,12 +24,10 @@ alter table public.baladi_coin_purchase_requests
         product_type = 'coins'
         and diamonds = 0
         and (
-          (coins = 1000 and amount_toman in (8900,20000))
+          amount_toman = (coins / 1000) * 8900
+          or (coins = 1000 and amount_toman = 20000)
           or (coins = 2500 and amount_toman = 45000)
-          or (coins = 3000 and amount_toman = 26700)
-          or (coins = 5000 and amount_toman = 44500)
           or (coins = 6000 and amount_toman = 162000)
-          or (coins = 10000 and amount_toman = 89000)
           or (coins = 12000 and amount_toman = 225000)
           or (coins = 25000 and amount_toman = 455000)
           or (coins = 100000 and amount_toman = 1500000)
@@ -47,6 +45,9 @@ create index if not exists baladi_coin_purchase_requests_product_type_created_id
   on public.baladi_coin_purchase_requests(product_type, created_at desc);
 
 -- A separate event type makes diamond purchases auditable without changing coin totals.
+alter table public.baladi_game_events
+  add column if not exists diamond_delta integer not null default 0;
+
 alter table public.baladi_game_events
   drop constraint if exists baladi_game_events_event_type_check;
 
@@ -66,6 +67,9 @@ alter table public.baladi_game_events
     'admin_coin_adjustment',
     'bazaar_coin_purchase',
     'coin_purchase_approved',
+    'group_ad_purchase',
+    'daily_wheel_reward',
+    'bazaar_diamond_purchase',
     'diamond_purchase_approved'
   ]::text[]));
 
@@ -140,9 +144,9 @@ begin
   end if;
 
   insert into public.baladi_game_events
-    (user_id,event_type,event_key,coin_delta,metadata,created_at)
+    (user_id,event_type,event_key,coin_delta,diamond_delta,metadata,created_at)
   values
-    (r.user_id,v_event_type,v_event_key,v_coins_added,
+    (r.user_id,v_event_type,v_event_key,v_coins_added,v_diamonds_added,
      jsonb_build_object(
        'request_code',r.request_code,
        'product_type',r.product_type,
@@ -250,9 +254,9 @@ begin
     raise exception 'این بسته قبلاً به حساب بازیکن شارژ شده است.';
   end if;
 
-  insert into public.baladi_game_events(user_id,event_type,event_key,coin_delta,metadata,created_at)
+  insert into public.baladi_game_events(user_id,event_type,event_key,coin_delta,diamond_delta,metadata,created_at)
   values (
-    v_user_id,v_event_type,v_event_key,v_coins_added,
+    v_user_id,v_event_type,v_event_key,v_coins_added,v_diamonds_added,
     jsonb_build_object(
       'request_code',v_request.request_code,
       'product_type',v_request.product_type,
