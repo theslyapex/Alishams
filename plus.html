@@ -181,7 +181,8 @@ body,button,input,a,.btn,.faq summary{font-family:"Estedad",Tahoma,sans-serif}
             l.src=c,
             a.appendChild(l);
         }(window,document,"yektanet");
-        </script></head>
+        </script><script src="/payment-vpn-guard.js" defer></script>
+</head>
 <body>
 <div id="site-header"></div><script src="/site-header.js?v=20261129-header-mount-fix" defer></script>
 <main class="wrap">
@@ -354,6 +355,7 @@ $("copyPlusCard").addEventListener("click",async()=>{try{await navigator.clipboa
 input.addEventListener("change",()=>{const file=input.files?.[0],preview=$("receiptPreview");if(!file){preview.style.display="none";$("receiptName").textContent="هنوز تصویری انتخاب نشده است.";return}if(!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>5*1024*1024){input.value="";preview.style.display="none";$("receiptName").textContent="هنوز تصویری انتخاب نشده است.";say("فقط تصویر JPG، PNG یا WebP تا حجم ۵ مگابایت مجاز است.","error");return}preview.src=URL.createObjectURL(file);preview.style.display="block";$("receiptName").textContent=file.name+" · "+(file.size/1024/1024).toFixed(2)+" MB";say("")});
 zibalBtn.addEventListener("click",async()=>{
  if(!level3Approved){say("برای خرید پلاس+ باید احراز سطح ۳ حساب کاربری تأیید شده باشد.","error");return}
+ if(await window.alishamsPaymentVpnCheck?.())return;
  zibalBtn.disabled=true;const old=zibalBtn.textContent;zibalBtn.textContent="در حال ایجاد پرداخت…";
  try{
   const {data,error}=await sb.auth.getSession();if(error||!data.session)throw new Error("ابتدا وارد حساب کاربری شو.");
