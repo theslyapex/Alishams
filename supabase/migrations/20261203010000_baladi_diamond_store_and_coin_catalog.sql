@@ -23,6 +23,8 @@ alter table public.baladi_coin_purchase_requests
       (
         product_type = 'coins'
         and diamonds = 0
+        and coins between 1000 and 100000
+        and coins % 1000 = 0
         and (
           amount_toman = (coins / 1000) * 8900
           or (coins = 1000 and amount_toman = 20000)
