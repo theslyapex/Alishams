@@ -20,8 +20,9 @@ function renderAiHistory(){
  const userById=new Map((d.users||[]).map(u=>[u.id,u]));
  const filtered=conversations.filter(conv=>{
   const user=userById.get(conv.user_id)||{},email=user.email||"",name=user.user_metadata?.full_name||user.user_metadata?.name||"";
-  const first=(messages.find(m=>m.conversation_id===conv.id&&m.role==="user")?.content)||"";
-  return [conv.title,email,name,first].join(" ").toLowerCase().includes(q);
+  const conversationMessages=messages.filter(m=>m.conversation_id===conv.id);
+  const fullText=conversationMessages.map(m=>m.content).join(" ");
+  return [conv.title,email,name,fullText].join(" ").toLowerCase().includes(q);
  });
  $("title").textContent="مکالمات Alishams AI · "+n(filtered.length)+" مورد";
  if(d.aiHistoryError){$("table").innerHTML='<div class="empty">دریافت تاریخچه هوش مصنوعی انجام نشد: '+esc(d.aiHistoryError)+'</div>';return}
