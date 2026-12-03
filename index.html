@@ -1140,6 +1140,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 #alishams-ai-launcher .aai-send:hover{transform:translateY(-2px)}#alishams-ai-launcher .aai-send:disabled{opacity:.45;cursor:wait;transform:none}
 #alishams-ai-launcher .aai-send svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #alishams-ai-launcher .aai-note{padding:0 13px 9px;background:#0d100de8;color:#77816c;font-size:8px;text-align:center}
+#alishams-ai-launcher .aai-vpn-notice{margin:10px 12px 0;padding:9px 11px;border:1px solid #d9ff7240;border-radius:11px;background:linear-gradient(110deg,#d9ff7210,#ffffff05);color:#cbd4bd;font-size:9px;line-height:2;text-align:right}#alishams-ai-launcher .aai-vpn-notice strong{color:#e5ff9b;font-weight:800}#alishams-ai-launcher .aai-vpn-notice span{color:#9ba68e}
 @keyframes aaiHalo{0%{transform:scale(.92);opacity:.8}75%,100%{transform:scale(1.28);opacity:0}}
 @keyframes aaiShine{0%,65%,100%{left:-65%;opacity:0}72%{opacity:.8}88%{left:125%;opacity:0}}
 @keyframes aaiDot{0%,60%,100%{transform:translateY(0);opacity:.45}30%{transform:translateY(-4px);opacity:1}}
@@ -4363,6 +4364,7 @@ rows.innerHTML=list.slice(3,10).map(x=>'<div class="club-row '+(x.is_me?"me":"")
  </button>
  <section class="aai-panel" id="alishams-ai-panel" aria-label="گفت‌وگو با Alishams AI" aria-hidden="true">
   <header class="aai-head"><span class="aai-head-icon"><img src="https://img.icons8.com/ios-filled/100/d9ff72/bot.png" alt="" loading="lazy" decoding="async"></span><span class="aai-head-copy"><strong>Alishams AI</strong><small>دستیار هوشمند استودیو دیجیتال علی شمس</small></span><span class="aai-online">آماده پاسخ‌گویی</span><button class="aai-close" type="button" aria-label="بستن پنجره">×</button></header>
+  <div class="aai-vpn-notice" role="note"><strong>اطلاعیه دسترسی:</strong> برای مکالمه با دستیار هوشمند Alishams AI، متأسفانه باید VPN روشن باشد. <span>سایر بخش‌های وب‌سایت Alishams بدون نیاز به VPN قابل استفاده هستند.</span></div>
   <div class="aai-messages" role="log" aria-live="polite"><div class="aai-message assistant">سلام! من دستیار هوشمند Alishams هستم. درباره خدمات، تعرفه‌ها، قوانین، نمونه‌کارها و بخش‌های سایت هر سؤالی داری بپرس.</div></div>
   <form class="aai-compose"><textarea class="aai-input" rows="1" maxlength="2000" placeholder="سؤالت رو اینجا بنویس..." aria-label="متن پرسش"></textarea><button class="aai-send" type="submit" aria-label="ارسال پرسش"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 8-16 8 3-8-3-8Z"/><path d="M7 12h13"/></svg></button></form>
   <div class="aai-note">در صورت ورود به حساب، پیام‌ها و پاسخ‌ها برای نمایش تاریخچه ذخیره می‌شوند و در پنل مدیریت نیز قابل مشاهده‌اند. تاریخچه قابل حذف نیست.</div>
