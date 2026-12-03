@@ -4428,10 +4428,13 @@ window.alishamsAiPushNotice=(text,key='')=>{if(typeof text!=='string'||!text.tri
 const addMessage=(text,kind='assistant')=>{const node=document.createElement('div');node.className='aai-message '+kind;if(kind==='assistant')renderAssistant(node,text);else node.textContent=text;messages.appendChild(node);scroll();return node};
 const setOpen=open=>{root.classList.toggle('is-open',open);trigger.setAttribute('aria-expanded',String(open));panel.setAttribute('aria-hidden',String(!open));if(open)input.focus();else trigger.focus()};
 async function restoreAiConversation(){
- const requestedId=new URLSearchParams(window.location.search).get("ai_conversation");
+ const params=new URLSearchParams(window.location.search);
+ const requestedId=params.get("ai_conversation");
+ const startNew=params.get("ai_new")==="1";
  try{
   const identity=await getAiIdentity();if(!identity)return;
   aiUserId=identity.userId;
+  if(startNew){aiConversationId=null;try{localStorage.removeItem(aiConversationStorageKey(identity.userId))}catch{}params.delete("ai_new");window.history.replaceState({}, "", window.location.pathname+(params.toString()?"?"+params.toString():"")+window.location.hash);return}
   let conversationId=requestedId;
   if(!conversationId){try{conversationId=localStorage.getItem(aiConversationStorageKey(identity.userId))||null}catch{}}
   if(!conversationId){
