@@ -1148,8 +1148,8 @@ function renderFinance(data={}){
  const projects=data.projects||[],payments=data.payments||[],intents=data.balePaymentIntents||data.paymentIntents||[],plus=data.plus||{};
  const records=[],zibalRows=data.zibalTransactions||[],usedZibal=new Set();
  const statusKey=v=>String(v||"pending").toLowerCase().trim();
- const statusText=v=>({paid:"موفق",confirmed:"موفق",verified:"موفق",approved:"موفق",credited:"موفق",consumed:"موفق",test_paid:"موفق · آزمایشی",pending:"در انتظار",requested:"در انتظار",reviewing:"در انتظار بررسی",precheckout:"در انتظار",processing:"در حال پردازش",verification_pending:"در انتظار تأیید",paid_review:"در انتظار بررسی",failed:"ناموفق",rejected:"ناموفق",error:"ناموفق",declined:"ناموفق",cancelled:"لغوشده",canceled:"لغوشده",void:"لغوشده",expired:"منقضی‌شده",refunded:"برگشت‌خورده",refund:"برگشت‌خورده",reversed:"برگشت‌خورده",returned:"برگشت‌خورده",chargeback:"برگشت‌خورده"}[statusKey(v)]||String(v||"در انتظار"));
- const statusClass=v=>["paid","confirmed","verified","approved","credited","consumed","test_paid"].includes(statusKey(v))?"paid":["failed","rejected","error","declined","cancelled","canceled","void","expired","refunded","refund","reversed","returned","chargeback"].includes(statusKey(v))?"failed":"pending";
+ const statusText=v=>({paid:"موفق",success:"موفق",successful:"موفق",succeeded:"موفق",confirmed:"موفق",verified:"موفق",approved:"موفق",credited:"موفق",consumed:"موفق",test_paid:"موفق · آزمایشی",pending:"در انتظار",requested:"در انتظار",reviewing:"در انتظار بررسی",precheckout:"در انتظار",processing:"در حال پردازش",verification_pending:"در انتظار تأیید",paid_review:"در انتظار بررسی",failed:"ناموفق",rejected:"ناموفق",error:"ناموفق",declined:"ناموفق",cancelled:"لغوشده",canceled:"لغوشده",void:"لغوشده",expired:"منقضی‌شده",refunded:"برگشت‌خورده",refund:"برگشت‌خورده",reversed:"برگشت‌خورده",returned:"برگشت‌خورده",chargeback:"برگشت‌خورده"}[statusKey(v)]||String(v||"در انتظار"));
+ const statusClass=v=>["paid","success","successful","succeeded","confirmed","verified","approved","credited","consumed","test_paid"].includes(statusKey(v))?"paid":["failed","rejected","error","declined","cancelled","canceled","void","expired","refunded","refund","reversed","returned","chargeback"].includes(statusKey(v))?"failed":"pending";
  const methodText=v=>({zibal:"زیبال",card_transfer:"کارت‌به‌کارت",bazaar:"بازار",cafebazaar:"بازار",bale:"بله",wallet:"کیف پول",cash:"نقدی",bank_transfer:"انتقال بانکی",generic:"زیبال"}[String(v||"").toLowerCase()]||String(v||"ثبت نشده"));
  const zibalFor=(types,id,transactionId)=>{
   const row=(transactionId&&zibalRows.find(z=>String(z.id)===String(transactionId)))||zibalRows.find(z=>types.includes(String(z.source_type||""))&&String(z.source_id||"")===String(id||""));
@@ -1163,7 +1163,7 @@ function renderFinance(data={}){
  (data.orders||[]).filter(o=>!o.project_id&&Number(o.payable_amount||o.quoted_price||0)>0).forEach(o=>records.push({kind:"project",title:"پیشنهاد مالی سفارش · "+(o.title||"سفارش"),detail:"مبلغ اعلام‌شده توسط استودیو · وضعیت سفارش: "+statusLabel(o.status),amount:Number(o.payable_amount||o.quoted_price||0),status:"pending",date:o.updated_at||o.created_at,id:o.tracking_code||o.id||"",method:"ثبت سفارش",tracking:o.tracking_code||"",link:"/order-tracking.html",linkLabel:"پیگیری سفارش"}));
  payments.forEach(x=>{
   const p=projectById(x.project_id),z=zibalFor(["project_payment","project","project_payments"],x.id,x.zibal_transaction_id);
-  records.push({kind:"project",title:p?.title||"پرداخت پروژه",detail:"پرداخت پروژه"+(x.note?" · "+x.note:""),amount:Number(x.amount||0),status:paymentState(x.confirmed?"paid":"pending",z),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:paymentMethod(x.method,z),tracking:paymentRef(x.note,z),link:"/project-tracking.html"});
+  records.push({kind:"project",title:p?.title||"پرداخت پروژه",detail:"پرداخت پروژه"+(x.note?" · "+x.note:""),amount:Number(x.amount||0),status:paymentState(x.confirmed?"paid":"pending",z),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:paymentMethod(x.method,z),tracking:paymentRef("",z),link:"/project-tracking.html"});
  });
  intents.forEach(x=>{
   if(payments.some(p=>String(p.payment_intent_id||"")===String(x.id)&&p.confirmed))return;
@@ -1204,7 +1204,7 @@ function renderFinance(data={}){
   const sourceNames={generic:"حمایت مالی",support:"حمایت مالی",donation:"حمایت مالی",support_donation:"حمایت مالی",baladi_coin_order:"خرید سکه بلدی؟",plus_purchase:"خرید پلاس+",codm_cp_order:"خرید CP کالاف",website_care_subscription:"اشتراک نگهداری وب‌سایت",project_payment:"پرداخت پروژه"};
   records.push({kind:isSupport?"wallet":source==="website_care_subscription"?"care":source==="plus_purchase"?"plus":source==="baladi_coin_order"||source==="codm_cp_order"?"digital":"project",title:sourceNames[source]||"پرداخت آنلاین",detail:"تراکنش ثبت‌شده در درگاه زیبال",amount:Number(z.amount_toman||0),status:z.status||"pending",date:z.verified_at||z.created_at,id:z.order_id||z.id||"",method:"زیبال",tracking:z.zibal_ref_number||z.zibal_track_id||z.order_id||"",link:isSupport?"/support.html":""});
  });
- records.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0)); records.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
+ records.sort((a,b)=>new Date(b.date||0)-new Date(a.date||0));
  const confirmedTotal=records.filter(x=>statusClass(x.status)==="paid").reduce((n,x)=>n+Number(x.amount||0),0);
  const pending=records.filter(x=>statusClass(x.status)==="pending").reduce((n,x)=>n+n.amount,0);
  const outstanding=projects.reduce((n,p)=>{const paid=payments.filter(x=>x.project_id===p.id&&x.confirmed).reduce((a,x)=>a+Number(x.amount||0),0);const total=Math.max(0,Number(p.total_price||0)-Number(p.discount_amount||0));return n+Math.max(0,total-paid)},0);
