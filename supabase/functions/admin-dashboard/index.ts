@@ -55,7 +55,6 @@ Deno.serve(async (req: Request) => {
           .select("id,action_key,entity_type,summary,actor_email,created_at")
           .order("created_at", { ascending: false }).limit(12)
       ]);
-      const now = Date.now();
       const dbLatency = Date.now() - startedAt;
       const zibalRows = zibalResult.data || [];
       const recentZibal = zibalRows.filter((item: any) => new Date(item.created_at).getTime() >= Date.parse(since));
