@@ -76,24 +76,7 @@ Deno.serve(async(req:Request)=>{
    await notifyPlus(user.id,row.id,"domain_request:"+row.id,"درخواست دامنه هدیه ثبت شد","درخواست دامنه "+row.desired_domain+" دریافت شد و در انتظار بررسی است.");
    return out({ok:true,request:row},201,origin);
   }
-  if(action==="manual_submit"){
-   const {data:levelData,error:levelError}=await db.rpc("get_my_account_level_status");
-   if(levelError){console.error("Plus level verification failed",levelError.message);return out({error:"بررسی سطح حساب انجام نشد. لطفاً دوباره تلاش کن."},503,origin)}
-   if(Number(levelData?.level)!==3||levelData?.level3_status!=="approved")return out({error:"برای خرید یا تمدید پلاس+ باید سطح ۳ حساب کاربری توسط مدیریت تأیید شده باشد."},403,origin);
-   const mime=str(b.mime_type,40).toLowerCase(),base64=String(b.image_base64||"");
-   if(!new Set(["image/jpeg","image/png","image/webp"]).has(mime)||!base64||base64.length>7000000)return out({error:"فقط تصویر JPG، PNG یا WebP تا حجم ۵ مگابایت پذیرفته می‌شود."},400,origin);
-   const {data:pending,error:pendingError}=await db.from("plus_purchase_records").select("id,payment_provider").eq("user_id",user.id).eq("payment_status","pending").limit(1).maybeSingle();if(pendingError)throw pendingError;
-   if(pending)return out({error:pending.payment_provider==="zibal"?"یک پرداخت آنلاین پلاس+ در انتظار تکمیل یا بررسی است. تا تعیین وضعیت آن، پرداخت دیگری انجام نده.":"یک رسید پلاس+ در انتظار بررسی مدیر داری. تا تعیین نتیجه، رسید جدید ارسال نکن."},409,origin);
-   const raw=base64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/,"");let bytes:Uint8Array;
-   try{const binary=atob(raw);bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i)}catch{return out({error:"خواندن تصویر رسید انجام نشد."},400,origin)}
-   if(!bytes.length||bytes.length>5*1024*1024)return out({error:"حجم تصویر باید حداکثر ۵ مگابایت باشد."},400,origin);
-   const ext=mime==="image/jpeg"?"jpg":mime==="image/png"?"png":"webp",path="plus/"+user.id+"/"+crypto.randomUUID()+"."+ext;
-   const {error:uploadError}=await db.storage.from("project-deliverables").upload(path,bytes,{contentType:mime,upsert:false});if(uploadError)throw uploadError;
-   const {data:row,error:insertError}=await db.from("plus_purchase_records").insert({user_id:user.id,email:user.email,amount_toman:2890000,discount_percent:10,payment_status:"pending",payment_provider:"card_transfer",payment_reference:"PLUS-CARD-"+crypto.randomUUID(),receipt_path:path,receipt_mime_type:mime}).select("id,payment_status,amount_toman,created_at").single();
-   if(insertError){await db.storage.from("project-deliverables").remove([path]);throw insertError}
-   await notifyPlus(user.id,row.id,"receipt_submitted:"+row.id,"رسید پلاس+ دریافت شد","رسید پرداخت پلاس+ شما ثبت شد و پس از بررسی نتیجه از همین بخش اطلاع‌رسانی می‌شود.");
-   return out({ok:true,payment:row},201,origin);
-  }
+  if(action==="manual_submit")return out({error:"ثبت رسید و پرداخت دستی پلاس+ غیرفعال است. تنها روش پرداخت، درگاه آنلاین زیبال است."},410,origin);
   if(!isAdmin)return out({error:"دسترسی مدیریت مجاز نیست."},403,origin);
   const {data:claims,error:claimError}=await auth.auth.getClaims(jwt);if(claimError||(claims?.claims as any)?.aal!=="aal2")return out({error:"برای عملیات مدیریتی، تأیید دومرحله‌ای لازم است."},403,origin);
   const audit=async(actionKey:string,entityType:string,entityId:string,summary:string,before:any=null,after:any=null)=>{const {error}=await db.from("admin_audit_logs").insert({actor_user_id:user.id,actor_email:user.email||OWNER,action_key:actionKey,entity_type:entityType,entity_id:entityId||null,summary,before_data:before,after_data:after});if(error)console.error("plus audit insert failed",error.message)};
@@ -110,13 +93,12 @@ Deno.serve(async(req:Request)=>{
     if(error)throw error;
     return count||0;
    };
-   const [memberTotal,activeMembers,expiredMembers,inactiveMembers,suspendedMembers,pendingManual,pendingReels,pendingDomains]=await Promise.all([
+   const [memberTotal,activeMembers,expiredMembers,inactiveMembers,suspendedMembers,pendingReels,pendingDomains]=await Promise.all([
     countQuery("plus_memberships",q=>q),
     countQuery("plus_memberships",q=>q.eq("status","active").or("starts_at.is.null,starts_at.lte."+nowIso).gt("ends_at",nowIso)),
     countQuery("plus_memberships",q=>q.eq("status","active").lte("ends_at",nowIso)),
     countQuery("plus_memberships",q=>q.eq("status","inactive")),
     countQuery("plus_memberships",q=>q.eq("status","suspended")),
-    countQuery("plus_purchase_records",q=>q.eq("payment_provider","card_transfer").eq("payment_status","pending")),
     countQuery("plus_reel_requests",q=>q.eq("status","pending")),
     countQuery("plus_domain_requests",q=>q.eq("status","pending"))
    ]);
@@ -150,19 +132,17 @@ Deno.serve(async(req:Request)=>{
     const month=String(tx.paid_at||"").slice(0,7),bucket=monthly.find((x:any)=>x.month===month);
     if(bucket){bucket.revenue+=amount;bucket.sales++;if(renewal)bucket.renewals++;}
    }
-   return out({ok:true,stats:{members_total:memberTotal,members_active:activeMembers,members_expired:expiredMembers,members_inactive:inactiveMembers,members_suspended:suspendedMembers,pending_manual_payments:pendingManual,pending_reel_requests:pendingReels,pending_domain_requests:pendingDomains,paid_purchases:transactions.length,lifetime_revenue:lifetimeRevenue,renewals:renewalCount},monthly_revenue:monthly,renewal_report:monthly.map((x:any)=>({month:x.month,renewals:x.renewals,sales:x.sales,revenue:x.revenue})),generated_at:nowIso},200,origin);
+   return out({ok:true,stats:{members_total:memberTotal,members_active:activeMembers,members_expired:expiredMembers,members_inactive:inactiveMembers,members_suspended:suspendedMembers,pending_reel_requests:pendingReels,pending_domain_requests:pendingDomains,paid_purchases:transactions.length,lifetime_revenue:lifetimeRevenue,renewals:renewalCount},monthly_revenue:monthly,renewal_report:monthly.map((x:any)=>({month:x.month,renewals:x.renewals,sales:x.sales,revenue:x.revenue})),generated_at:nowIso},200,origin);
   }
   if(action==="admin_list"){
-   const [{data:members,error:me},{data:reels,error:re},{data:domains,error:de},{data:payments,error:pe},{data:manualRows,error:manualError}]=await Promise.all([
+   const [{data:members,error:me},{data:reels,error:re},{data:domains,error:de},{data:payments,error:pe}]=await Promise.all([
     db.from("plus_memberships").select("*").order("updated_at",{ascending:false}).limit(500),
     db.from("plus_reel_requests").select("*").order("created_at",{ascending:false}).limit(500),
     db.from("plus_domain_requests").select("*").order("created_at",{ascending:false}).limit(300),
-    db.from("plus_payment_intents").select("id,user_id,email,amount_toman,status,paid_at,created_at,bale_charge_id").order("created_at",{ascending:false}).limit(500),
-    db.from("plus_purchase_records").select("id,user_id,email,amount_toman,payment_status,payment_provider,created_at,paid_at,receipt_path,admin_note").eq("payment_provider","card_transfer").order("created_at",{ascending:false}).limit(500)
-   ]);if(me||re||de||pe||manualError)throw me||re||de||pe||manualError;
+    db.from("plus_payment_intents").select("id,user_id,email,amount_toman,status,paid_at,created_at,bale_charge_id").order("created_at",{ascending:false}).limit(500)
+   ]);if(me||re||de||pe)throw me||re||de||pe;
    const users=await Promise.all((members||[]).map(async(m:any)=>{const {data}=await db.auth.admin.getUserById(m.user_id);return {...m,email:m.email||data?.user?.email||"",is_active:active(m)}}));
-   const manualPayments=await Promise.all((manualRows||[]).map(async(p:any)=>{const {data}=await db.storage.from("project-deliverables").createSignedUrl(p.receipt_path,86400);return {...p,receipt_url:data?.signedUrl||null}}));
-   return out({ok:true,members:users,reels:reels||[],domains:domains||[],payments:payments||[],manual_payments:manualPayments},200,origin);
+   return out({ok:true,members:users,reels:reels||[],domains:domains||[],payments:payments||[]},200,origin);
   }
   if(action==="admin_set"){
    const uid=str(b.user_id,50);if(!/^[0-9a-f-]{36}$/i.test(uid))return out({error:"شناسه کاربر معتبر نیست."},400,origin);
@@ -190,22 +170,7 @@ Deno.serve(async(req:Request)=>{
    await notifyPlus(uid,uid,"membership_admin_update:"+row.updated_at,"وضعیت عضویت پلاس+ تغییر کرد",enabled?"عضویت پلاس+ شما فعال یا تمدید شد. اعتبار جدید در حساب کاربری قابل مشاهده است.":"عضویت پلاس+ شما غیرفعال شد.");
    return out({ok:true,membership:{...row,is_active:active(row)}},200,origin);
   }
-  if(action==="admin_manual_update"){
-   const id=str(b.id,50),decision=str(b.decision,20),note=str(b.admin_note,1000);
-   if(!/^[0-9a-f-]{36}$/i.test(id)||!["approve","reject"].includes(decision))return out({error:"درخواست یا تصمیم معتبر نیست."},400,origin);
-   if(decision==="approve"){
-    const {data,error}=await db.rpc("finalize_manual_plus_purchase",{p_purchase_id:id});if(error)return out({error:"خطای پایگاه داده هنگام فعال‌سازی: "+str(error.message,350)},500,origin);
-    if(!data||data.ok!==true)return out({error:"پایگاه داده فعال‌سازی را تأیید نکرد؛ نتیجه نامعتبر دریافت شد."},500,origin);
-    await audit("plus.payment_approved","plus_payment",id,"تأیید رسید و فعال‌سازی عضویت پلاس+",{payment_status:"pending"},{payment_status:"paid",user_id:data.user_id||null});
-    if(data.user_id)await notifyPlus(data.user_id,id,"manual_payment_approved:"+id,"پرداخت پلاس+ تأیید شد","پرداخت شما تأیید و عضویت پلاس+ فعال شد. جزئیات اعتبار را در حساب کاربری ببینید.");
-    return out({ok:true,result:data},200,origin);
-   }
-   const {data:row,error}=await db.from("plus_purchase_records").update({payment_status:"failed",admin_note:note,reviewed_at:new Date().toISOString()}).eq("id",id).eq("payment_provider","card_transfer").eq("payment_status","pending").select("id,user_id,payment_status").single();
-   if(error)throw error;
-   await audit("plus.payment_rejected","plus_payment",id,"رد رسید پرداخت دستی پلاس+",{payment_status:"pending"},{payment_status:"failed",admin_note:note});
-   await notifyPlus(row.user_id,id,"manual_payment_rejected:"+id,"رسید پرداخت پلاس+ نیاز به اصلاح دارد",note?"رسید پرداخت پلاس+ تأیید نشد: "+note:"رسید پرداخت پلاس+ تأیید نشد. لطفاً جزئیات را در حساب کاربری بررسی کن.");
-   return out({ok:true,payment:row},200,origin);
-  }
+  if(action==="admin_manual_update")return out({error:"بررسی و تأیید پرداخت دستی پلاس+ غیرفعال است."},410,origin);
   if(action==="admin_reel_update"){
    const id=str(b.id,50),status=str(b.status,20);if(!["pending","approved","delivered","rejected"].includes(status))return out({error:"وضعیت درخواست معتبر نیست."},400,origin);
    const {data:before}=await db.from("plus_reel_requests").select("status,delivered_views").eq("id",id).maybeSingle();const {data:row,error}=await db.from("plus_reel_requests").update({status,delivered_views:Math.max(0,Math.min(500,Number(b.delivered_views)||0)),admin_note:str(b.admin_note,1000),updated_at:new Date().toISOString()}).eq("id",id).select("*").single();if(error)throw error;await audit("plus.reel_request_updated","plus_reel_request",id,"به‌روزرسانی درخواست بازدید ریلز",{status:before?.status,delivered_views:before?.delivered_views},{status:row.status,delivered_views:row.delivered_views,user_id:row.user_id});await notifyPlus(row.user_id,id,"reel_admin_update:"+row.updated_at,"درخواست بازدید ریلز به‌روزرسانی شد","وضعیت درخواست بازدید ریلز شما تغییر کرد: "+({pending:"در انتظار بررسی",approved:"تأیید شده",delivered:"تحویل شده",rejected:"رد شده"} as Record<string,string>)[row.status]+(row.admin_note?" · توضیح: "+row.admin_note:""));return out({ok:true,request:row},200,origin);
