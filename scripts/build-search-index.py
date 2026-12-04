@@ -11,7 +11,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from collections import deque
 from html.parser import HTMLParser
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 BASE = "https://alishams.ir"
 SITEMAPS = ["/sitemap.xml", "/sitemap-videos.xml"]
@@ -111,18 +111,20 @@ class PageParser(HTMLParser):
             self.headings.append(value)
 
 def fetch(url: str):
-    req = urllib.request.Request(url, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=18) as response:
-            ctype = response.headers.get("Content-Type", "")
-            if "html" not in ctype and not url.endswith((".html", ".htm", "/", ".xml")):
-                return None
-            raw = response.read(2_500_000)
-            charset = response.headers.get_content_charset() or "utf-8"
-            return raw.decode(charset, errors="replace")
-    except Exception as exc:
-        print(f"SKIP {url}: {exc}")
-        return None
+    # Index the checked-out repository first so a push-triggered build never
+    # captures stale CDN/GitHub Pages content while deployment is still running.
+    parsed = urllib.parse.urlsplit(url)
+    local_name = urllib.parse.unquote(parsed.path).lstrip("/") or "index.html"
+    local_path = Path(local_name)
+    if local_path.is_dir():
+        local_path = local_path / "index.html"
+    if local_path.is_file() and local_path.suffix.lower() in (".html", ".htm"):
+        try:
+            return local_path.read_text(encoding="utf-8", errors="replace")
+        except OSError as exc:
+            print(f"SKIP local {local_path}: {exc}")
+            return None
+    return None
 
 def sitemap_urls():
     found = []
