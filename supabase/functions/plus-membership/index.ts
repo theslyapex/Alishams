@@ -19,6 +19,15 @@ Deno.serve(async(req:Request)=>{
   const {data:authData,error:authError}=await auth.auth.getUser(jwt),user=authData?.user;
   if(authError||!user?.id||!user.email)return out({error:"برای ادامه وارد حساب کاربری شو."},401,origin);
   const db=createClient(url,service,{auth:{persistSession:false,autoRefreshToken:false}});
+  const notifyPlus=async(uid:string,sourceId:string,eventKey:string,title:string,message:string)=>{
+   try{
+    const {data:created,error}=await db.from("account_notifications").upsert({user_id:uid,source:"plus",source_id:sourceId,event_key:eventKey,title:str(title,160),body:str(message,1200)},{onConflict:"user_id,source,source_id,event_key",ignoreDuplicates:true}).select("id");
+    if(error)throw error;
+    if(!created?.length)return;
+    const response=await fetch(url+"/functions/v1/firebase-push-send",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+service},body:JSON.stringify({user_id:uid,title:str(title,160),body:str(message,1200),data:{source:"plus",category:"plus",target_id:sourceId,target_type:"membership"}})});
+    if(!response.ok)console.error("plus mobile push",response.status,(await response.text()).slice(0,240));
+   }catch(error){console.error("plus notification dispatch",error)}
+  };
   const b=await req.json().catch(()=>({})),action=str(b.action,40),isAdmin=user.id===ADMIN_ID&&user.email.toLowerCase()===OWNER;
   if(action==="status"){
    const {data:membership,error}=await db.from("plus_memberships").select("*").eq("user_id",user.id).maybeSingle();if(error)throw error;
@@ -27,9 +36,17 @@ Deno.serve(async(req:Request)=>{
     db.from("plus_domain_requests").select("id,brand_name,desired_domain,related_order,status,admin_note,created_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20)
    ]);if(re||de)throw re||de;
    const {data:latestPayment,error:paymentError}=await db.from("plus_payment_intents").select("id,status,amount_toman,created_at,paid_at").eq("user_id",user.id).order("created_at",{ascending:false}).limit(1).maybeSingle();if(paymentError)throw paymentError;
-   const {data:purchaseHistory,error:historyError}=await db.from("plus_purchase_records").select("id,payment_status,amount_toman,discount_percent,created_at,paid_at,admin_note,starts_at,ends_at,payment_provider").eq("user_id",user.id).order("created_at",{ascending:false}).limit(20);if(historyError)throw historyError;
+   const {data:purchaseHistory,error:historyError}=await db.from("plus_purchase_records").select("id,payment_status,amount_toman,discount_percent,created_at,paid_at,admin_note,starts_at,ends_at,payment_provider,payment_reference,receipt_path").eq("user_id",user.id).order("created_at",{ascending:false}).limit(100);if(historyError)throw historyError;
    const latestManual=(purchaseHistory||[]).find((p:any)=>p.payment_provider==="card_transfer")||null;
-   return out({ok:true,membership:membership?{...membership,is_active:active(membership)}:null,reels:reels||[],domains:domains||[],latest_payment:latestPayment||null,latest_manual_payment:latestManual,purchase_history:purchaseHistory||[]},200,origin);
+   const purchaseHistoryWithReceipts=await Promise.all((purchaseHistory||[]).map(async(record:any)=>{
+    let receiptUrl:string|null=null;
+    if(record.receipt_path){const {data:signed}=await db.storage.from("project-deliverables").createSignedUrl(record.receipt_path,300);receiptUrl=signed?.signedUrl||null;}
+    return {...record,receipt_available:!!record.receipt_path,receipt_url:receiptUrl,receipt_path:undefined};
+   }));
+   const latestManualWithReceipt=latestManual?purchaseHistoryWithReceipts.find((p:any)=>p.id===latestManual.id)||null:null;
+   let reelQuotaUsed=0;
+   if(membership){const {count,error:quotaError}=await db.from("plus_reel_requests").select("id",{count:"exact",head:true}).eq("user_id",user.id).gte("created_at",membership.last_purchase_at||membership.starts_at).lt("created_at",membership.ends_at);if(quotaError)throw quotaError;reelQuotaUsed=count||0;}
+   return out({ok:true,membership:membership?{...membership,is_active:active(membership)}:null,reels:reels||[],domains:domains||[],reel_quota_used:reelQuotaUsed,reel_quota_limit:30,latest_payment:latestPayment||null,latest_manual_payment:latestManualWithReceipt,purchase_history:purchaseHistoryWithReceipts},200,origin);
   }
   if(action==="reel_submit"){
    const {data:m,error:me}=await db.from("plus_memberships").select("*").eq("user_id",user.id).maybeSingle();if(me)throw me;
@@ -42,6 +59,7 @@ Deno.serve(async(req:Request)=>{
    if((used||0)>=30)return out({error:"سهمیه ۳۰ روزه بازدید هدیه این دوره عضویت تکمیل شده است."},409,origin);
    const {data:row,error}=await db.from("plus_reel_requests").insert({user_id:user.id,reel_url:parsed.toString(),request_day:day}).select("id,reel_url,request_day,status,created_at").single();
    if(error?.code==="23505")return out({error:"سهمیه امروزت قبلاً ثبت شده است. هر روز فقط یک درخواست ۵۰۰ ویویی امکان‌پذیر است."},409,origin);if(error)throw error;
+   await notifyPlus(user.id,row.id,"reel_request:"+row.id,"درخواست بازدید ریلز ثبت شد","درخواست بازدید رایگان ریلز شما دریافت شد و در انتظار بررسی است.");
    return out({ok:true,request:row},201,origin);
   }
   if(action==="domain_submit"){
@@ -55,13 +73,17 @@ Deno.serve(async(req:Request)=>{
    const period=new Date(m.last_purchase_at||m.starts_at).toISOString();
    const {data:row,error}=await db.from("plus_domain_requests").insert({user_id:user.id,email:user.email,brand_name:brand,desired_domain:domain,related_order:order,membership_period_start:period}).select("id,brand_name,desired_domain,status,created_at").single();
    if(error?.code==="23505")return out({error:"سهمیه دامنه هدیه این دوره عضویت قبلاً استفاده شده است."},409,origin);if(error)throw error;
+   await notifyPlus(user.id,row.id,"domain_request:"+row.id,"درخواست دامنه هدیه ثبت شد","درخواست دامنه "+row.desired_domain+" دریافت شد و در انتظار بررسی است.");
    return out({ok:true,request:row},201,origin);
   }
   if(action==="manual_submit"){
+   const {data:levelData,error:levelError}=await db.rpc("get_my_account_level_status");
+   if(levelError){console.error("Plus level verification failed",levelError.message);return out({error:"بررسی سطح حساب انجام نشد. لطفاً دوباره تلاش کن."},503,origin)}
+   if(Number(levelData?.level)!==3||levelData?.level3_status!=="approved")return out({error:"برای خرید یا تمدید پلاس+ باید سطح ۳ حساب کاربری توسط مدیریت تأیید شده باشد."},403,origin);
    const mime=str(b.mime_type,40).toLowerCase(),base64=String(b.image_base64||"");
    if(!new Set(["image/jpeg","image/png","image/webp"]).has(mime)||!base64||base64.length>7000000)return out({error:"فقط تصویر JPG، PNG یا WebP تا حجم ۵ مگابایت پذیرفته می‌شود."},400,origin);
-   const {data:pending,error:pendingError}=await db.from("plus_purchase_records").select("id").eq("user_id",user.id).eq("payment_provider","card_transfer").eq("payment_status","pending").limit(1).maybeSingle();if(pendingError)throw pendingError;
-   if(pending)return out({error:"یک رسید پلاس+ در انتظار بررسی مدیر داری. تا تعیین نتیجه، رسید جدید ارسال نکن."},409,origin);
+   const {data:pending,error:pendingError}=await db.from("plus_purchase_records").select("id,payment_provider").eq("user_id",user.id).eq("payment_status","pending").limit(1).maybeSingle();if(pendingError)throw pendingError;
+   if(pending)return out({error:pending.payment_provider==="zibal"?"یک پرداخت آنلاین پلاس+ در انتظار تکمیل یا بررسی است. تا تعیین وضعیت آن، پرداخت دیگری انجام نده.":"یک رسید پلاس+ در انتظار بررسی مدیر داری. تا تعیین نتیجه، رسید جدید ارسال نکن."},409,origin);
    const raw=base64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/,"");let bytes:Uint8Array;
    try{const binary=atob(raw);bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i)}catch{return out({error:"خواندن تصویر رسید انجام نشد."},400,origin)}
    if(!bytes.length||bytes.length>5*1024*1024)return out({error:"حجم تصویر باید حداکثر ۵ مگابایت باشد."},400,origin);
@@ -69,6 +91,7 @@ Deno.serve(async(req:Request)=>{
    const {error:uploadError}=await db.storage.from("project-deliverables").upload(path,bytes,{contentType:mime,upsert:false});if(uploadError)throw uploadError;
    const {data:row,error:insertError}=await db.from("plus_purchase_records").insert({user_id:user.id,email:user.email,amount_toman:2890000,discount_percent:10,payment_status:"pending",payment_provider:"card_transfer",payment_reference:"PLUS-CARD-"+crypto.randomUUID(),receipt_path:path,receipt_mime_type:mime}).select("id,payment_status,amount_toman,created_at").single();
    if(insertError){await db.storage.from("project-deliverables").remove([path]);throw insertError}
+   await notifyPlus(user.id,row.id,"receipt_submitted:"+row.id,"رسید پلاس+ دریافت شد","رسید پرداخت پلاس+ شما ثبت شد و پس از بررسی نتیجه از همین بخش اطلاع‌رسانی می‌شود.");
    return out({ok:true,payment:row},201,origin);
   }
   if(!isAdmin)return out({error:"دسترسی مدیریت مجاز نیست."},403,origin);
@@ -164,6 +187,7 @@ Deno.serve(async(req:Request)=>{
     if(error)throw error;row=data;
    }
    await audit("plus.membership_updated","plus_membership",uid,"تغییر وضعیت یا دوره عضویت پلاس+",old?{status:old.status,starts_at:old.starts_at,ends_at:old.ends_at,discount_percent:old.discount_percent}:{},{status:row.status,starts_at:row.starts_at,ends_at:row.ends_at,discount_percent:row.discount_percent,admin_note:patch.admin_note});
+   await notifyPlus(uid,uid,"membership_admin_update:"+row.updated_at,"وضعیت عضویت پلاس+ تغییر کرد",enabled?"عضویت پلاس+ شما فعال یا تمدید شد. اعتبار جدید در حساب کاربری قابل مشاهده است.":"عضویت پلاس+ شما غیرفعال شد.");
    return out({ok:true,membership:{...row,is_active:active(row)}},200,origin);
   }
   if(action==="admin_manual_update"){
@@ -173,20 +197,22 @@ Deno.serve(async(req:Request)=>{
     const {data,error}=await db.rpc("finalize_manual_plus_purchase",{p_purchase_id:id});if(error)return out({error:"خطای پایگاه داده هنگام فعال‌سازی: "+str(error.message,350)},500,origin);
     if(!data||data.ok!==true)return out({error:"پایگاه داده فعال‌سازی را تأیید نکرد؛ نتیجه نامعتبر دریافت شد."},500,origin);
     await audit("plus.payment_approved","plus_payment",id,"تأیید رسید و فعال‌سازی عضویت پلاس+",{payment_status:"pending"},{payment_status:"paid",user_id:data.user_id||null});
+    if(data.user_id)await notifyPlus(data.user_id,id,"manual_payment_approved:"+id,"پرداخت پلاس+ تأیید شد","پرداخت شما تأیید و عضویت پلاس+ فعال شد. جزئیات اعتبار را در حساب کاربری ببینید.");
     return out({ok:true,result:data},200,origin);
    }
-   const {data:row,error}=await db.from("plus_purchase_records").update({payment_status:"failed",admin_note:note,reviewed_at:new Date().toISOString()}).eq("id",id).eq("payment_provider","card_transfer").eq("payment_status","pending").select("id,payment_status").single();
+   const {data:row,error}=await db.from("plus_purchase_records").update({payment_status:"failed",admin_note:note,reviewed_at:new Date().toISOString()}).eq("id",id).eq("payment_provider","card_transfer").eq("payment_status","pending").select("id,user_id,payment_status").single();
    if(error)throw error;
    await audit("plus.payment_rejected","plus_payment",id,"رد رسید پرداخت دستی پلاس+",{payment_status:"pending"},{payment_status:"failed",admin_note:note});
+   await notifyPlus(row.user_id,id,"manual_payment_rejected:"+id,"رسید پرداخت پلاس+ نیاز به اصلاح دارد",note?"رسید پرداخت پلاس+ تأیید نشد: "+note:"رسید پرداخت پلاس+ تأیید نشد. لطفاً جزئیات را در حساب کاربری بررسی کن.");
    return out({ok:true,payment:row},200,origin);
   }
   if(action==="admin_reel_update"){
    const id=str(b.id,50),status=str(b.status,20);if(!["pending","approved","delivered","rejected"].includes(status))return out({error:"وضعیت درخواست معتبر نیست."},400,origin);
-   const {data:before}=await db.from("plus_reel_requests").select("status,delivered_views").eq("id",id).maybeSingle();const {data:row,error}=await db.from("plus_reel_requests").update({status,delivered_views:Math.max(0,Math.min(500,Number(b.delivered_views)||0)),admin_note:str(b.admin_note,1000),updated_at:new Date().toISOString()}).eq("id",id).select("*").single();if(error)throw error;await audit("plus.reel_request_updated","plus_reel_request",id,"به‌روزرسانی درخواست بازدید ریلز",{status:before?.status,delivered_views:before?.delivered_views},{status:row.status,delivered_views:row.delivered_views,user_id:row.user_id});return out({ok:true,request:row},200,origin);
+   const {data:before}=await db.from("plus_reel_requests").select("status,delivered_views").eq("id",id).maybeSingle();const {data:row,error}=await db.from("plus_reel_requests").update({status,delivered_views:Math.max(0,Math.min(500,Number(b.delivered_views)||0)),admin_note:str(b.admin_note,1000),updated_at:new Date().toISOString()}).eq("id",id).select("*").single();if(error)throw error;await audit("plus.reel_request_updated","plus_reel_request",id,"به‌روزرسانی درخواست بازدید ریلز",{status:before?.status,delivered_views:before?.delivered_views},{status:row.status,delivered_views:row.delivered_views,user_id:row.user_id});await notifyPlus(row.user_id,id,"reel_admin_update:"+row.updated_at,"درخواست بازدید ریلز به‌روزرسانی شد","وضعیت درخواست بازدید ریلز شما تغییر کرد: "+({pending:"در انتظار بررسی",approved:"تأیید شده",delivered:"تحویل شده",rejected:"رد شده"} as Record<string,string>)[row.status]+(row.admin_note?" · توضیح: "+row.admin_note:""));return out({ok:true,request:row},200,origin);
   }
   if(action==="admin_domain_update"){
    const id=str(b.id,50),status=str(b.status,20);if(!["pending","checking","registered","rejected"].includes(status))return out({error:"وضعیت دامنه معتبر نیست."},400,origin);
-   const {data:before}=await db.from("plus_domain_requests").select("status").eq("id",id).maybeSingle();const {data:row,error}=await db.from("plus_domain_requests").update({status,admin_note:str(b.admin_note,1000),updated_at:new Date().toISOString()}).eq("id",id).select("*").single();if(error)throw error;await audit("plus.domain_request_updated","plus_domain_request",id,"به‌روزرسانی درخواست دامنه هدیه",{status:before?.status},{status:row.status,user_id:row.user_id});return out({ok:true,request:row},200,origin);
+   const {data:before}=await db.from("plus_domain_requests").select("status").eq("id",id).maybeSingle();const {data:row,error}=await db.from("plus_domain_requests").update({status,admin_note:str(b.admin_note,1000),updated_at:new Date().toISOString()}).eq("id",id).select("*").single();if(error)throw error;await audit("plus.domain_request_updated","plus_domain_request",id,"به‌روزرسانی درخواست دامنه هدیه",{status:before?.status},{status:row.status,user_id:row.user_id});await notifyPlus(row.user_id,id,"domain_admin_update:"+row.updated_at,"درخواست دامنه هدیه به‌روزرسانی شد","وضعیت درخواست دامنه "+row.desired_domain+" تغییر کرد: "+({pending:"در انتظار بررسی",checking:"در حال بررسی",registered:"ثبت شده",rejected:"رد شده"} as Record<string,string>)[row.status]+(row.admin_note?" · توضیح: "+row.admin_note:""));return out({ok:true,request:row},200,origin);
   }
   return out({error:"عملیات ناشناخته است."},400,origin);
  }catch(e){console.error("plus-membership",e);return out({error:"پردازش درخواست پلاس+ انجام نشد."},500,origin)}
