@@ -42,6 +42,71 @@ Deno.serve(async (req: Request) => {
       if (error) throw error;
       return response({ ok: true, analytics: data || {} }, 200, origin);
     }
+    if (action === "health") {
+      const startedAt = Date.now();
+      const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+      const [databaseResult, storageResult, zibalResult, auditResult] = await Promise.all([
+        db.from("admin_audit_logs").select("id", { count: "exact", head: true }),
+        db.storage.listBuckets(),
+        db.from("zibal_payment_transactions")
+          .select("id,source_type,amount_toman,status,zibal_status,created_at,verified_at,updated_at")
+          .order("created_at", { ascending: false }).limit(50),
+        db.from("admin_audit_logs")
+          .select("id,action_key,entity_type,summary,actor_email,created_at")
+          .order("created_at", { ascending: false }).limit(12)
+      ]);
+      const now = Date.now();
+      const dbLatency = Date.now() - startedAt;
+      const zibalRows = zibalResult.data || [];
+      const recentZibal = zibalRows.filter((item: any) => new Date(item.created_at).getTime() >= Date.parse(since));
+      const countByStatus = (status: string) => recentZibal.filter((item: any) => String(item.status || "").toLowerCase() === status).length;
+      const zibalFailed = countByStatus("failed") + countByStatus("expired");
+      const zibalPaid = countByStatus("paid");
+      const zibalPending = recentZibal.filter((item: any) => ["requested", "pending", "processing"].includes(String(item.status || "").toLowerCase())).length;
+      const storageBuckets = storageResult.data || [];
+      const checks = {
+        api_gateway: { status: "ok", label: "درگاه API", detail: "درخواست مدیریتی با موفقیت به سرویس رسید." },
+        edge_function: { status: "ok", label: "Edge Function مدیر", detail: "تابع مدیریتی پاسخ معتبر صادر کرد." },
+        auth: { status: "ok", label: "احراز هویت و MFA", detail: "نشست مدیر و سطح AAL2 تأیید شد." },
+        database: {
+          status: databaseResult.error ? "error" : "ok",
+          label: "پایگاه داده",
+          detail: databaseResult.error ? String(databaseResult.error.message || "خطای اتصال پایگاه داده").slice(0, 180) : "اتصال و خواندن جدول ثبت رویدادهای مدیر موفق بود.",
+          latency_ms: dbLatency,
+          audit_rows: databaseResult.count ?? null
+        },
+        storage: {
+          status: storageResult.error ? "error" : "ok",
+          label: "فضای ذخیره‌سازی",
+          detail: storageResult.error ? String(storageResult.error.message || "خطای Storage").slice(0, 180) : "سرویس Storage پاسخ داد.",
+          bucket_count: storageBuckets.length
+        },
+        zibal: {
+          status: zibalResult.error ? "unknown" : zibalFailed ? "warning" : zibalPaid ? "ok" : recentZibal.length ? "warning" : "unknown",
+          label: "سوابق درگاه زیبال",
+          detail: zibalResult.error ? String(zibalResult.error.message || "دریافت سوابق پرداخت ممکن نشد.").slice(0, 180) : "این شاخص از وضعیت تراکنش‌های ثبت‌شده در سامانه محاسبه شده و آزمون مستقیم درگاه نیست.",
+          recent_7d: recentZibal.length,
+          paid_7d: zibalPaid,
+          pending_7d: zibalPending,
+          failed_7d: zibalFailed,
+          latest: zibalRows[0] ? {
+            source_type: zibalRows[0].source_type,
+            amount_toman: zibalRows[0].amount_toman,
+            status: zibalRows[0].status,
+            created_at: zibalRows[0].created_at,
+            verified_at: zibalRows[0].verified_at
+          } : null
+        }
+      };
+      return response({
+        ok: true,
+        checks,
+        recent_events: auditResult.data || [],
+        event_error: auditResult.error ? String(auditResult.error.message || "دریافت رویدادها ممکن نشد.").slice(0, 180) : null,
+        generated_at: new Date().toISOString(),
+        duration_ms: Date.now() - startedAt
+      }, 200, origin);
+    }
     if (action === "ban" || action === "unban" || action === "delete_user") {
       const userId = String(body.user_id || "");
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId))
