@@ -1801,23 +1801,65 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 
 
 <section class="section game-topups" id="game-topups" aria-labelledby="gameTopupsTitle">
+ <style id="baladi-store-home-style">
+ .game-topups{position:relative;isolation:isolate;overflow:hidden;padding:clamp(54px,7vw,88px) 0}
+ .game-topups:before{content:"";position:absolute;z-index:-1;inset:8% 4%;background:radial-gradient(ellipse at 50% 35%,rgba(217,255,114,.13),transparent 62%);filter:blur(25px);pointer-events:none}
+ .game-topups .wrap{max-width:1080px}
+ .game-topups-heading{text-align:center;max-width:760px;margin:0 auto 34px}
+ .game-topups-eyebrow{display:inline-flex;align-items:center;gap:9px;color:#d9ff72;font-size:11px;font-weight:800;letter-spacing:0}
+ .game-topups-eyebrow i{width:8px;height:8px;border-radius:50%;background:#d9ff72;box-shadow:0 0 16px #d9ff72}
+ .game-topups-heading h2{margin:13px 0 9px;font-size:clamp(27px,4vw,43px);font-weight:900;line-height:1.55;letter-spacing:-.7px}
+ .game-topups-heading h2 span{color:#d9ff72;text-shadow:0 0 28px #d9ff7233}
+ .game-topups-heading p{margin:0 auto;color:#b5bac2;font-size:13px;line-height:2.1}
+ .game-topups-list{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:0 auto}
+ .game-topup-link{position:relative;isolation:isolate;display:flex;min-width:0;min-height:290px;flex-direction:column;align-items:center;justify-content:center;gap:9px;padding:24px 20px 20px;overflow:hidden;text-align:center;text-decoration:none;color:inherit;border:1px solid rgba(217,255,114,.24);border-radius:26px;background:radial-gradient(ellipse at 50% 8%,rgba(217,255,114,.12),transparent 55%),linear-gradient(145deg,rgba(27,32,28,.98),rgba(14,17,19,.98) 72%);box-shadow:0 18px 48px #0005,inset 0 1px #ffffff12;transition:transform .32s cubic-bezier(.2,.8,.2,1),border-color .32s,box-shadow .32s}
+ .game-topup-link:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;top:-115px;right:-65px;border:1px solid #d9ff7226;border-radius:50%;box-shadow:0 0 0 20px #d9ff7208,0 0 0 42px #d9ff7205}
+ .game-topup-link:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,transparent 25%,#ffffff0a 48%,transparent 68%);transform:translateX(-110%);transition:transform .7s ease}
+ .game-topup-link:hover,.game-topup-link:focus-visible{transform:translateY(-7px);outline:none;border-color:#d9ff72a8;box-shadow:0 25px 65px #0008,0 0 35px #d9ff7210,inset 0 1px #ffffff18}
+ .game-topup-link:hover:after,.game-topup-link:focus-visible:after{transform:translateX(110%)}
+ .game-topup-art{position:relative;display:grid;place-items:center;width:clamp(112px,16vw,154px);aspect-ratio:1;margin:0 0 3px}
+ .game-topup-art:before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#d9ff7240,transparent 70%);filter:blur(13px)}
+ .game-topup-art img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 13px 18px #0008);transition:transform .35s ease,filter .35s ease}
+ .game-topup-art--diamond:before{background:radial-gradient(circle,#4da8ff55,transparent 70%)}
+ .game-topup-art--diamond img{filter:drop-shadow(0 10px 24px #168cff55)}
+ .game-topup-link:hover .game-topup-art img{transform:translateY(-6px) scale(1.07);filter:drop-shadow(0 16px 24px #d9ff7240)}
+ .game-topup-link:hover .game-topup-art--diamond img{filter:drop-shadow(0 16px 26px #168cff88)}
+ .game-topup-title{font-size:clamp(15px,1.7vw,19px);font-weight:900;line-height:1.8}
+ .game-topup-desc{max-width:300px;color:#aeb5b0;font-size:11px;line-height:1.9}
+ .game-topup-action{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;margin-top:8px;padding:8px 18px;border:1px solid #d9ff72a8;border-radius:999px;background:linear-gradient(110deg,#d9ff72,#c4ef59);color:#171b11;font-size:11px;font-weight:900;box-shadow:0 8px 25px #d9ff7220;transition:gap .2s,box-shadow .2s}
+ .game-topup-action b{font-size:17px;font-weight:500;line-height:1}
+ .game-topup-link:hover .game-topup-action{gap:14px;box-shadow:0 10px 30px #d9ff7240}
+ .game-topups-benefits{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 28px;max-width:900px;margin:24px auto 0;padding:16px 20px;border:1px solid #ffffff14;border-radius:18px;background:linear-gradient(110deg,#ffffff08,#d9ff7208,#ffffff05)}
+ .game-topups-benefits span{display:inline-flex;align-items:center;gap:8px;color:#d8dfd8;font-size:11px;font-weight:700}
+ .game-topups-benefits i{display:grid;place-items:center;width:23px;height:23px;border:1px solid #d9ff7240;border-radius:8px;color:#d9ff72;font-style:normal;font-size:13px}
+ @media(max-width:600px){.game-topups{padding:48px 0 54px}.game-topups-heading{margin-bottom:23px;padding:0 4px}.game-topups-heading h2{font-size:clamp(25px,7vw,32px);line-height:1.6}.game-topups-heading p{font-size:11px}.game-topups-list{gap:10px}.game-topup-link{min-height:240px;padding:16px 9px 14px;border-radius:20px;gap:7px}.game-topup-art{width:clamp(95px,29vw,128px)}.game-topup-title{font-size:12px;line-height:1.8}.game-topup-desc{font-size:9px;line-height:1.8}.game-topup-action{min-height:37px;padding:7px 10px;font-size:9px;gap:5px}.game-topups-benefits{gap:9px 14px;margin-top:16px;padding:13px 9px;border-radius:15px}.game-topups-benefits span{font-size:9px;gap:5px}.game-topups-benefits i{width:20px;height:20px;font-size:11px}}
+ @media(max-width:360px){.game-topup-link{padding-inline:6px;min-height:225px}.game-topup-art{width:91px}.game-topup-title{font-size:11px}.game-topup-action{font-size:8px;padding-inline:8px}.game-topups-benefits{gap:8px}.game-topups-benefits span{font-size:8px}}
+ @media(prefers-reduced-motion:reduce){.game-topup-link,.game-topup-link:after,.game-topup-art img,.game-topup-action{transition:none!important}}
+ </style>
  <div class="wrap">
   <div class="game-topups-heading reveal">
-   <span class="game-topups-eyebrow"><i aria-hidden="true"></i> GAME SERVICES · ALISHAMS</span>
-   <h2 id="gameTopupsTitle">خرید اعتبار بازی</h2>
-   <p>اعتبار و آیتم موردنظرت رو سریع و مطمئن انتخاب کن.</p>
+   <span class="game-topups-eyebrow"><i aria-hidden="true"></i> فروشگاه اختصاصی بازی بلدی؟</span>
+   <h2 id="gameTopupsTitle">قدرت بیشتر، <span>ماجراجویی هیجان‌انگیزتر</span></h2>
+   <p>سکه و الماس موردنیازت رو انتخاب کن، بسته دلخواهت رو ببین و با خیال راحت حساب بازی‌ات رو شارژ کن.</p>
   </div>
   <div class="game-topups-list">
-   <a class="game-topup-link reveal" href="https://alishams.ir/codm-cp.html" aria-label="خرید CP بازی کالاف دیوتی موبایل">
-    <span class="game-topup-art game-topup-art-codm"><img src="/assets/images/codm-cp.webp" alt="" width="144" height="144" loading="lazy" decoding="async"></span>
-    <span class="game-topup-title">خرید CP بازی کالاف دیوتی موبایل</span>
-    <span class="game-topup-action">مشاهده بسته‌ها <b aria-hidden="true">↗</b></span>
-   </a>
-   <a class="game-topup-link reveal delay-1" href="https://alishams.ir/game-coins.html" aria-label="خرید سکه بازی بلدی؟">
-    <span class="game-topup-art"><img src="/assets/images/baladi-coins.webp" alt="" width="144" height="144" loading="lazy" decoding="async"></span>
+   <a class="game-topup-link reveal" href="https://alishams.ir/game-coins.html" aria-label="خرید سکه بازی بلدی؟">
+    <span class="game-topup-art"><img src="/assets/images/baladi-coins.webp" alt="سکه‌های بازی بلدی؟" width="154" height="154" loading="lazy" decoding="async"></span>
     <span class="game-topup-title">خرید سکه بازی بلدی؟</span>
-    <span class="game-topup-action">مشاهده بسته‌ها <b aria-hidden="true">↗</b></span>
+    <span class="game-topup-desc">برای ادامه مسیر، باز کردن امکانات و پیشرفت در بازی</span>
+    <span class="game-topup-action">مشاهده بسته‌های سکه <b aria-hidden="true">←</b></span>
    </a>
+   <a class="game-topup-link reveal delay-1" href="https://alishams.ir/game-coins.html#packages" aria-label="خرید الماس بازی بلدی؟">
+    <span class="game-topup-art game-topup-art--diamond"><img src="https://img.icons8.com/fluency/240/diamond.png" alt="الماس بازی بلدی؟" width="154" height="154" loading="lazy" decoding="async"></span>
+    <span class="game-topup-title">خرید الماس بازی بلدی؟</span>
+    <span class="game-topup-desc">برای دسترسی به آیتم‌ها و امکانات ویژه بازی</span>
+    <span class="game-topup-action">مشاهده بسته‌های الماس <b aria-hidden="true">←</b></span>
+   </a>
+  </div>
+  <div class="game-topups-benefits" aria-label="مزایای خرید">
+   <span><i aria-hidden="true">✓</i> پرداخت امن</span>
+   <span><i aria-hidden="true">↗</i> شارژ سریع حساب</span>
+   <span><i aria-hidden="true">♡</i> پشتیبانی و پیگیری</span>
   </div>
  </div>
 </section>
