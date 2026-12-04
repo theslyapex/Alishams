@@ -37,6 +37,11 @@ Deno.serve(async (req: Request) => {
     };
     const body = await req.json().catch(() => ({}));
     const action = String(body.action || "");
+    if (action === "analytics") {
+      const { data, error } = await db.rpc("admin_financial_summary");
+      if (error) throw error;
+      return response({ ok: true, analytics: data || {} }, 200, origin);
+    }
     if (action === "ban" || action === "unban" || action === "delete_user") {
       const userId = String(body.user_id || "");
       if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(userId))
