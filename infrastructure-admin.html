@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>پایش زیرساخت | Alishams</title>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#14161d;--panel2:#0d0f14;--line:#ffffff18;--text:#f5f6fa;--muted:#a0a4b2;--lime:#d9ff72;--red:#ff9292;--amber:#ffd58b;--blue:#a9c8ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#b6a0ff19,transparent 34%),var(--bg);color:var(--text);font-family:Estedad,Tahoma,sans-serif}
+.shell{width:min(1360px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800}.brand b{color:var(--lime)}.actions{display:flex;gap:7px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:#ffffff08;color:var(--text);font:inherit;font-size:12px;text-decoration:none;cursor:pointer}.btn.primary{border-color:#d9ff7255;color:var(--lime)}.btn:disabled{opacity:.5;cursor:wait}
+.hero{padding:26px 0 15px}.eyebrow{font-size:10px;letter-spacing:.15em;color:var(--lime);font-weight:700}.hero h1{font-size:clamp(25px,4vw,36px);margin:4px 0}.muted{color:var(--muted);font-size:12px}.notice{padding:12px 14px;border:1px solid #b6a0ff33;background:#b6a0ff08;border-radius:12px;margin:12px 0;font-size:12px;line-height:1.9}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:16px 0}.check{padding:16px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#ffffff09,#ffffff03);min-width:0}.check-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.check h2{font-size:14px;margin:0}.state{display:inline-flex;align-items:center;gap:6px;padding:4px 9px;border-radius:99px;background:#ffffff0b;color:var(--muted);font-size:10px;white-space:nowrap}.state:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.state.ok{color:var(--lime);background:#d9ff7210}.state.warning{color:var(--amber);background:#ffd58b10}.state.error{color:var(--red);background:#ff929210}.state.unknown{color:var(--muted)}.check p{font-size:11px;color:var(--muted);line-height:1.9;margin:11px 0 0}.metrics{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.metric{font-size:10px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;color:#d9dce5}.metric strong{color:var(--lime);margin-right:3px}
+.section{padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);margin:12px 0}.section-head{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.section h2{font-size:15px;margin:0}.links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:13px}.link-card{padding:12px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--text);text-decoration:none;font-size:11px}.link-card span{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:11px;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:650px;font-size:11px}td,th{text-align:right;padding:11px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);background:#0b0c12}.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}.footnote{font-size:10px;color:var(--muted);line-height:1.9;margin-top:12px}.hidden{display:none!important}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.shell{width:calc(100% - 18px)}.grid{grid-template-columns:1fr}.section{padding:12px}.links{grid-template-columns:1fr 1fr}.hero{padding-top:20px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+ <strong class="brand">ALISHAMS <b>· INFRASTRUCTURE</b></strong>
+ <div class="actions"><a class="btn" href="/admin.html">مرکز فرماندهی</a><a class="btn" href="/customers-admin.html">مدیریت مشتریان</a><button class="btn primary" id="refresh">بررسی مجدد ↻</button><button class="btn" id="logout">خروج</button></div>
+</header>
+<section class="hero"><div class="eyebrow">INFRASTRUCTURE & SERVICE HEALTH</div><h1>مرکز پایش زیرساخت</h1><p class="muted">وضعیت اتصال سرویس‌ها، پایگاه داده، احراز هویت، فضای ذخیره‌سازی و سوابق تراکنش‌ها</p><div id="notice" class="notice" role="status" aria-live="polite">در حال بررسی نشست امن مدیر…</div></section>
+<div id="app" class="hidden">
+ <div class="section-head"><div class="muted">بررسی‌های زنده در زمان درخواست</div><div class="muted" id="updatedAt">—</div></div>
+ <section class="grid" id="checks"></section>
+ <section class="section">
+  <div class="section-head"><h2>وضعیت پرداخت‌های زیبال</h2><span class="muted">آخرین ۷ روز</span></div>
+  <div id="zibalSummary" class="metrics"></div>
+  <div id="zibalLatest" class="notice">در حال دریافت سوابق تراکنش…</div>
+  <p class="footnote">این بخش فقط وضعیت تراکنش‌های ثبت‌شده در پایگاه داده را بررسی می‌کند. اتصال مستقیم به درگاه زیبال یا امکان ایجاد پرداخت آزمایشی در این بررسی انجام نمی‌شود.</p>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>دسترسی سریع به ابزارهای تشخیصی</h2><span class="muted">پنل رسمی Supabase</span></div>
+  <div class="links">
+   <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/project/srfldjfrzmtnlabusssq/logs/explorer">کاوشگر لاگ‌ها<span>خطاهای API، دیتابیس و Edge Functions</span></a>
+   <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/project/srfldjfrzmtnlabusssq/functions">Edge Functions<span>نسخه‌ها و وضعیت توابع سرور</span></a>
+   <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/project/srfldjfrzmtnlabusssq/database/tables">پایگاه داده<span>جداول، ساختار و وضعیت دیتابیس</span></a>
+   <a class="link-card" target="_blank" rel="noopener noreferrer" href="https://supabase.com/dashboard/project/srfldjfrzmtnlabusssq/storage/buckets">فضای ذخیره‌سازی<span>باکت‌ها و فایل‌های پروژه</span></a>
+  </div>
+ </section>
+ <section class="section">
+  <div class="section-head"><h2>آخرین رویدادهای مدیریتی</h2><span class="muted">۱۲ رویداد اخیر</span></div>
+  <div id="events" class="tablewrap"><div class="empty">در حال دریافت رویدادها…</div></div>
+  <p class="footnote">این جدول رویدادهای ثبت‌شده توسط پنل مدیریت را نشان می‌دهد، نه لاگ خام تمام سرویس‌ها. برای مشاهده لاگ‌های فنی از کاوشگر لاگ‌ها استفاده کن.</p>
+ </section>
+</div>
+</main>
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+const URL="https://srfldjfrzmtnlabusssq.supabase.co",KEY="sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB",OWNER="theslyapex@gmail.com",OWNER_ID="20e3df23-9f5a-4d88-8adc-093f75feb5df",sb=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true}}),$=id=>document.getElementById(id);
+const fa=v=>Number(v||0).toLocaleString("fa-IR"),date=v=>v?new Date(v).toLocaleString("fa-IR"):"—",money=v=>fa(v)+" تومان";
+const labels={ok:"سالم",warning:"نیازمند بررسی",error:"اختلال",unknown:"نامشخص"};
+function node(tag,value,cls){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=value??"—";return e}
+function renderCheck(key,c){
+ const box=node("article","","check"),top=node("div","","check-top");top.append(node("h2",c.label),node("span",labels[c.status]||"نامشخص","state "+c.status));box.append(top,node("p",c.detail));
+ const metrics=node("div","","metrics");
+ if(c.latency_ms!==undefined)metrics.append(node("span","زمان پاسخ: "+fa(c.latency_ms)+" ms","metric"));
+ if(c.audit_rows!==undefined)metrics.append(node("span","تعداد رویدادهای ثبت‌شده: "+fa(c.audit_rows),"metric"));
+ if(c.bucket_count!==undefined)metrics.append(node("span","تعداد باکت‌ها: "+fa(c.bucket_count),"metric"));
+ if(key==="zibal"){metrics.append(node("span","موفق: "+fa(c.paid_7d),"metric"),node("span","در انتظار: "+fa(c.pending_7d),"metric"),node("span","ناموفق/منقضی: "+fa(c.failed_7d),"metric"))}
+ box.append(metrics);return box
+}
+function render(data){
+ const root=$("checks");root.replaceChildren();
+ ["api_gateway","edge_function","auth","database","storage","zibal"].forEach(k=>{if(data.checks?.[k])root.append(renderCheck(k,data.checks[k]))});
+ const z=data.checks?.zibal||{};$("zibalSummary").replaceChildren(
+ node("span","تراکنش‌های ۷ روز اخیر: "+fa(z.recent_7d),"metric"),
+ node("span","موفق: "+fa(z.paid_7d),"metric"),
+ node("span","در انتظار: "+fa(z.pending_7d),"metric"),
+ node("span","ناموفق/منقضی: "+fa(z.failed_7d),"metric")
+ );
+ const latest=z.latest;$("zibalLatest").textContent=latest?
+ "آخرین تراکنش ثبت‌شده: "+money(latest.amount_toman)+" · نوع: "+(latest.source_type||"—")+" · وضعیت: "+(latest.status||"—")+" · تاریخ: "+date(latest.created_at):
+ "هنوز تراکنشی برای نمایش ثبت نشده است.";
+ const events=$("events");events.replaceChildren();
+ if(data.event_error){events.append(node("div",data.event_error,"empty"))}
+ else if(!data.recent_events?.length){events.append(node("div","رویداد مدیریتی ثبت‌شده‌ای وجود ندارد.","empty"))}
+ else{
+  const table=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr");
+  ["زمان","رویداد","شرح","ثبت‌کننده"].forEach(x=>tr.append(node("th",x)));thead.append(tr);table.append(thead);
+  const body=document.createElement("tbody");data.recent_events.forEach(x=>{const row=document.createElement("tr");[date(x.created_at),x.action_key,x.summary,x.actor_email].forEach(v=>row.append(node("td",v||"—")));body.append(row)});table.append(body);events.append(table)
+ }
+ $("updatedAt").textContent="آخرین بررسی: "+date(data.generated_at)+" · زمان اجرا: "+fa(data.duration_ms)+" ms";
+ const states=Object.values(data.checks||{}).map(x=>x.status);const failed=states.filter(x=>x==="error").length,warn=states.filter(x=>x==="warning").length;
+ $("notice").textContent=failed?"بررسی تمام شد: "+fa(failed)+" اختلال فنی شناسایی شد.":warn?"بررسی تمام شد: "+fa(warn)+" مورد نیازمند بررسی است.":"بررسی سرویس‌های قابل آزمون با موفقیت انجام شد. وضعیت پرداخت صرفاً بر اساس سوابق ثبت‌شده است."
+}
+async function load(){
+ $("refresh").disabled=true;$("notice").textContent="در حال اجرای بررسی‌های سلامت…";
+ try{
+  const {data:s,error:sessionError}=await sb.auth.getSession();if(sessionError)throw sessionError;
+  if(!s.session){location.replace("/login.html?next=%2Finfrastructure-admin.html");return}
+  if(s.session.user?.id!==OWNER_ID||s.session.user?.email?.toLowerCase()!==OWNER){$("notice").textContent="این حساب اجازه دسترسی به مرکز پایش را ندارد.";return}
+  const {data:factors,error:factorError}=await sb.auth.mfa.listFactors();if(factorError)throw factorError;
+  if(!(factors?.totp||[]).some(x=>x.status==="verified")){location.replace("/admin.html");return}
+  const {data:aal,error:aalError}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(aalError)throw aalError;
+  if(aal?.currentLevel!=="aal2"){location.replace("/admin.html");return}
+  const r=await fetch(URL+"/functions/v1/admin-dashboard",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+s.session.access_token},body:JSON.stringify({action:"health"})});
+  const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||"بررسی سلامت سرویس‌ها انجام نشد.");
+  $("app").classList.remove("hidden");render(j)
+ }catch(e){$("notice").textContent="خطا در بررسی زیرساخت: "+(e.message||"خطای نامشخص")}
+ finally{$("refresh").disabled=false}
+}
+$("refresh").addEventListener("click",load);
+$("logout").addEventListener("click",async()=>{await sb.auth.signOut();location.replace("/login.html")});
+load();
+</script>
+</body></html>
