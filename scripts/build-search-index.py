@@ -111,9 +111,20 @@ class PageParser(HTMLParser):
             self.headings.append(value)
 
 def fetch(url: str):
-    # Index the checked-out repository first so a push-triggered build never
-    # captures stale CDN/GitHub Pages content while deployment is still running.
     parsed = urllib.parse.urlsplit(url)
+    # Sitemaps are fetched from the published site; page content comes from
+    # the checked-out repository to avoid indexing stale CDN deployments.
+    if parsed.path.lower().endswith(".xml"):
+        req = urllib.request.Request(url, headers=HEADERS)
+        try:
+            with urllib.request.urlopen(req, timeout=18) as response:
+                return response.read(2_500_000).decode(
+                    response.headers.get_content_charset() or "utf-8",
+                    errors="replace"
+                )
+        except Exception as exc:
+            print(f"SKIP {url}: {exc}")
+            return None
     local_name = urllib.parse.unquote(parsed.path).lstrip("/") or "index.html"
     local_path = Path(local_name)
     if local_path.is_dir():
