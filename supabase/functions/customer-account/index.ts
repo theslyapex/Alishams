@@ -61,6 +61,28 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const action = String(body?.action || "dashboard");
 
+    // Create a short-lived, authenticated download URL for a file belonging to this customer.
+    if (action === "download_project_file") {
+      const fileId = String(body?.file_id || "").trim();
+      if (!/^[0-9a-f-]{36}$/i.test(fileId))
+        return out({ error: "شناسه رسید معتبر نیست." }, 400, origin);
+      const { data: file, error: fileError } = await db.from("project_files")
+        .select("id,project_id,file_path,file_name,file_type")
+        .eq("id", fileId).maybeSingle();
+      if (fileError) throw fileError;
+      if (!file || (file.file_type && file.file_type !== "upload"))
+        return out({ error: "فایل موردنظر پیدا نشد یا قابل دریافت نیست." }, 404, origin);
+      const { data: ownedProject, error: ownerError } = await db.from("client_projects")
+        .select("id").eq("id", file.project_id).ilike("client_email", emailPattern).maybeSingle();
+      if (ownerError) throw ownerError;
+      if (!ownedProject) return out({ error: "اجازه دسترسی به این فایل را نداری." }, 403, origin);
+      if (!file.file_path) return out({ error: "مسیر فایل ثبت نشده است." }, 404, origin);
+      const { data: signed, error: signedError } = await db.storage
+        .from("project-deliverables").createSignedUrl(file.file_path, 300, { download: false });
+      if (signedError || !signed?.signedUrl) throw signedError || new Error("ساخت لینک امن فایل انجام نشد.");
+      return out({ ok: true, signed_url: signed.signedUrl, file_name: file.file_name || "receipt" }, 200, origin);
+    }
+
     if (action === "apply_project_discount") {
       const projectId = String(body?.project_id || "").trim();
       const code = String(body?.code || "").trim().toUpperCase().slice(0,32);
@@ -123,6 +145,7 @@ Deno.serve(async (req: Request) => {
       const websiteAddress = String(body?.website_address || "").trim().slice(0,500);
       const websiteName = String(body?.website_name || "").trim().slice(0,180);
       const domain = String(body?.domain || "").trim().slice(0,40);
+      const wheelDiscountCode = String(body?.discount_code || "").trim().toUpperCase().slice(0,32);
       const references = Array.isArray(body?.references) ? body.references.map((x:any)=>String(x||"").trim().slice(0,180)).filter(Boolean).slice(0,30) : [];
       const options = body?.options && typeof body.options === "object" ? body.options : {};
       const accepted = body?.terms_accepted === true;
@@ -140,6 +163,15 @@ Deno.serve(async (req: Request) => {
       for (const key of optionKeys) safeOptions[key] = options[key] === true;
       const metadata = "اطلاعات تکمیلی فرم سفارش وب‌سایت:\\n" + JSON.stringify({category,site_type:siteType,page_count:pageCount,timeline,budget,website_address:websiteAddress,website_name:websiteName,domain,references,options:safeOptions});
       if (metadata.length > 8000) return out({ error: "مجموع اطلاعات تکمیلی بیش از حد مجاز است؛ تعداد لینک‌ها یا طول آدرس‌ها را کمتر کن." }, 400, origin);
+      let wheelDiscount:any = null;
+      if (wheelDiscountCode) {
+        const { data: redeemed, error: redeemError } = await db.rpc("redeem_discount_code", {
+          p_code: wheelDiscountCode, p_service: "طراحی وب‌سایت", p_user_id: user.id
+        });
+        const row = Array.isArray(redeemed) ? redeemed[0] : redeemed;
+        if (redeemError || !row) return out({ error: "این کد تخفیف برای حساب شما یا سفارش طراحی وب‌سایت معتبر نیست، یا قبلاً استفاده شده است." }, 400, origin);
+        wheelDiscount = row;
+      }
       const privateKey = Array.from(crypto.getRandomValues(new Uint8Array(32))).map(x=>x.toString(16).padStart(2,"0")).join("");
       const keyHash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(privateKey)))).map(x=>x.toString(16).padStart(2,"0")).join("");
       const makeCode = () => "ORD-" + Array.from(crypto.getRandomValues(new Uint8Array(6))).map(x=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[x%32]).join("");
@@ -156,7 +188,8 @@ Deno.serve(async (req: Request) => {
           internal_notes: metadata,
           status: "new", services: ["طراحی وب‌سایت", category],
           terms_accepted: true, terms_version: "web-design-order-v1",
-          terms_accepted_at: new Date().toISOString()
+          terms_accepted_at: new Date().toISOString(),
+          discount_code: wheelDiscount?.discount_code || "", discount_percent: Number(wheelDiscount?.discount_percent || 0), discount_source: wheelDiscount ? "lucky_wheel" : ""
         }).select("id,tracking_code,title,created_at").single();
         inserted = result.data; insertError = result.error;
         if (!insertError) break;
@@ -164,6 +197,7 @@ Deno.serve(async (req: Request) => {
         trackingCode = makeCode();
       }
       if (insertError || !inserted) {
+        if (wheelDiscount) await db.rpc("release_discount_code", { p_code: wheelDiscount.discount_code });
         console.error("web order insert", insertError);
         return out({ error: "ثبت سفارش انجام نشد. کمی بعد دوباره تلاش کن." }, 500, origin);
       }
@@ -173,6 +207,7 @@ Deno.serve(async (req: Request) => {
       });
       if (credentialError) {
         await db.from("client_orders").delete().eq("id", inserted.id);
+        if (wheelDiscount) await db.rpc("release_discount_code", { p_code: wheelDiscount.discount_code });
         console.error("web order credential vault", credentialError);
         return out({ error: "ساخت امن اطلاعات پیگیری انجام نشد؛ سفارش ثبت نشد. دوباره تلاش کن." }, 500, origin);
       }
@@ -183,11 +218,12 @@ Deno.serve(async (req: Request) => {
       if (eventError) {
         await db.from("client_orders").delete().eq("id", inserted.id);
         await db.from("customer_tracking_credentials").delete().eq("item_type","order").eq("tracking_code",trackingCode);
+        if (wheelDiscount) await db.rpc("release_discount_code", { p_code: wheelDiscount.discount_code });
         console.error("web order event insert", eventError);
         return out({ error: "ثبت تاریخچه سفارش انجام نشد؛ سفارش ثبت نشد. دوباره تلاش کن." }, 500, origin);
       }
       await notifyTelegram("🖥 درخواست طراحی وب‌سایت جدید | Alishams Studio\\n\\n👤 مشتری: " + fullName + "\\n📧 ایمیل: " + email + "\\n📞 تماس: " + phone + "\\n🔎 کد پیگیری: " + trackingCode + "\\n🌐 وب‌سایت: " + websiteName + "\\n🧩 موضوع: " + category + "\\n💰 بودجه: " + budget + "\\n\\n🔗 پنل سفارش‌ها: https://alishams.ir/admin-panel.html");
-      return out({ ok: true, order: inserted, credential: { item_type: "order", tracking_code: trackingCode, private_key: privateKey } }, 201, origin);
+      return out({ ok: true, order: { ...inserted, discount_code: wheelDiscount?.discount_code || null, discount_percent: Number(wheelDiscount?.discount_percent || 0) }, credential: { item_type: "order", tracking_code: trackingCode, private_key: privateKey } }, 201, origin);
     }
 
 
@@ -467,7 +503,7 @@ Deno.serve(async (req: Request) => {
     const [messagesR, eventsR, paymentsR, historyR, projectFilesR, projectMessagesR, notificationsR, accountNotificationsR, revisionsR, reviewsR] = await Promise.all([
       requestIds.length ? db.from("communication_messages").select("id,request_id,sender_type,message_body,message_kind,caption,created_at").in("request_id", requestIds).order("created_at", { ascending: true }).limit(500) : Promise.resolve({ data: [], error: null }),
       orderIds.length ? db.from("client_order_events").select("id,order_id,status,public_message,created_at").in("order_id", orderIds).order("created_at", { ascending: false }).limit(500) : Promise.resolve({ data: [], error: null }),
-      projectIds.length ? db.from("project_payments").select("id,project_id,amount,paid_at,method,note,confirmed").in("project_id", projectIds).order("paid_at", { ascending: false }).limit(500) : Promise.resolve({ data: [], error: null }),
+      projectIds.length ? db.from("project_payments").select("id,project_id,amount,paid_at,method,note,confirmed,payment_intent_id,zibal_transaction_id").in("project_id", projectIds).order("paid_at", { ascending: false }).limit(500) : Promise.resolve({ data: [], error: null }),
       projectIds.length ? db.from("project_status_history").select("id,project_id,status,progress,note,created_at").in("project_id", projectIds).order("created_at", { ascending: false }).limit(500) : Promise.resolve({ data: [], error: null }),
       projectIds.length ? db.from("project_files").select("id,project_id,file_name,description,mime_type,file_size,is_invoice,created_at,file_type,content,external_url").in("project_id", projectIds).order("created_at", { ascending: false }).limit(500) : Promise.resolve({ data: [], error: null }),
       projectIds.length ? db.from("project_messages").select("id,project_id,sender_type,message_body,created_at").in("project_id", projectIds).order("created_at", { ascending: true }).limit(1000) : Promise.resolve({ data: [], error: null }),
@@ -528,6 +564,40 @@ Deno.serve(async (req: Request) => {
       reward: refRewardR.data || null
     };
 
+    // Financial records are queried server-side and strictly scoped to the authenticated user.
+    const [coinByUserR, coinByEmailR, bazaarR, careByUserR, careByEmailR, zibalTransactionsR, codmOrdersR, plusPaymentIntentsR, balePaymentIntentsR] = await Promise.all([
+      db.from("baladi_coin_purchase_requests").select("id,request_code,coins,amount_toman,transaction_reference,description,status,payment_provider,payment_status,receipt_path,created_at,reviewed_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+      db.from("baladi_coin_purchase_requests").select("id,request_code,coins,diamonds,product_type,amount_toman,transaction_reference,description,status,payment_provider,payment_status,receipt_path,created_at,reviewed_at").ilike("email", emailPattern).order("created_at", { ascending: false }).limit(100),
+      db.from("baladi_bazaar_purchases").select("id,product_id,coins,order_id,status,verified_at,consumed_at,credited_at,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+      db.from("website_care_subscriptions").select("id,plan_key,plan_name,base_price,discount_percent,discount_amount,final_price,status,payment_status,starts_at,ends_at,created_at,updated_at,website_url").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+      db.from("website_care_subscriptions").select("id,plan_key,plan_name,base_price,discount_percent,discount_amount,final_price,status,payment_status,starts_at,ends_at,created_at,updated_at,website_url").ilike("email", emailPattern).order("created_at", { ascending: false }).limit(100),
+      db.from("zibal_payment_transactions").select("id,source_type,source_id,order_id,amount_toman,status,zibal_track_id,zibal_ref_number,zibal_message,verified_at,expires_at,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(300),
+      db.from("codm_cp_orders").select("id,package_cp,total_price,status,payment_status,payment_provider,transaction_ref,payment_date,receipt_path,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+      db.from("plus_payment_intents").select("id,amount_toman,status,payment_mode,provider_charge_id,bale_charge_id,paid_at,expires_at,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
+      db.from("bale_payment_intents").select("id,project_id,amount_toman,status,payment_mode,provider_charge_id,bale_charge_id,invoice_url,paid_at,expires_at,created_at,updated_at").eq("customer_user_id", user.id).order("created_at", { ascending: false }).limit(100)
+    ]);
+    const financialErrors = [coinByUserR.error,coinByEmailR.error,bazaarR.error,careByUserR.error,careByEmailR.error,zibalTransactionsR.error,codmOrdersR.error,plusPaymentIntentsR.error,balePaymentIntentsR.error].filter(Boolean);
+    if (financialErrors.length) {
+      console.error("customer-account finance query", financialErrors);
+      return out({ error: "دریافت سوابق مالی انجام نشد. کمی بعد دوباره تلاش کن." }, 500, origin);
+    }
+    const uniqueRows = (a: any[], b: any[]) => Array.from(new Map([...(a || []), ...(b || [])].map((row: any) => [row.id, row])).values());
+    const baladiCoinRequests = await Promise.all(uniqueRows(coinByUserR.data || [], coinByEmailR.data || []).map(async (row: any) => {
+      let receiptUrl: string | null = null;
+      if (row.receipt_path) {
+        const { data: signed } = await db.storage.from("baladi-coin-receipts").createSignedUrl(row.receipt_path, 300);
+        receiptUrl = signed?.signedUrl || null;
+      }
+      return { ...row, receipt_available: !!row.receipt_path, receipt_url: receiptUrl, receipt_path: undefined };
+    }));
+    const bazaarPurchases = bazaarR.data || [];
+    const websiteCareSubscriptions = uniqueRows(careByUserR.data || [], careByEmailR.data || []);
+    const codmOrders = await Promise.all((codmOrdersR.data || []).map(async (row: any) => {
+      let receiptUrl: string | null = null;
+      if (row.receipt_path) { const { data: signed } = await db.storage.from("codm-cp-receipts").createSignedUrl(row.receipt_path, 300); receiptUrl = signed?.signedUrl || null; }
+      return { ...row, receipt_available: !!row.receipt_path, receipt_url: receiptUrl, receipt_path: undefined };
+    }));
+
     return out({
       ok: true,
       profile: { id: user.id, email: user.email, full_name: String(user.user_metadata?.full_name || ""), phone: String(user.user_metadata?.phone || "") },
@@ -536,6 +606,13 @@ Deno.serve(async (req: Request) => {
       messages: (messagesR.data || []).map((m: any) => ({ ...m, attachments: (messageAttachments || []).filter((a: any) => a.message_id === m.id) })),
       orderEvents: eventsR.data || [],
       payments: paymentsR.data || [],
+      baladiCoinRequests,
+      bazaarPurchases,
+      websiteCareSubscriptions,
+      codmOrders,
+      plusPaymentIntents: plusPaymentIntentsR.data || [],
+      balePaymentIntents: balePaymentIntentsR.data || [],
+      zibalTransactions: zibalTransactionsR.data || [],
       projectHistory: historyR.data || [],
       projectFiles: projectFilesR.data || [],
       projectMessages: projectMessagesR.data || [],
