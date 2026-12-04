@@ -26,11 +26,6 @@ create trigger enforce_zibal_only_plus_purchase_records
 before insert or update of payment_provider on public.plus_purchase_records
 for each row execute function public.enforce_zibal_only_payment_provider();
 
-drop trigger if exists enforce_zibal_only_website_care_subscriptions on public.website_care_subscriptions;
-create trigger enforce_zibal_only_website_care_subscriptions
-before insert or update of payment_provider on public.website_care_subscriptions
-for each row execute function public.enforce_zibal_only_payment_provider();
-
 drop trigger if exists enforce_zibal_only_codm_cp_orders on public.codm_cp_orders;
 create trigger enforce_zibal_only_codm_cp_orders
 before insert or update of payment_provider on public.codm_cp_orders
