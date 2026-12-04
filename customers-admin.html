@@ -70,7 +70,9 @@ function buildCustomers(){
   const times=[...g.orders,...g.projects,...g.requests,...g.users].map(x=>x.updated_at||x.last_message_at||x.created_at||x.last_sign_in_at).filter(Boolean).sort((a,b)=>new Date(b)-new Date(a));
   const requestIds=new Set(g.requests.map(x=>x.id));
   const relatedMessages=messages.filter(m=>requestIds.has(m.request_id));
-  return {...g,name,email,phone,lastActivity:times[0]||null,relatedMessages,account:!!g.users.length};
+  const projectIds=new Set(g.projects.map(x=>x.id));
+  const relatedPayments=(data.payments||[]).filter(p=>projectIds.has(p.project_id));
+  return {...g,name,email,phone,lastActivity:times[0]||null,relatedMessages,payments:relatedPayments,account:!!g.users.length};
  }).sort((a,b)=>new Date(b.lastActivity||0)-new Date(a.lastActivity||0));
 }
 function statusClass(s){if(["completed","converted","approved","answered","closed"].includes(s))return"good";if(["rejected","cancelled"].includes(s))return"bad";return"warn"}
@@ -106,6 +108,11 @@ function projectRecord(x){
  box.append(text("p",x.description||"شرح پروژه ثبت نشده است."));
  const foot=text("div","","record-foot");foot.append(text("span",statusLabels[x.status]||x.status,"status "+statusClass(x.status)),text("span","پیشرفت: "+fa(x.progress)+"٪","status"),text("span","ارزش پروژه: "+money(x.total_price),"status"));box.append(foot);return box
 }
+function paymentRecord(x){
+ const methods={cash:"نقدی",bank_transfer:"کارت‌به‌کارت / انتقال بانکی",online:"پرداخت آنلاین",other:"سایر روش‌ها"};
+ const box=text("article","","record"),head=text("div","","record-head");head.append(text("strong",money(x.amount)+" · "+(methods[x.method]||x.method)),text("small",date(x.paid_at||x.created_at)));box.append(head);
+ const foot=text("div","","record-foot");foot.append(text("span",x.confirmed?"تأییدشده":"در انتظار تأیید","status "+(x.confirmed?"good":"warn")));if(x.note)foot.append(text("span",x.note,"status"));box.append(foot);return box
+}
 function requestRecord(x,c){
  const box=text("article","","record"),head=text("div","","record-head");head.append(text("strong",(x.subject||"مکاتبه")+" · "+(x.tracking_code||"بدون کد")),text("small",date(x.updated_at||x.created_at)));box.append(head);
  box.append(text("p","دسته: "+(x.category||"عمومی")));
@@ -120,9 +127,10 @@ function selectCustomer(id){
  const orders=text("a","مدیریت سفارش‌ها ↗","btn");orders.href="/orders-admin.html";links.append(orders);
  if(c.account){const account=text("a","حساب کاربری ↗","btn");account.href="/admin.html";links.append(account)}
  head.append(titles,links);root.append(head);
- const grid=text("div","","info-grid");addInfo(grid,"شماره تماس",c.phone);addInfo(grid,"نوع مشتری",c.account?"دارای حساب کاربری":"مهمان");addInfo(grid,"آخرین فعالیت",date(c.lastActivity));addInfo(grid,"تعداد سفارش‌ها",fa(c.orders.length));addInfo(grid,"تعداد پروژه‌ها",fa(c.projects.length));addInfo(grid,"تعداد مکاتبات",fa(c.requests.length));addInfo(grid,"تاریخ ایجاد حساب",date(c.users[0]?.created_at));addInfo(grid,"آخرین ورود",date(c.users[0]?.last_sign_in_at));addInfo(grid,"تأیید ایمیل",c.users[0]?.email_confirmed_at?"تأییدشده":"تأییدنشده");root.append(grid);
+ const grid=text("div","","info-grid");addInfo(grid,"شماره تماس",c.phone);addInfo(grid,"نوع مشتری",c.account?"دارای حساب کاربری":"مهمان");addInfo(grid,"آخرین فعالیت",date(c.lastActivity));addInfo(grid,"تعداد سفارش‌ها",fa(c.orders.length));addInfo(grid,"تعداد پروژه‌ها",fa(c.projects.length));addInfo(grid,"تعداد مکاتبات",fa(c.requests.length));addInfo(grid,"تعداد پرداخت‌ها",fa(c.payments.length));addInfo(grid,"تاریخ ایجاد حساب",date(c.users[0]?.created_at));addInfo(grid,"آخرین ورود",date(c.users[0]?.last_sign_in_at));addInfo(grid,"تأیید ایمیل",c.users[0]?.email_confirmed_at?"تأییدشده":"تأییدنشده");root.append(grid);
  addSection(root,"سوابق سفارش‌ها",c.orders.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)),orderRecord,"سفارشی برای این مشتری ثبت نشده است.");
  addSection(root,"پروژه‌ها و اجرا",c.projects.sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at)),projectRecord,"پروژه‌ای برای این مشتری ثبت نشده است.");
+ addSection(root,"سوابق پرداخت",c.payments.sort((a,b)=>new Date(b.paid_at||b.created_at)-new Date(a.paid_at||a.created_at)),paymentRecord,"پرداختی برای پروژه‌های این مشتری ثبت نشده است.");
  addSection(root,"مکاتبات و پیام‌ها",c.requests.sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at)),x=>requestRecord(x,c),"مکاتبه‌ای برای این مشتری ثبت نشده است.");
 }
 function refreshView(){
