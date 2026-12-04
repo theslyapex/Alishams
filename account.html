@@ -893,7 +893,7 @@ function renderPlus(data){
  $("accountPlusLabel").hidden=!active;
  $("plusBuyArea").innerHTML=active?'<a class="btn plus-action" href="/plus.html">تمدید عضویت پلاس+ و افزودن ۳۰ روز</a>':'<a class="btn plus-action" href="/plus.html">خرید عضویت پلاس+ · ۲٬۸۹۰٬۰۰۰ تومان</a>';
  const manual=data?.latest_manual_payment,latestPayment=data?.latest_payment;
- summary.textContent=active?"عضویت پلاس+ شما فعال است؛ اعتبار تا "+dateTime(m.ends_at):manual?.payment_status==="pending"?"رسید کارت‌به‌کارت شما ثبت شده و در انتظار اعتبارسنجی مدیر است؛ تا اعلام نتیجه، عضویت فعال نیست.":manual?.payment_status==="failed"?"رسید قبلی تأیید نشد. برای بررسی علت با پشتیبانی تماس بگیر یا رسید معتبر جدید ارسال کن.":m?.status==="suspended"?"عضویت پلاس+ شما موقتاً غیرفعال شده است؛ برای بررسی با پشتیبانی تماس بگیر.":"هنوز عضویت فعالی نداری؛ با خرید پلاس+ مزایای اختصاصی را فعال کن.";
+ summary.textContent=active?"عضویت پلاس+ شما فعال است؛ اعتبار تا "+dateTime(m.ends_at):manual?.payment_status==="pending"?"این درخواست مربوط به روش پرداخت قبلی است و از این پس خرید پلاس+ فقط از طریق درگاه آنلاین زیبال انجام می‌شود. برای پیگیری سابقه با پشتیبانی تماس بگیر.":manual?.payment_status==="failed"?"درخواست پرداخت قبلی تأیید نشد. برای خرید جدید فقط از درگاه آنلاین زیبال استفاده کن.":m?.status==="suspended"?"عضویت پلاس+ شما موقتاً غیرفعال شده است؛ برای بررسی با پشتیبانی تماس بگیر.":"هنوز عضویت فعالی نداری؛ با خرید پلاس+ مزایای اختصاصی را فعال کن.";
  summary.className="notice"+(active?" success":"");
  $("plusDiscountValue").textContent=active?faNum(m.discount_percent)+"٪":"—";
  $("plusDaysValue").textContent=active?faNum(days):"—";
@@ -1152,7 +1152,7 @@ function renderFinance(data={}){
  intents.forEach(x=>{
   if(payments.some(p=>String(p.payment_intent_id||"")===String(x.id)&&p.confirmed))return;
   const p=projectById(x.project_id),z=zibalFor(["bale_project","project_bale"],x.id);
-  records.push({kind:"wallet",title:p?.title||"درخواست پرداخت پروژه",detail:"پرداخت پروژه"+(x.payment_mode==="test"?" · محیط آزمایشی":""),amount:Number(x.amount_toman||x.amount||0),status:paymentState(x.status,z,x.expires_at),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:z?"زیبال":"بله",tracking:paymentRef(x.provider_charge_id||x.bale_charge_id,z),link:x.invoice_url||"/project-tracking.html",linkLabel:x.invoice_url?"ادامه پرداخت":"پیگیری پروژه"});
+  records.push({kind:"wallet",title:p?.title||"درخواست پرداخت پروژه",detail:"پرداخت پروژه"+(x.payment_mode==="test"?" · محیط آزمایشی":""),amount:Number(x.amount_toman||x.amount||0),status:paymentState(x.status,z,x.expires_at),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:z?"درگاه آنلاین زیبال":"روش پرداخت قبلی (غیرفعال)",tracking:paymentRef(x.provider_charge_id||x.bale_charge_id,z),link:x.invoice_url||"/project-tracking.html",linkLabel:x.invoice_url?"ادامه پرداخت":"پیگیری پروژه"});
  });
  const plusHistory=plus.purchase_history||[];
  plusHistory.forEach(x=>{
@@ -1160,7 +1160,7 @@ function renderFinance(data={}){
   records.push({kind:"plus",title:"خرید یا تمدید پلاس+",detail:"عضویت پلاس+ · تخفیف "+faNum(x.discount_percent||0)+"٪"+(x.admin_note?" · "+x.admin_note:""),amount:Number(x.amount_toman||0),status:paymentState(x.payment_status,z),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:paymentMethod(x.payment_provider,z),tracking:paymentRef(x.payment_reference,z),link:"/plus.html"});
  });
  if(plus.latest_manual_payment&&!plusHistory.some(x=>x.id&&x.id===plus.latest_manual_payment.id)){
-  const x=plus.latest_manual_payment;records.push({kind:"plus",title:"رسید پرداخت پلاس+",detail:"رسید ارسالی · "+(x.admin_note||"در انتظار بررسی"),amount:Number(x.amount_toman||0),status:x.payment_status||"pending",date:x.created_at,id:x.id||"",method:"کارت‌به‌کارت",tracking:x.payment_reference||"",link:"/plus.html"});
+  const x=plus.latest_manual_payment;records.push({kind:"plus",title:"رسید پرداخت پلاس+",detail:"رسید ارسالی · "+(x.admin_note||"در انتظار بررسی"),amount:Number(x.amount_toman||0),status:x.payment_status||"pending",date:x.created_at,id:x.id||"",method:"روش پرداخت قبلی (غیرفعال)",tracking:x.payment_reference||"",link:"/plus.html"});
  }
  (data.plusPaymentIntents||[]).forEach(x=>{
   const duplicate=plusHistory.some(p=>String(p.id)===String(x.id)||(statusClass(p.payment_status)==="paid"&&statusClass(x.status)==="paid"&&Number(p.amount_toman)===Number(x.amount_toman)&&Math.abs(new Date(p.paid_at||p.created_at).getTime()-new Date(x.paid_at||x.created_at).getTime())<10*60*1000));
