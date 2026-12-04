@@ -50,7 +50,7 @@ Deno.serve(async (req: Request) => {
         db.from("client_projects").select("id,tracking_code,title,client_name,client_email,service,total_price,status").order("created_at",{ascending:false}).limit(300)
       ]);
       for (const result of [accountsR,trialR,incomeR,journalsR,jobsR,costsR,periodsR,ordersR,projectsR]) if (result.error) throw result.error;
-      const sum = (rows:any[], cls:string) => rows.filter((x:any)=>x.account_class===cls).reduce((n:number,x:any)=>n+Number(x.balance||0),0);
+      const sum = (rows:any[], cls:string) => rows.filter((x:any)=>x.account_class===cls).reduce((n:number,x:any)=>n+(cls==="asset" ? Number(x.total_debit||0)-Number(x.total_credit||0) : Number(x.total_credit||0)-Number(x.total_debit||0)),0);
       const revenue = incomeR.data.filter((x:any)=>x.account_class==="revenue").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
       const cogs = incomeR.data.filter((x:any)=>x.account_class==="cogs").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
       const expenses = incomeR.data.filter((x:any)=>x.account_class==="expense").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
@@ -59,7 +59,7 @@ Deno.serve(async (req: Request) => {
     }
     if (action === "accounting_create_entry") {
       const memo=String(body.memo||"").trim().slice(0,500), entryDate=String(body.entry_date||"").slice(0,10), lines=Array.isArray(body.lines)?body.lines:[];
-      if (!memo || !/^\\d{4}-\\d{2}-\\d{2}$/.test(entryDate) || lines.length<2 || lines.length>100) return response({error:"تاریخ، شرح و حداقل دو قلم سند الزامی است."},400,origin);
+      if (!memo || !/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(entryDate) || lines.length<2 || lines.length>100) return response({error:"تاریخ، شرح و حداقل دو قلم سند الزامی است."},400,origin);
       const normalized=lines.map((x:any)=>({account_id:String(x.account_id||""),description:String(x.description||"").slice(0,500),debit:Number(x.debit||0),credit:Number(x.credit||0),job_order_id:x.job_order_id||null}));
       if (normalized.some((x:any)=>!x.account_id || !Number.isFinite(x.debit)||!Number.isFinite(x.credit)||x.debit<0||x.credit<0||((x.debit>0)===(x.credit>0)))) return response({error:"هر قلم باید فقط یکی از ستون‌های بدهکار یا بستانکار را با مبلغ مثبت داشته باشد."},400,origin);
       const debit=normalized.reduce((n:number,x:any)=>n+x.debit,0),credit=normalized.reduce((n:number,x:any)=>n+x.credit,0);
