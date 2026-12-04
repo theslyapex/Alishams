@@ -43,7 +43,7 @@ Deno.serve(async (req: Request) => {
         db.from("accounting_trial_balance").select("*").order("code"),
         db.from("accounting_income_statement").select("*").order("code"),
         db.from("accounting_journal_entries").select("id,entry_number,entry_date,memo,status,source_type,source_id,created_at,posted_at,accounting_journal_lines(id,line_number,description,debit,credit,job_order_id,account:accounting_accounts(code,name))").order("entry_date",{ascending:false}).limit(300),
-        db.from("accounting_job_cost_summary").select("*").order("created_at",{ascending:false}).limit(300),
+        db.from("accounting_job_cost_summary").select("*").order("opened_on",{ascending:false}).limit(300),
         db.from("accounting_job_cost_items").select("id,job_order_id,cost_date,cost_type,description,quantity,unit,unit_cost,amount,vendor_or_person,source_entry_line_id").order("cost_date",{ascending:false}).limit(300),
         db.from("accounting_fiscal_periods").select("*").order("starts_on",{ascending:false}),
         db.from("client_orders").select("id,tracking_code,title,client_name,client_email,service,quoted_price,payable_amount,status").order("created_at",{ascending:false}).limit(300),
@@ -90,6 +90,14 @@ Deno.serve(async (req: Request) => {
       if(error) throw error;
       await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.job_created",entity_type:"accounting_job_order",entity_id:job.id,summary:"ایجاد برگه بهایابی سفارش کار "+job.job_number,metadata:{auth_level:"aal2"}});
       return response({ok:true,job},200,origin);
+    }
+    if (action === "accounting_complete_job") {
+      const jobId=String(body.job_order_id||"");
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(jobId)) return response({error:"شناسه سفارش کار معتبر نیست."},400,origin);
+      const {data,error}=await db.rpc("accounting_complete_job",{p_job_order_id:jobId,p_created_by:authData.user!.id});
+      if(error) throw error;
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.job_completed",entity_type:"accounting_job_order",entity_id:jobId,summary:"تکمیل سفارش کار و انتقال بهای تمام‌شده به حساب بهای تمام‌شده",after_data:data,metadata:{auth_level:"aal2"}});
+      return response({ok:true,result:data},200,origin);
     }
     if (action === "accounting_add_cost") {
       const {data,error}=await db.rpc("accounting_record_job_cost",{p_job_order_id:body.job_order_id,p_cost_type:body.cost_type,p_description:String(body.description||"").trim(),p_quantity:Number(body.quantity||1),p_unit:String(body.unit||"مورد"),p_unit_cost:Number(body.unit_cost||0),p_vendor_or_person:String(body.vendor_or_person||""),p_credit_account_code:String(body.credit_account_code||"1020"),p_cost_date:body.cost_date||new Date().toISOString().slice(0,10),p_created_by:authData.user!.id});
