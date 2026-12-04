@@ -91,7 +91,7 @@ Deno.serve(async(req:Request)=>{
    const bot=Deno.env.get("TELEGRAM_BOT_TOKEN"),chat=Deno.env.get("TELEGRAM_CHAT_ID");
    if(bot&&chat){
     try{
-     const message="🎮 سفارش جدید CP کالاف دیوتی موبایل | Alishams\n\n👤 نام: "+safe(fullName,120)+"\n📧 ایمیل: "+safe(user.email,254)+"\n📱 تماس: "+safe(phone,40)+"\n🆔 UID: "+safe(uid,40)+"\n🎯 نام بازیکن: "+safe(accountName||"ثبت نشده",80)+"\n🌍 منطقه: "+safe(region,30)+"\n📦 بسته: "+cp.toLocaleString("fa-IR")+" CP\n💳 روش پرداخت: درگاه آنلاین زیبال، در انتظار پرداخت+"\n💰 مبلغ پرداختی: "+p.total.toLocaleString("fa-IR")+" تومان\n🔎 شناسه تراکنش: "+safe(isZibal?"در انتظار پرداخت":transaction,100)+"\n🕒 زمان: "+new Date(row.created_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"})+"\n\nمدیریت: https://alishams.ir/admin-panel.html#codmcp";
+     const message="🎮 سفارش جدید CP کالاف دیوتی موبایل | Alishams\n\n👤 نام: "+safe(fullName,120)+"\n📧 ایمیل: "+safe(user.email,254)+"\n📱 تماس: "+safe(phone,40)+"\n🆔 UID: "+safe(uid,40)+"\n🎯 نام بازیکن: "+safe(accountName||"ثبت نشده",80)+"\n🌍 منطقه: "+safe(region,30)+"\n📦 بسته: "+cp.toLocaleString("fa-IR")+" CP\n💳 روش پرداخت: درگاه آنلاین زیبال، در انتظار پرداخت\n💰 مبلغ پرداختی: "+p.total.toLocaleString("fa-IR")+" تومان\n🔎 شناسه تراکنش: "+safe("در انتظار پرداخت",100)+"\n🕒 زمان: "+new Date(row.created_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"})+"\n\nمدیریت: https://alishams.ir/admin-panel.html#codmcp";
      const response=await fetch("https://api.telegram.org/bot"+bot+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,text:message,disable_web_page_preview:true})});
      const result=await response.json();telegramSent=response.ok&&result.ok===true;
     }catch(e){console.error("Telegram notification failed",e);}
