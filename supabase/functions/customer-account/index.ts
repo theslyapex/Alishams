@@ -565,7 +565,7 @@ Deno.serve(async (req: Request) => {
     };
 
     // Financial records are queried server-side and strictly scoped to the authenticated user.
-    const [coinByUserR, coinByEmailR, bazaarR, careByUserR, careByEmailR, zibalTransactionsR, codmOrdersR, plusPaymentIntentsR, balePaymentIntentsR] = await Promise.all([
+    const [coinByUserR, coinByEmailR, bazaarR, careByUserR, careByEmailR, zibalTransactionsR, codmOrdersR, plusPaymentIntentsR, balePaymentIntentsR, supportDonationsR] = await Promise.all([
       db.from("baladi_coin_purchase_requests").select("id,request_code,coins,diamonds,product_type,amount_toman,transaction_reference,description,status,payment_provider,payment_status,receipt_path,created_at,reviewed_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
       db.from("baladi_coin_purchase_requests").select("id,request_code,coins,diamonds,product_type,amount_toman,transaction_reference,description,status,payment_provider,payment_status,receipt_path,created_at,reviewed_at").ilike("email", emailPattern).order("created_at", { ascending: false }).limit(100),
       db.from("baladi_bazaar_purchases").select("id,product_id,coins,order_id,status,verified_at,consumed_at,credited_at,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
@@ -574,9 +574,10 @@ Deno.serve(async (req: Request) => {
       db.from("zibal_payment_transactions").select("id,source_type,source_id,order_id,amount_toman,status,zibal_track_id,zibal_ref_number,zibal_message,verified_at,expires_at,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(300),
       db.from("codm_cp_orders").select("id,package_cp,total_price,status,payment_status,payment_provider,transaction_ref,payment_date,receipt_path,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
       db.from("plus_payment_intents").select("id,amount_toman,status,payment_mode,provider_charge_id,bale_charge_id,paid_at,expires_at,created_at,updated_at").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100),
-      db.from("bale_payment_intents").select("id,project_id,amount_toman,status,payment_mode,provider_charge_id,bale_charge_id,invoice_url,paid_at,expires_at,created_at,updated_at").eq("customer_user_id", user.id).order("created_at", { ascending: false }).limit(100)
+      db.from("bale_payment_intents").select("id,project_id,amount_toman,status,payment_mode,provider_charge_id,bale_charge_id,invoice_url,paid_at,expires_at,created_at,updated_at").eq("customer_user_id", user.id).order("created_at", { ascending: false }).limit(100),
+      db.from("support_donations").select("id,amount_toman,sender_name,transaction_reference,transfer_date,status,admin_note,reviewed_at,created_at,receipt_path").eq("user_id", user.id).order("created_at", { ascending: false }).limit(100)
     ]);
-    const financialErrors = [coinByUserR.error,coinByEmailR.error,bazaarR.error,careByUserR.error,careByEmailR.error,zibalTransactionsR.error,codmOrdersR.error,plusPaymentIntentsR.error,balePaymentIntentsR.error].filter(Boolean);
+    const financialErrors = [coinByUserR.error,coinByEmailR.error,bazaarR.error,careByUserR.error,careByEmailR.error,zibalTransactionsR.error,codmOrdersR.error,plusPaymentIntentsR.error,balePaymentIntentsR.error,supportDonationsR.error].filter(Boolean);
     if (financialErrors.length) {
       console.error("customer-account finance query", financialErrors);
       return out({ error: "دریافت سوابق مالی انجام نشد. کمی بعد دوباره تلاش کن." }, 500, origin);
@@ -597,6 +598,11 @@ Deno.serve(async (req: Request) => {
       if (row.receipt_path) { const { data: signed } = await db.storage.from("codm-cp-receipts").createSignedUrl(row.receipt_path, 300); receiptUrl = signed?.signedUrl || null; }
       return { ...row, receipt_available: !!row.receipt_path, receipt_url: receiptUrl, receipt_path: undefined };
     }));
+    const supportDonations = await Promise.all((supportDonationsR.data || []).map(async (row: any) => {
+      let receiptUrl: string | null = null;
+      if (row.receipt_path) { const { data: signed } = await db.storage.from("support-donation-receipts").createSignedUrl(row.receipt_path, 300); receiptUrl = signed?.signedUrl || null; }
+      return { ...row, receipt_available: !!row.receipt_path, receipt_url: receiptUrl, receipt_path: undefined };
+    }));
 
     return out({
       ok: true,
@@ -613,6 +619,7 @@ Deno.serve(async (req: Request) => {
       plusPaymentIntents: plusPaymentIntentsR.data || [],
       balePaymentIntents: balePaymentIntentsR.data || [],
       zibalTransactions: zibalTransactionsR.data || [],
+      supportDonations,
       projectHistory: historyR.data || [],
       projectFiles: projectFilesR.data || [],
       projectMessages: projectMessagesR.data || [],
