@@ -422,6 +422,26 @@
   <url>
     <loc>https://alishams.ir/logo-portfolio.html</loc>
     <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796295848539-efae38b6-c115-4e11-b4f6-13c0e697c5b1.png</image:loc>
+      <image:title>پلتفرم کسب‌من</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796295189704-01daaee7-7b0e-4253-893e-88ea1b2a8054.png</image:loc>
+      <image:title>اپلیکیشن سفارش گیری استودیو</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796295135648-3d9baef3-5ba4-44af-b2e8-e025e4ef882d.png</image:loc>
+      <image:title>شبکه اجتماعی هماگرام</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796295055809-a726d45c-6c2f-4b79-88ae-72f5fe9b6923.png</image:loc>
+      <image:title>اپلیکیشن سخت افزار شناس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796293619680-5b367348-482f-4796-8323-423edc838d7c.png</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1794154063252-f08cc789-452c-4a5f-ad97-4073de409686.png</image:loc>
       <image:title>لوگو کارشناس مامایی</image:title>
     </image:image>
@@ -456,6 +476,50 @@
   </url>
   <url>
     <loc>https://alishams.ir/ad-image-portfolio.html</loc>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796295895821-af9c0fbc-60ec-4ff2-b396-baae8e219acb.png</image:loc>
+      <image:title>پلتفرم کسب‌من</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293552598-3cf5f2a7-b5ea-4d1b-b0ce-59be26d2d37b.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796293530768-cca96991-b5b9-4b81-a41f-b8c1c9137c18.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293511332-ff4fe9ad-2f39-492b-94ee-ff40aa213d0f.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293488484-05c3931e-4e52-4033-bd93-8d0710b431a5.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293468075-4e069c60-6302-4006-8d6b-d4059bfcf4b8.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293448392-412f23d3-56b9-4ec0-8e80-b5000f7ac20e.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293411347-3404ecba-7298-4859-9c02-6c0fd493c9fc.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293385142-1a6b609a-93fb-42d8-ac49-7b56c460b90a.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293351558-22b29233-160e-4f1f-8992-d54f0833a9a5.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796293322842-34eb2909-7ccf-4df6-adc6-b65c610b1095.jpg</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1795907576164-05b078db-7105-4345-9060-b4504bcbd799.jpg</image:loc>
       <image:title>کارشناس مامایی با تم رنگی استودیو دیجیتال علی شمس</image:title>
