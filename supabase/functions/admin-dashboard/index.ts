@@ -38,7 +38,7 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     const action = String(body.action || "");
     if (action === "accounting_get") {
-      const [accountsR, trialR, incomeR, journalsR, jobsR, costsR, periodsR, ordersR, projectsR] = await Promise.all([
+      const [accountsR, trialR, incomeR, journalsR, jobsR, costsR, periodsR, ordersR, projectsR, openingR, paymentSourcesR] = await Promise.all([
         db.from("accounting_accounts").select("*").order("code"),
         db.from("accounting_trial_balance").select("*").order("code"),
         db.from("accounting_income_statement").select("*").order("code"),
@@ -47,15 +47,52 @@ Deno.serve(async (req: Request) => {
         db.from("accounting_job_cost_items").select("id,job_order_id,cost_date,cost_type,description,quantity,unit,unit_cost,amount,vendor_or_person,source_entry_line_id").order("cost_date",{ascending:false}).limit(300),
         db.from("accounting_fiscal_periods").select("*").order("starts_on",{ascending:false}),
         db.from("client_orders").select("id,tracking_code,title,client_name,client_email,service,quoted_price,payable_amount,status").order("created_at",{ascending:false}).limit(300),
-        db.from("client_projects").select("id,tracking_code,title,client_name,client_email,service,total_price,status").order("created_at",{ascending:false}).limit(300)
+        db.from("client_projects").select("id,tracking_code,title,client_name,client_email,service,total_price,status").order("created_at",{ascending:false}).limit(300),
+        db.from("accounting_opening_balance_control").select("entry_id,effective_date,created_at").eq("singleton",true).maybeSingle(),
+        db.from("accounting_payment_sources").select("*").order("source_date",{ascending:false}).limit(1000)
       ]);
-      for (const result of [accountsR,trialR,incomeR,journalsR,jobsR,costsR,periodsR,ordersR,projectsR]) if (result.error) throw result.error;
+      for (const result of [accountsR,trialR,incomeR,journalsR,jobsR,costsR,periodsR,ordersR,projectsR,openingR,paymentSourcesR]) if (result.error) throw result.error;
       const sum = (rows:any[], cls:string) => rows.filter((x:any)=>x.account_class===cls).reduce((n:number,x:any)=>n+(cls==="asset" ? Number(x.total_debit||0)-Number(x.total_credit||0) : Number(x.total_credit||0)-Number(x.total_debit||0)),0);
       const revenue = incomeR.data.filter((x:any)=>x.account_class==="revenue").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
       const cogs = incomeR.data.filter((x:any)=>x.account_class==="cogs").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
       const expenses = incomeR.data.filter((x:any)=>x.account_class==="expense").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
       const assets = sum(trialR.data,"asset"), liabilities = sum(trialR.data,"liability"), equity = sum(trialR.data,"equity");
-      return response({ok:true,accounts:accountsR.data||[],trial_balance:trialR.data||[],income_statement:incomeR.data||[],journals:journalsR.data||[],jobs:jobsR.data||[],cost_items:costsR.data||[],periods:periodsR.data||[],orders:ordersR.data||[],projects:projectsR.data||[],statements:{assets,liabilities,equity,current_earnings:revenue-cogs-expenses,revenues:revenue,cogs,expenses,trial_debit:(trialR.data||[]).reduce((n:number,x:any)=>n+Number(x.total_debit||0),0),trial_credit:(trialR.data||[]).reduce((n:number,x:any)=>n+Number(x.total_credit||0),0)},generated_at:new Date().toISOString()},200,origin);
+      return response({ok:true,accounts:accountsR.data||[],trial_balance:trialR.data||[],income_statement:incomeR.data||[],journals:journalsR.data||[],jobs:jobsR.data||[],cost_items:costsR.data||[],periods:periodsR.data||[],orders:ordersR.data||[],projects:projectsR.data||[],opening_balance:openingR.data||null,payment_sources:paymentSourcesR.data||[],statements:{assets,liabilities,equity,current_earnings:revenue-cogs-expenses,revenues:revenue,cogs,expenses,trial_debit:(trialR.data||[]).reduce((n:number,x:any)=>n+Number(x.total_debit||0),0),trial_credit:(trialR.data||[]).reduce((n:number,x:any)=>n+Number(x.total_credit||0),0)},generated_at:new Date().toISOString()},200,origin);
+    }
+    if (action === "accounting_create_opening_balance") {
+      const entryDate=String(body.entry_date||"").slice(0,10);
+      const lines=Array.isArray(body.lines)?body.lines:[];
+      if(!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(entryDate)||!lines.length||lines.length>100) return response({error:"تاریخ و حداقل یک مانده افتتاحیه لازم است."},400,origin);
+      const normalized=lines.map((x:any)=>({account_id:String(x.account_id||""),side:String(x.side||""),amount:Number(x.amount||0)}));
+      if(normalized.some((x:any)=>!x.account_id||!["debit","credit"].includes(x.side)||!Number.isFinite(x.amount)||x.amount<=0)) return response({error:"مانده افتتاحیه شامل حساب، سمت و مبلغ معتبر نیست."},400,origin);
+      const {data,error}=await db.rpc("accounting_create_opening_balance",{p_entry_date:entryDate,p_lines:normalized,p_created_by:authData.user!.id});
+      if(error) return response({error:String(error.message||"ثبت افتتاحیه انجام نشد.")},422,origin);
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.opening_balance_created",entity_type:"accounting_journal_entry",entity_id:data.entry_id,summary:"ثبت مانده افتتاحیه حساب‌ها، سند "+data.entry_number,after_data:data,metadata:{auth_level:"aal2"}});
+      return response({ok:true,result:data},200,origin);
+    }
+    if (action === "accounting_sync_payments") {
+      const {data,error}=await db.rpc("accounting_sync_payment_sources");
+      if(error) return response({error:String(error.message||"همگام‌سازی دریافت‌ها انجام نشد.")},422,origin);
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.payment_sources_synced",entity_type:"accounting_payment_source",summary:"همگام‌سازی اسناد دریافت تأییدشده با دفتر حسابداری",after_data:data,metadata:{auth_level:"aal2"}});
+      return response({ok:true,result:data},200,origin);
+    }
+    if (action === "accounting_post_payment_source") {
+      const sourceKey=String(body.source_key||"").slice(0,180);
+      const cashCode=String(body.cash_account_code||"1020");
+      const creditCode=String(body.credit_account_code||"");
+      if(!sourceKey||!creditCode) return response({error:"منبع دریافت و حساب‌های ثبت لازم هستند."},400,origin);
+      const {data,error}=await db.rpc("accounting_post_payment_source",{p_source_key:sourceKey,p_cash_account_code:cashCode,p_credit_account_code:creditCode,p_created_by:authData.user!.id});
+      if(error) return response({error:String(error.message||"ثبت دریافت در دفتر کل انجام نشد.")},422,origin);
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.payment_source_posted",entity_type:"accounting_journal_entry",entity_id:data.entry_id,summary:"ثبت دریافت تأییدشده در سند حسابداری شماره "+data.entry_number,after_data:data,metadata:{auth_level:"aal2"}});
+      return response({ok:true,result:data},200,origin);
+    }
+    if (action === "accounting_exclude_payment_source") {
+      const sourceKey=String(body.source_key||"").slice(0,180);
+      if(!sourceKey) return response({error:"شناسه منبع دریافت معتبر نیست."},400,origin);
+      const {data,error}=await db.from("accounting_payment_sources").update({review_status:"excluded",created_by:authData.user!.id}).eq("source_key",sourceKey).eq("review_status","pending").select("source_key").single();
+      if(error) return response({error:String(error.message||"تعیین تکلیف دریافت انجام نشد.")},422,origin);
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.payment_source_excluded",entity_type:"accounting_payment_source",entity_id:sourceKey,summary:"خارج‌کردن دریافت از چرخه ثبت حسابداری",metadata:{auth_level:"aal2"}});
+      return response({ok:true,result:data},200,origin);
     }
     if (action === "accounting_create_entry") {
       const memo=String(body.memo||"").trim().slice(0,500), entryDate=String(body.entry_date||"").slice(0,10), lines=Array.isArray(body.lines)?body.lines:[];
