@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>مدیریت مشتریان | Alishams</title>
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#090a0d;--panel:#14161d;--panel2:#0d0f14;--line:#ffffff18;--text:#f5f6fa;--muted:#a0a4b2;--lime:#d9ff72;--purple:#b6a0ff;--red:#ff9292}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#b6a0ff19,transparent 34%),var(--bg);color:var(--text);font-family:Estedad,Tahoma,sans-serif}
+.shell{width:min(1440px,calc(100% - 28px));margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.04em}.brand b{color:var(--lime)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:11px;padding:9px 13px;background:#ffffff08;color:var(--text);font:inherit;font-size:12px;text-decoration:none;cursor:pointer}.btn.primary{border-color:#d9ff7255;color:var(--lime)}.btn:disabled{opacity:.55;cursor:wait}
+.hero{padding:26px 0 16px}.eyebrow{font-size:10px;letter-spacing:.15em;color:var(--lime);font-weight:700}.hero h1{font-size:clamp(25px,4vw,36px);margin:4px 0}.muted{color:var(--muted);font-size:12px}.notice{padding:12px 14px;border:1px solid #b6a0ff33;background:#b6a0ff08;border-radius:12px;margin:12px 0;font-size:12px;line-height:1.9}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}.stat{padding:14px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#ffffff09,#ffffff03)}.stat span{display:block;color:var(--muted);font-size:11px}.stat strong{display:block;color:var(--lime);font-size:24px;margin-top:3px}
+.toolbar{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:15px 0}.search{flex:1;min-width:220px;padding:12px 14px;border:1px solid var(--line);border-radius:11px;background:#0b0c12;color:var(--text);font:inherit;font-size:13px;outline:none}.search:focus,select:focus{border-color:#d9ff7280}.filter{padding:11px 12px;border:1px solid var(--line);border-radius:11px;background:#0b0c12;color:var(--text);font:inherit;font-size:12px}
+.layout{display:grid;grid-template-columns:minmax(320px,.82fr) minmax(0,1.55fr);gap:12px;align-items:start}.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.panel h2{font-size:15px;margin:0 0 12px}.customer-list{display:grid;gap:8px;max-height:calc(100vh - 300px);min-height:260px;overflow:auto;padding-left:2px}.customer{width:100%;display:block;text-align:right;padding:12px;border:1px solid var(--line);border-radius:13px;background:#ffffff04;color:var(--text);font:inherit;cursor:pointer}.customer:hover,.customer.active{border-color:#d9ff7266;background:#d9ff7209}.customer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.customer-name{font-size:13px;font-weight:700;overflow-wrap:anywhere}.customer-email{font-size:10px;color:var(--muted);direction:ltr;text-align:right;overflow-wrap:anywhere;margin-top:3px}.customer-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.pill{display:inline-flex;align-items:center;padding:3px 8px;border:1px solid var(--line);border-radius:99px;color:var(--muted);font-size:10px}.pill.lime{color:var(--lime);border-color:#d9ff7233}.customer-last{font-size:10px;color:var(--muted);margin-top:7px}
+.detail-empty{padding:48px 14px;text-align:center;color:var(--muted);font-size:12px}.detail-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;padding-bottom:13px;border-bottom:1px solid var(--line)}.detail-head h2{font-size:20px;margin:0 0 4px}.detail-head p{margin:0;color:var(--muted);font-size:11px;direction:ltr;text-align:right}.detail-actions{display:flex;gap:7px;flex-wrap:wrap}.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.info{padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);min-width:0}.info small{display:block;color:var(--muted);font-size:10px}.info strong{display:block;font-size:12px;margin-top:3px;overflow-wrap:anywhere}
+.detail-section{margin-top:18px}.detail-section h3{font-size:13px;margin:0 0 9px;color:var(--lime)}.record-list{display:grid;gap:8px}.record{padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#0d0f14}.record-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.record strong{font-size:12px}.record small{font-size:10px;color:var(--muted)}.record p{font-size:11px;line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 0;color:#d4d7df}.record-foot{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.status{font-size:10px;border-radius:8px;padding:3px 7px;background:#ffffff0b;color:var(--muted)}.status.good{color:var(--lime);background:#d9ff7210}.status.warn{color:#ffd58b;background:#ffd58b10}.status.bad{color:var(--red);background:#ff929210}
+.hidden{display:none!important}.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}.hint{margin-top:12px;color:var(--muted);font-size:10px;line-height:1.9}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.customer-list{max-height:420px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.shell{width:calc(100% - 18px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{padding:12px}.hero{padding-top:20px}.detail-head h2{font-size:17px}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="top">
+ <strong class="brand">ALISHAMS <b>· CUSTOMER CRM</b></strong>
+ <div class="actions"><a class="btn" href="/admin.html">مرکز فرماندهی</a><a class="btn" href="/orders-admin.html">مدیریت تخصصی سفارش‌ها</a><button class="btn primary" id="refresh">به‌روزرسانی داده‌ها ↻</button><button class="btn" id="logout">خروج</button></div>
+</header>
+<section class="hero"><div class="eyebrow">CUSTOMER RELATIONSHIP MANAGEMENT</div><h1>مدیریت مشتریان</h1><p class="muted">پرونده یکپارچه مشتریان، سفارش‌ها، پروژه‌ها و مکاتبات ثبت‌شده در استودیو</p><div id="notice" class="notice" role="status" aria-live="polite">در حال بررسی نشست امن مدیر…</div></section>
+<div id="app" class="hidden">
+ <section class="stats">
+  <div class="stat"><span>پرونده مشتریان</span><strong id="totalCustomers">—</strong></div>
+  <div class="stat"><span>مشتریان دارای حساب</span><strong id="accountCustomers">—</strong></div>
+  <div class="stat"><span>سفارش‌های ثبت‌شده</span><strong id="totalOrders">—</strong></div>
+  <div class="stat"><span>پروژه‌های ثبت‌شده</span><strong id="totalProjects">—</strong></div>
+  <div class="stat"><span>مکاتبات ثبت‌شده</span><strong id="totalRequests">—</strong></div>
+ </section>
+ <div class="toolbar"><input id="search" class="search" type="search" placeholder="جست‌وجوی نام، ایمیل، تلفن، کد رهگیری یا عنوان…"><select id="filter" class="filter"><option value="all">همه مشتریان</option><option value="account">دارای حساب کاربری</option><option value="guest">بدون حساب کاربری</option><option value="orders">دارای سفارش</option><option value="projects">دارای پروژه</option></select></div>
+ <div class="layout">
+  <section class="panel"><h2 id="listTitle">فهرست مشتریان</h2><div id="customerList" class="customer-list"><div class="empty">در حال دریافت اطلاعات…</div></div><p class="hint">پرونده‌ها بر اساس شناسه حساب، ایمیل و شماره تماس به هم متصل می‌شوند. سفارش مهمان نیز در صورت تطبیق اطلاعات تماس به پرونده مرتبط خواهد شد.</p></section>
+  <section class="panel"><div id="detail" class="detail-empty">برای مشاهده سوابق، یک مشتری را از فهرست انتخاب کن.</div></section>
+ </div>
+</div>
+</main>
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+const URL="https://srfldjfrzmtnlabusssq.supabase.co",KEY="sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB",OWNER="theslyapex@gmail.com",sb=createClient(URL,KEY,{auth:{persistSession:true,autoRefreshToken:true}}),$=id=>document.getElementById(id);
+let data=null,customers=[],selectedId=null;
+const fa=v=>Number(v||0).toLocaleString("fa-IR"),date=v=>v?new Date(v).toLocaleString("fa-IR"):"—",money=v=>fa(v)+" تومان";
+const text=(tag,value,className="")=>{const el=document.createElement(tag);if(className)el.className=className;el.textContent=value??"—";return el};
+const statusLabels={new:"ثبت‌شده",reviewing:"در حال بررسی",awaiting_customer:"در انتظار مشتری",ready_to_convert:"آماده تبدیل",approved:"تأییدشده",rejected:"ردشده",converted:"تبدیل‌شده",awaiting_payment:"در انتظار پرداخت",not_started:"شروع‌نشده",in_progress:"در حال اجرا",review:"در مرحله بررسی",on_hold:"متوقف",completed:"تکمیل‌شده",cancelled:"لغوشده",open:"باز",answered:"پاسخ‌داده‌شده",closed:"بسته",visitor:"مشتری",owner:"مدیر"};
+function normalizedEmail(v){return String(v||"").trim().toLowerCase()}
+function normalizedPhone(v){return String(v||"").replace(/[^0-9+]/g,"").replace(/^0098/,"0").replace(/^\+98/,"0")}
+function identityTokens(item){const out=[];if(item.id&&item.user_metadata)out.push("uid:"+item.id);if(item.user_id)out.push("uid:"+item.user_id);if(item.account_user_id)out.push("uid:"+item.account_user_id);const email=normalizedEmail(item.email||item.client_email||item.sender_email);if(email)out.push("email:"+email);const phone=normalizedPhone(item.phone||item.contact_info||item.user_metadata?.phone);if(phone)out.push("phone:"+phone);return out}
+function buildCustomers(){
+ const users=data.users||[],orders=data.orders||[],projects=data.projects||[],requests=data.requests||[];
+ const parent=new Map();const find=x=>{if(!parent.has(x))parent.set(x,x);let p=parent.get(x);if(p!==x){p=find(p);parent.set(x,p)}return p};const unite=(a,b)=>{const x=find(a),y=find(b);if(x!==y)parent.set(y,x)};
+ const records=[...users.map(x=>({kind:"user",item:x})),...orders.map(x=>({kind:"order",item:x})),...projects.map(x=>({kind:"project",item:x})),...requests.map(x=>({kind:"request",item:x}))];
+ for(const r of records){const tokens=identityTokens(r.item);if(tokens.length){tokens.forEach(find);for(let i=1;i<tokens.length;i++)unite(tokens[0],tokens[i])}}
+ const groups=new Map();
+ for(const r of records){const tokens=identityTokens(r.item);const key=tokens.length?find(tokens[0]):r.kind+":"+r.item.id;if(!groups.has(key))groups.set(key,{id:key,users:[],orders:[],projects:[],requests:[]});groups.get(key)[r.kind==="user"?"users":r.kind==="order"?"orders":r.kind==="project"?"projects":"requests"].push(r.item)}
+ const messages=data.messages||[];
+ return [...groups.values()].map(g=>{
+  const u=g.users[0]||{},o=g.orders[0]||{},p=g.projects[0]||{},r=g.requests[0]||{};
+  const name=u.user_metadata?.full_name||u.user_metadata?.name||o.client_name||p.client_name||r.sender_name||"مشتری بدون نام";
+  const email=u.email||o.client_email||p.client_email||r.sender_email||"";
+  const phone=u.phone||u.user_metadata?.phone||o.contact_info||"";
+  const times=[...g.orders,...g.projects,...g.requests,...g.users].map(x=>x.updated_at||x.last_message_at||x.created_at||x.last_sign_in_at).filter(Boolean).sort((a,b)=>new Date(b)-new Date(a));
+  const orderIds=new Set(g.orders.map(x=>x.id));const projectIds=new Set(g.projects.map(x=>x.id));const requestIds=new Set(g.requests.map(x=>x.id));
+  const relatedMessages=messages.filter(m=>requestIds.has(m.request_id));
+  return {...g,name,email,phone,lastActivity:times[0]||null,relatedMessages,account:!!g.users.length};
+ }).sort((a,b)=>new Date(b.lastActivity||0)-new Date(a.lastActivity||0));
+}
+function statusClass(s){if(["completed","converted","approved","answered","closed"].includes(s))return"good";if(["rejected","cancelled"].includes(s))return"bad";return"warn"}
+function renderList(){
+ const q=$("search").value.trim().toLowerCase(),f=$("filter").value;const filtered=customers.filter(c=>{
+  if(f==="account"&&!c.account)return false;if(f==="guest"&&c.account)return false;if(f==="orders"&&!c.orders.length)return false;if(f==="projects"&&!c.projects.length)return false;
+  const hay=[c.name,c.email,c.phone,...c.orders.flatMap(x=>[x.tracking_code,x.title,x.service]),...c.projects.flatMap(x=>[x.tracking_code,x.title]),...c.requests.flatMap(x=>[x.tracking_code,x.subject])].join(" ").toLowerCase();return !q||hay.includes(q)
+ });
+ $("listTitle").textContent="فهرست مشتریان · "+fa(filtered.length)+" مورد";const root=$("customerList");root.replaceChildren();
+ if(!filtered.length){root.append(text("div","مشتری‌ای با این مشخصات پیدا نشد.","empty"));return}
+ filtered.forEach(c=>{
+  const b=text("button","", "customer"+(c.id===selectedId?" active":""));b.type="button";b.dataset.id=c.id;
+  const top=text("div","","customer-top");const name=text("div",c.name,"customer-name");const email=text("div",c.email||"ایمیل ثبت نشده","customer-email");const left=document.createElement("div");left.append(name,email);const count=text("span",fa(c.orders.length+c.projects.length),"pill lime");top.append(left,count);b.append(top);
+  const meta=text("div","","customer-meta");meta.append(text("span",c.account?"حساب کاربری":"مشتری مهمان","pill"),text("span",fa(c.orders.length)+" سفارش","pill"),text("span",fa(c.projects.length)+" پروژه","pill"),text("span",fa(c.requests.length)+" مکاتبه","pill"));b.append(meta);
+  b.append(text("div", "آخرین فعالیت: "+date(c.lastActivity),"customer-last"));b.addEventListener("click",()=>selectCustomer(c.id));root.append(b)
+ });
+}
+function addInfo(root,label,value){const box=text("div","","info");box.append(text("small",label),text("strong",value||"—"));root.append(box)}
+function addSection(root,title,records,renderer,empty){
+ const section=text("section","","detail-section");section.append(text("h3",title));const list=text("div","","record-list");
+ if(!records.length)list.append(text("div",empty,"empty"));else records.forEach(x=>list.append(renderer(x)));
+ section.append(list);root.append(section)
+}
+function orderRecord(x){
+ const box=text("article","","record"),head=text("div","","record-head");head.append(text("strong",(x.title||x.service||"سفارش")+" · "+(x.tracking_code||"بدون کد")),text("small",date(x.created_at)));box.append(head);
+ box.append(text("p",x.details||x.service||"شرحی ثبت نشده است."));
+ const foot=text("div","","record-foot");foot.append(text("span",statusLabels[x.status]||x.status,"status "+statusClass(x.status)),text("span","مبلغ پیشنهادی: "+money(x.quoted_price),"status"),text("span","بودجه: "+(x.budget||"مشخص نشده"),"status"));
+ if(x.project_id){const a=text("a","مشاهده مدیریت سفارش‌ها","btn");a.href="/orders-admin.html";a.target="_blank";a.rel="noopener noreferrer";foot.append(a)}
+ box.append(foot);return box
+}
+function projectRecord(x){
+ const box=text("article","","record"),head=text("div","","record-head");head.append(text("strong",(x.title||"پروژه")+" · "+(x.tracking_code||"بدون کد")),text("small",date(x.updated_at||x.created_at)));box.append(head);
+ box.append(text("p",x.description||"شرح پروژه ثبت نشده است."));
+ const foot=text("div","","record-foot");foot.append(text("span",statusLabels[x.status]||x.status,"status "+statusClass(x.status)),text("span","پیشرفت: "+fa(x.progress)+"٪","status"),text("span","ارزش پروژه: "+money(x.total_price),"status"));box.append(foot);return box
+}
+function requestRecord(x,c){
+ const box=text("article","","record"),head=text("div","","record-head");head.append(text("strong",(x.subject||"مکاتبه")+" · "+(x.tracking_code||"بدون کد")),text("small",date(x.updated_at||x.created_at)));box.append(head);
+ box.append(text("p","دسته: "+(x.category||"عمومی")));
+ const msgs=c.relatedMessages.filter(m=>m.request_id===x.id).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+ msgs.forEach(m=>{const line=text("p",(statusLabels[m.sender_type]||m.sender_type)+" · "+date(m.created_at)+"\n"+(m.caption||m.message_body||"فایل پیوست"),"");line.style.borderTop="1px solid var(--line)";line.style.paddingTop="7px";box.append(line)});
+ const foot=text("div","","record-foot");foot.append(text("span",statusLabels[x.status]||x.status,"status "+statusClass(x.status)));box.append(foot);return box
+}
+function selectCustomer(id){
+ const c=customers.find(x=>x.id===id);if(!c)return;selectedId=id;renderList();const root=$("detail");root.replaceChildren();
+ const head=text("div","","detail-head"),titles=document.createElement("div");titles.append(text("h2",c.name),text("p",c.email||"ایمیل ثبت نشده"));const links=text("div","","detail-actions");
+ if(c.email){const mail=text("a","ارسال ایمیل","btn primary");mail.href="mailto:"+c.email;links.append(mail)}
+ const orders=text("a","مدیریت سفارش‌ها ↗","btn");orders.href="/orders-admin.html";links.append(orders);
+ if(c.account){const account=text("a","حساب کاربری ↗","btn");account.href="/admin.html";links.append(account)}
+ head.append(titles,links);root.append(head);
+ const grid=text("div","","info-grid");addInfo(grid,"شماره تماس",c.phone);addInfo(grid,"نوع مشتری",c.account?"دارای حساب کاربری":"مهمان");addInfo(grid,"آخرین فعالیت",date(c.lastActivity));addInfo(grid,"تعداد سفارش‌ها",fa(c.orders.length));addInfo(grid,"تعداد پروژه‌ها",fa(c.projects.length));addInfo(grid,"تعداد مکاتبات",fa(c.requests.length));addInfo(grid,"تاریخ ایجاد حساب",date(c.users[0]?.created_at));addInfo(grid,"آخرین ورود",date(c.users[0]?.last_sign_in_at));addInfo(grid,"تأیید ایمیل",c.users[0]?.email_confirmed_at?"تأییدشده":"تأییدنشده");root.append(grid);
+ addSection(root,"سوابق سفارش‌ها",c.orders.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at)),orderRecord,"سفارشی برای این مشتری ثبت نشده است.");
+ addSection(root,"پروژه‌ها و اجرا",c.projects.sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at)),projectRecord,"پروژه‌ای برای این مشتری ثبت نشده است.");
+ addSection(root,"مکاتبات و پیام‌ها",c.requests.sort((a,b)=>new Date(b.updated_at||b.created_at)-new Date(a.updated_at||a.created_at)),x=>requestRecord(x,c),"مکاتبه‌ای برای این مشتری ثبت نشده است.");
+}
+function refreshView(){
+ customers=buildCustomers();$("totalCustomers").textContent=fa(customers.length);$("accountCustomers").textContent=fa(customers.filter(x=>x.account).length);$("totalOrders").textContent=fa(data.orders?.length);$("totalProjects").textContent=fa(data.projects?.length);$("totalRequests").textContent=fa(data.requests?.length);renderList();
+ if(selectedId&&customers.some(x=>x.id===selectedId))selectCustomer(selectedId);else if(customers.length)selectCustomer(customers[0].id);else $("detail").textContent="هنوز اطلاعاتی برای نمایش وجود ندارد."
+}
+async function load(){
+ $("notice").textContent="در حال دریافت اطلاعات از پایگاه داده…";
+ const {data:s}=await sb.auth.getSession();if(!s.session){location.replace("/login.html?next=%2Fcustomers-admin.html");return}
+ if(s.session.user?.email?.toLowerCase()!==OWNER){$("notice").textContent="این حساب اجازه دسترسی به پرونده مشتریان را ندارد.";return}
+ const {data:factors,error:factorError}=await sb.auth.mfa.listFactors();if(factorError)throw factorError;
+ if(!(factors?.totp||[]).some(x=>x.status==="verified")){location.replace("/admin.html");return}
+ const {data:aal,error:aalError}=await sb.auth.mfa.getAuthenticatorAssuranceLevel();if(aalError)throw aalError;
+ if(aal?.currentLevel!=="aal2"){location.replace("/admin.html");return}
+ const r=await fetch(URL+"/functions/v1/admin-dashboard",{method:"POST",headers:{"Content-Type":"application/json","apikey":KEY,"Authorization":"Bearer "+s.session.access_token},body:JSON.stringify({action:"list"})});
+ const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||"دریافت اطلاعات مشتریان انجام نشد.");
+ data=j;refreshView();$("app").classList.remove("hidden");$("notice").textContent="اطلاعات پرونده‌ها با موفقیت از پایگاه داده دریافت شد. آخرین به‌روزرسانی: "+date(data.generated_at)
+}
+$("refresh").addEventListener("click",()=>load().catch(e=>$("notice").textContent="خطا: "+e.message));
+$("search").addEventListener("input",renderList);$("filter").addEventListener("change",renderList);
+$("logout").addEventListener("click",async()=>{await sb.auth.signOut();location.replace("/login.html")});
+load().catch(e=>{$("notice").textContent="خطا در بارگذاری پرونده مشتریان: "+e.message});
+</script>
+</body>
+</html>
