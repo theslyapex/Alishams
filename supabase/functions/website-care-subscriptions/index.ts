@@ -85,8 +85,8 @@ Deno.serve(async(req:Request)=>{
    if(payment&&payment!==existing.payment_status)return reply({error:"وضعیت پرداخت فقط پس از تأیید خودکار تراکنش زیبال تغییر می‌کند."},410,origin);
    const paymentStatus=existing.payment_status;
    const starts=body.starts_at?new Date(body.starts_at).toISOString():null,ends=body.ends_at?new Date(body.ends_at).toISOString():null;
-   if(status==="active"&&(!starts||!ends||new Date(ends)<=new Date(starts)||paymentStatus!=="paid"||existing.payment_provider!=="zibal"))return reply({error:"برای فعال‌سازی، ابتدا باید پرداخت آنلاین زیبال تأیید شده و تاریخ شروع و پایان معتبر باشد."},400,origin);
-   const {data,error}=await db.from("website_care_subscriptions").update({status,payment_status:paymentStatus,payment_provider:"zibal",starts_at:starts,ends_at:ends,admin_note:adminNote,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();if(error)throw error;
+   if(status==="active"&&(!starts||!ends||new Date(ends)<=new Date(starts)||paymentStatus!=="paid"))return reply({error:"برای فعال‌سازی، ابتدا باید پرداخت آنلاین زیبال تأیید شده و تاریخ شروع و پایان معتبر باشد."},400,origin);
+   const {data,error}=await db.from("website_care_subscriptions").update({status,payment_status:paymentStatus,starts_at:starts,ends_at:ends,admin_note:adminNote,updated_at:new Date().toISOString()}).eq("id",id).select("*").single();if(error)throw error;
    return reply({ok:true,subscription:data},200,origin);
   }
   return reply({error:"عملیات ناشناخته است."},400,origin);
