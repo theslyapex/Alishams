@@ -291,43 +291,7 @@ Deno.serve(async (req: Request) => {
         return out({ ok: true, pending_approval: true }, 201, origin);
       }
     }
-    if (action === "upload_payment_receipt") {
-      const projectId = String(body?.project_id || "").trim();
-      const mime = String(body?.mime_type || "").toLowerCase();
-      const base64 = String(body?.image_base64 || "");
-      const allowed = new Set(["image/jpeg","image/png","image/webp"]);
-      if (!/^[0-9a-f-]{36}$/i.test(projectId) || !allowed.has(mime) || !base64 || base64.length > 7_000_000)
-        return out({ error: "تصویر معتبر نیست. فقط JPG، PNG یا WebP تا حجم ۵ مگابایت پذیرفته می‌شود." }, 400, origin);
-      const { data: project, error: projectError } = await db.from("client_projects").select("id,title,client_name,client_email").eq("id", projectId).ilike("client_email", emailPattern).maybeSingle();
-      if (projectError || !project || String(project.client_email || "").trim().toLowerCase() !== email)
-        return out({ error: "این پروژه به حساب شما تعلق ندارد." }, 404, origin);
-      const raw = base64.replace(/^data:image\/[a-zA-Z0-9.+-]+;base64,/, "");
-      let bytes: Uint8Array;
-      try { const binary = atob(raw); bytes = new Uint8Array(binary.length); for (let i=0;i<binary.length;i++) bytes[i]=binary.charCodeAt(i); }
-      catch { return out({ error: "خواندن تصویر انجام نشد." }, 400, origin); }
-      if (!bytes.length || bytes.length > 5*1024*1024) return out({ error: "حجم تصویر باید حداکثر ۵ مگابایت باشد." }, 400, origin);
-      const ext = mime === "image/jpeg" ? "jpg" : mime === "image/png" ? "png" : "webp";
-      const path = projectId + "/receipts/" + crypto.randomUUID() + "." + ext;
-      const { error: uploadError } = await db.storage.from("project-deliverables").upload(path, bytes, { contentType: mime, upsert: false });
-      if (uploadError) throw uploadError;
-      const { data: file, error: insertError } = await db.from("project_files").insert({
-        project_id: projectId, file_path: path, file_name: "رسید کارت‌به‌کارت." + ext,
-        description: "رسید پرداخت کارت‌به‌کارت — در انتظار اعتبارسنجی مدیر",
-        mime_type: mime, file_size: bytes.length, is_invoice: false, file_type: "upload"
-      }).select("id,project_id,file_path,file_name,description,mime_type,file_size,is_invoice,created_at,file_type").single();
-      if (insertError) { await db.storage.from("project-deliverables").remove([path]); throw insertError; }
-      const { error: notifyError } = await db.from("project_notifications").insert({
-        project_id: projectId, recipient_type: "admin", notification_type: "payment_receipt",
-        title: "رسید کارت‌به‌کارت جدید", body: project.title + " — " + project.client_name + " یک تصویر رسید پرداخت ارسال کرده است."
-      });
-      if (notifyError) console.error("receipt notification", notifyError);
-      const { data: signedReceipt, error: signedReceiptError } = await db.storage.from("project-deliverables").createSignedUrl(path, 86400);
-      const receiptLink = !signedReceiptError && signedReceipt?.signedUrl ? "\\n🖼 مشاهده رسید (اعتبار ۲۴ ساعت): " + signedReceipt.signedUrl : "";
-      await notifyTelegram("💳 رسید کارت‌به‌کارت جدید | Alishams Studio\\n\\n👤 مشتری: " + String(project.client_name || "نامشخص") + "\\n📁 پروژه: " + project.title + "\\n📧 ایمیل: " + email + "\\n🕒 وضعیت: در انتظار اعتبارسنجی مدیر" + receiptLink + "\\n\\n🔗 پنل مدیریت پروژه‌ها: https://alishams.ir/admin-projects.html");
-      return out({ ok: true, file_id: file.id, created_at: file.created_at }, 201, origin);
-    }
-
-    if (action === "push_config") {
+    if (action === "upload_payment_receipt") return out({ error: "ثبت رسید پرداخت غیرفعال شده است. پرداخت پروژه فقط از طریق درگاه آنلاین زیبال انجام می‌شود." }, 410, origin); if (action === "push_config") {
       const publicKey = Deno.env.get("VAPID_PUBLIC_KEY") || "";
       return out({ ok: true, enabled: !!publicKey, public_key: publicKey }, 200, origin);
     }
