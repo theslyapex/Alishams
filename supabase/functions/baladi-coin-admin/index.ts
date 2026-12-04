@@ -33,13 +33,10 @@ Deno.serve(async (req: Request) => {
     const body = await req.json().catch(() => ({}));
     if (body.action === "list") {
       const { data, error } = await db.from("baladi_coin_purchase_requests")
-        .select("id,request_code,user_id,full_name,email,phone,product_type,coins,diamonds,amount_toman,transaction_reference,description,payment_provider,payment_status,receipt_path,status,created_at,reviewed_at,admin_note")
+        .select("id,request_code,user_id,full_name,email,phone,product_type,coins,diamonds,amount_toman,transaction_reference,description,payment_provider,payment_status,status,created_at,reviewed_at,admin_note")
         .order("created_at", { ascending: false }).limit(250);
       if (error) throw error;
-      const requests = await Promise.all((data || []).map(async (row) => {
-        const { data: signed } = row.receipt_path ? await db.storage.from("baladi-coin-receipts").createSignedUrl(row.receipt_path, 300) : { data: null };
-        return { ...row, receipt_available: !!row.receipt_path, receipt_url: signed?.signedUrl || null };
-      }));
+      const requests = data || [];
       const counts = {
         pending: requests.filter(x => x.status === "pending" || x.status === "reviewing").length,
         approved: requests.filter(x => x.status === "approved").length,
@@ -47,19 +44,7 @@ Deno.serve(async (req: Request) => {
       };
       return out({ ok: true, requests, counts }, 200, origin);
     }
-    if (body.action === "review") {
-      const requestId = String(body.request_id || "");
-      const action = String(body.decision || "");
-      const note = String(body.admin_note || "").trim().slice(0, 1500);
-      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId) || !["approve", "reject"].includes(action)) {
-        return out({ error: "درخواست بررسی معتبر نیست." }, 400, origin);
-      }
-      const { data, error } = await db.rpc("baladi_admin_review_coin_request", {
-        p_request_id: requestId, p_action: action, p_admin_note: note
-      });
-      if (error) return out({ error: error.message || "ثبت تصمیم مدیر انجام نشد." }, 400, origin);
-      return out(data, 200, origin);
-    }
+    if (body.action === "review") return out({ error: "تأیید یا رد دستی درخواست‌های پرداخت غیرفعال است؛ پرداخت‌های جدید فقط از طریق زیبال تأیید خودکار می‌شوند." }, 410, origin);
     return out({ error: "عملیات ناشناخته است." }, 400, origin);
   } catch (error) {
     console.error("baladi coin admin error", error);
