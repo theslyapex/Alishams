@@ -37,6 +37,66 @@ Deno.serve(async (req: Request) => {
     };
     const body = await req.json().catch(() => ({}));
     const action = String(body.action || "");
+    if (action === "accounting_get") {
+      const [accountsR, trialR, incomeR, journalsR, jobsR, costsR, periodsR, ordersR, projectsR] = await Promise.all([
+        db.from("accounting_accounts").select("*").order("code"),
+        db.from("accounting_trial_balance").select("*").order("code"),
+        db.from("accounting_income_statement").select("*").order("code"),
+        db.from("accounting_journal_entries").select("id,entry_number,entry_date,memo,status,source_type,source_id,created_at,posted_at,accounting_journal_lines(id,line_number,description,debit,credit,job_order_id,account:accounting_accounts(code,name))").order("entry_date",{ascending:false}).limit(300),
+        db.from("accounting_job_cost_summary").select("*").order("created_at",{ascending:false}).limit(300),
+        db.from("accounting_job_cost_items").select("id,job_order_id,cost_date,cost_type,description,quantity,unit,unit_cost,amount,vendor_or_person,source_entry_line_id").order("cost_date",{ascending:false}).limit(300),
+        db.from("accounting_fiscal_periods").select("*").order("starts_on",{ascending:false}),
+        db.from("client_orders").select("id,tracking_code,title,client_name,client_email,service,quoted_price,payable_amount,status").order("created_at",{ascending:false}).limit(300),
+        db.from("client_projects").select("id,tracking_code,title,client_name,client_email,service,total_price,status").order("created_at",{ascending:false}).limit(300)
+      ]);
+      for (const result of [accountsR,trialR,incomeR,journalsR,jobsR,costsR,periodsR,ordersR,projectsR]) if (result.error) throw result.error;
+      const sum = (rows:any[], cls:string) => rows.filter((x:any)=>x.account_class===cls).reduce((n:number,x:any)=>n+Number(x.balance||0),0);
+      const revenue = incomeR.data.filter((x:any)=>x.account_class==="revenue").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
+      const cogs = incomeR.data.filter((x:any)=>x.account_class==="cogs").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
+      const expenses = incomeR.data.filter((x:any)=>x.account_class==="expense").reduce((n:number,x:any)=>n+Number(x.amount||0),0);
+      const assets = sum(trialR.data,"asset"), liabilities = sum(trialR.data,"liability"), equity = sum(trialR.data,"equity");
+      return response({ok:true,accounts:accountsR.data||[],trial_balance:trialR.data||[],income_statement:incomeR.data||[],journals:journalsR.data||[],jobs:jobsR.data||[],cost_items:costsR.data||[],periods:periodsR.data||[],orders:ordersR.data||[],projects:projectsR.data||[],statements:{assets,liabilities,equity,current_earnings:revenue-cogs-expenses,revenues:revenue,cogs,expenses,trial_debit:(trialR.data||[]).reduce((n:number,x:any)=>n+Number(x.total_debit||0),0),trial_credit:(trialR.data||[]).reduce((n:number,x:any)=>n+Number(x.total_credit||0),0)},generated_at:new Date().toISOString()},200,origin);
+    }
+    if (action === "accounting_create_entry") {
+      const memo=String(body.memo||"").trim().slice(0,500), entryDate=String(body.entry_date||"").slice(0,10), lines=Array.isArray(body.lines)?body.lines:[];
+      if (!memo || !/^\\d{4}-\\d{2}-\\d{2}$/.test(entryDate) || lines.length<2 || lines.length>100) return response({error:"تاریخ، شرح و حداقل دو قلم سند الزامی است."},400,origin);
+      const normalized=lines.map((x:any)=>({account_id:String(x.account_id||""),description:String(x.description||"").slice(0,500),debit:Number(x.debit||0),credit:Number(x.credit||0),job_order_id:x.job_order_id||null}));
+      if (normalized.some((x:any)=>!x.account_id || !Number.isFinite(x.debit)||!Number.isFinite(x.credit)||x.debit<0||x.credit<0||((x.debit>0)===(x.credit>0)))) return response({error:"هر قلم باید فقط یکی از ستون‌های بدهکار یا بستانکار را با مبلغ مثبت داشته باشد."},400,origin);
+      const debit=normalized.reduce((n:number,x:any)=>n+x.debit,0),credit=normalized.reduce((n:number,x:any)=>n+x.credit,0);
+      if (debit<=0 || Math.abs(debit-credit)>0.005) return response({error:"سند تراز نیست؛ جمع بدهکار و بستانکار باید برابر باشد."},400,origin);
+      const {data:entry,error:entryError}=await db.from("accounting_journal_entries").insert({entry_date:entryDate,memo,status:"draft",source_type:"manual",created_by:authData.user!.id}).select("id,entry_number").single();
+      if(entryError) throw entryError;
+      const {error:linesError}=await db.from("accounting_journal_lines").insert(normalized.map((x:any,i:number)=>({...x,entry_id:entry.id,line_number:i+1})));
+      if(linesError){await db.from("accounting_journal_entries").delete().eq("id",entry.id);throw linesError;}
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.entry_created",entity_type:"accounting_journal_entry",entity_id:entry.id,summary:"ایجاد سند حسابداری پیش‌نویس شماره "+entry.entry_number,after_data:{debit,credit,lines:normalized.length},metadata:{auth_level:"aal2"}});
+      return response({ok:true,entry},200,origin);
+    }
+    if (action === "accounting_post_entry") {
+      const entryId=String(body.entry_id||"");
+      if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(entryId)) return response({error:"شناسه سند معتبر نیست."},400,origin);
+      const {data:entry,error}=await db.from("accounting_journal_entries").update({status:"posted",posted_by:authData.user!.id}).eq("id",entryId).eq("status","draft").select("id,entry_number,status,posted_at").single();
+      if(error) throw error;
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.entry_posted",entity_type:"accounting_journal_entry",entity_id:entryId,summary:"قطعی‌کردن سند حسابداری شماره "+entry.entry_number,metadata:{auth_level:"aal2"}});
+      return response({ok:true,entry},200,origin);
+    }
+    if (action === "accounting_create_job") {
+      const title=String(body.title||"").trim().slice(0,180);
+      if(!title) return response({error:"عنوان سفارش کار الزامی است."},400,origin);
+      const row={title,customer_name:String(body.customer_name||"").slice(0,120),customer_email:String(body.customer_email||"").slice(0,254),service_type:String(body.service_type||"").slice(0,180),source_order_id:body.source_order_id||null,source_project_id:body.source_project_id||null,contract_amount:Math.max(0,Number(body.contract_amount||0)),estimated_material:Math.max(0,Number(body.estimated_material||0)),estimated_labor:Math.max(0,Number(body.estimated_labor||0)),estimated_overhead:Math.max(0,Number(body.estimated_overhead||0)),status:"open",notes:String(body.notes||"").slice(0,4000),created_by:authData.user!.id};
+      if(!Number.isFinite(row.contract_amount)||!Number.isFinite(row.estimated_material)||!Number.isFinite(row.estimated_labor)||!Number.isFinite(row.estimated_overhead)) return response({error:"مبالغ برآورد معتبر نیستند."},400,origin);
+      if(row.source_order_id){const {data:existing}=await db.from("accounting_job_orders").select("id,job_number").eq("source_order_id",row.source_order_id).maybeSingle();if(existing)return response({error:"برای این سفارش قبلاً برگه بهایابی ایجاد شده است.",existing},409,origin);}
+      if(row.source_project_id){const {data:existing}=await db.from("accounting_job_orders").select("id,job_number").eq("source_project_id",row.source_project_id).maybeSingle();if(existing)return response({error:"برای این پروژه قبلاً برگه بهایابی ایجاد شده است.",existing},409,origin);}
+      const {data:job,error}=await db.from("accounting_job_orders").insert(row).select("*").single();
+      if(error) throw error;
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.job_created",entity_type:"accounting_job_order",entity_id:job.id,summary:"ایجاد برگه بهایابی سفارش کار "+job.job_number,metadata:{auth_level:"aal2"}});
+      return response({ok:true,job},200,origin);
+    }
+    if (action === "accounting_add_cost") {
+      const {data,error}=await db.rpc("accounting_record_job_cost",{p_job_order_id:body.job_order_id,p_cost_type:body.cost_type,p_description:String(body.description||"").trim(),p_quantity:Number(body.quantity||1),p_unit:String(body.unit||"مورد"),p_unit_cost:Number(body.unit_cost||0),p_vendor_or_person:String(body.vendor_or_person||""),p_credit_account_code:String(body.credit_account_code||"1020"),p_cost_date:body.cost_date||new Date().toISOString().slice(0,10),p_created_by:authData.user!.id});
+      if(error) throw error;
+      await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.job_cost_recorded",entity_type:"accounting_job_order",entity_id:String(body.job_order_id),summary:"ثبت هزینه واقعی سفارش کار",after_data:data,metadata:{auth_level:"aal2"}});
+      return response({ok:true,result:data},200,origin);
+    }
     if (action === "analytics") {
       const { data, error } = await db.rpc("admin_financial_summary");
       if (error) throw error;
