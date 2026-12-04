@@ -11,8 +11,22 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png"><link rel="icon" href="/favicon.ico"><link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Estedad:wght@300;400;500;600;700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/share-page.css?v=3">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="/site-protection.js" defer></script><script src="/share-page.js?v=2" defer></script>
 <style>
+.support-receipt-form{display:grid;gap:14px;margin-top:18px}
+.support-receipt-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.support-receipt-field{display:grid;gap:7px;color:#dfe4dc;font-size:12px;font-weight:700;min-width:0}
+.support-receipt-field input{width:100%;min-width:0;border:1px solid #ffffff24;border-radius:12px;background:#090b0fb8;color:#fff;padding:12px 13px;font:400 13px Estedad,Tahoma,sans-serif;outline:none}
+.support-receipt-field input:focus{border-color:#d9ff7280;box-shadow:0 0 0 3px #d9ff7210}
+.support-receipt-field input[type=file]{font-size:11px;padding:10px}
+.support-receipt-field small{color:#969da7;font-size:10px;font-weight:400;line-height:1.8}
+.support-receipt-file{margin-top:2px}
+#supportReceiptSubmit{margin-top:4px}
+#supportReceiptSubmit:disabled{opacity:.55;cursor:not-allowed}
+#supportReceiptStatus.error{color:#ff9a9a}
+#supportReceiptStatus.success{color:var(--lime)}
+@media(max-width:560px){.support-receipt-grid{grid-template-columns:1fr}}
 :root{--bg:#090a0d;--panel:#11141a;--panel2:#171b22;--ink:#f5f3ee;--muted:#a5a8b1;--line:#ffffff18;--lime:#d9ff72;--lav:#b6a0ff;--max:1160px;--ease:cubic-bezier(.2,.75,.25,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/2 Estedad,Tahoma,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 8% 12%,#b6a0ff17,transparent 34%),radial-gradient(ellipse at 91% 30%,#d9ff7210,transparent 33%),linear-gradient(180deg,#090a0d,#0c0e12 60%,#090a0d)}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}
 .topbar{position:sticky;top:0;z-index:50;border-bottom:1px solid #ffffff10;background:#090a0dcc;backdrop-filter:blur(22px)}.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;font:800 15px Manrope,Estedad,sans-serif;letter-spacing:.35px;white-space:nowrap;color:var(--ink)}.brand-title{display:block}.navlinks{display:flex;align-items:center;font-size:12px;color:#c6c7cd;white-space:nowrap}.navlinks a{padding:8px 0}.navlinks a:hover{color:var(--lime)}
@@ -178,8 +192,37 @@ img,svg{max-width:100%}
 <div class="support-layout">
 <article class="bank-card reveal"><div class="bank-head"><span>اطلاعات کارت‌به‌کارت</span><i class="bank-visual-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect class="bank-icon-card" x="7" y="13" width="31" height="23" rx="6" stroke="currentColor" stroke-width="2.2"/><path d="M8 21h29" stroke="currentColor" stroke-width="2.2"/><path d="M13 29h8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle class="bank-icon-orbit" cx="36" cy="12" r="7" fill="#d9ff72" stroke="#111820" stroke-width="1.5"/><path d="M36 8.5v7M33.5 11h5" stroke="#111820" stroke-width="1.6" stroke-linecap="round"/><path class="bank-icon-spark" d="m8 7 1.4 3.1L13 11.5l-3.6 1.4L8 16l-1.4-3.1L3 11.5l3.6-1.4L8 7Z" fill="#b6a0ff"/></svg></i></div><h3>شماره کارت حمایت</h3><p class="bank-sub">شماره کارت را کپی کن و در اپلیکیشن بانکی خود وارد کن.</p><div class="card-number" aria-label="شماره کارت"><span id="cardNumber" dir="ltr">6219 8619 2709 9035</span><span class="card-number-icon" aria-hidden="true"><svg viewBox="0 0 32 24" fill="none"><rect x="1.5" y="1.5" width="29" height="21" rx="4.5" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 7.5h27" stroke="currentColor" stroke-width="2.5"/><rect x="6" y="12" width="6" height="5" rx="1.2" fill="currentColor" opacity=".9"/><path d="M17 13h8M17 16.5h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".8"/></svg></span></div><button class="copy-btn" id="copyCard" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span>کپی شماره کارت</span></button><p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p><div class="owner-row"><div><small>به نام</small><strong>علی شمس‌الدینی</strong></div><span class="owner-badge">حساب مقصد حمایت</span></div></article>
 <aside class="side-info"><article class="info-card highlight reveal"><span class="info-icon">♡</span><h3>میزان حمایت با انتخاب توست</h3><p>مبلغ ثابتی تعیین نشده؛ هر مبلغی که برایت مناسب است ارزشمند و قابل قدردانی است.</p></article><article class="info-card reveal"><span class="info-icon">✧</span><h3>حمایت صرف چه چیزی می‌شود؟</h3><p>توسعه و نگهداری ابزارها، بهبود تجربه سایت، تولید محتوای تازه و پیشبرد ایده‌های دیجیتال.</p></article><article class="info-card reveal"><span class="info-icon">⌁</span><h3>بدون اجبار و بدون تعهد</h3><p>حمایت کاملاً اختیاری است و برای استفاده از خدمات یا محتوای عمومی سایت الزامی نیست.</p></article></aside>
-</div></div></section>
-<section class="section" id="about-support"><div class="wrap"><div class="section-head reveal"><span class="eyebrow">HOW IT WORKS</span><h2>اگر تصمیم به حمایت گرفتی</h2><p>برای پرداخت آنلاین، مبلغ دلخواه را انتخاب کن و از درگاه زیبال بپرداز. برای کارت‌به‌کارت نیز پیش از تأیید نهایی، نام صاحب کارت را در اپ بانکی بررسی کن.</p></div><div class="steps"><article class="step reveal"><span class="step-num">01 / COPY</span><h3>شماره کارت را کپی کن</h3><p>روی دکمه سبزرنگ بزن تا شماره کارت بدون فاصله در کلیپ‌بورد ذخیره شود.</p></article><article class="step reveal"><span class="step-num">02 / TRANSFER</span><h3>واریز را انجام بده</h3><p>در اپلیکیشن بانکی، شماره کارت را وارد کن و نام صاحب کارت را با اطلاعات همین صفحه تطبیق بده.</p></article><article class="step reveal"><span class="step-num">03 / THANK YOU</span><h3>همراه این مسیر باش</h3><p>پس از انتقال، نیازی به ارسال اطلاعات بانکی یا تصویر رسید در این صفحه نیست. از اعتمادت ممنونم.</p></article></div></div></section>
+</div>
+<article class="online-support-card reveal" id="support-receipt">
+  <span class="eyebrow">CARD TRANSFER · RECEIPT SUBMISSION</span>
+  <h3>ثبت رسید حمایت کارت‌به‌کارت</h3>
+  <p>پس از واریز، اطلاعات تراکنش و تصویر رسید را ثبت کن تا به حساب کاربری‌ات متصل شود. وضعیت آن پس از بررسی مدیریت به‌روزرسانی خواهد شد.</p>
+  <form id="supportReceiptForm" class="support-receipt-form">
+    <div class="support-receipt-grid">
+      <label class="support-receipt-field">مبلغ واریزی (تومان)
+        <input id="supportTransferAmount" name="amount_toman" type="number" min="1" step="1" required inputmode="numeric" placeholder="مثلاً ۵۰۰۰۰">
+      </label>
+      <label class="support-receipt-field">نام و نام خانوادگی واریزکننده
+        <input id="supportSenderName" name="sender_name" type="text" maxlength="120" required autocomplete="name" placeholder="نام صاحب حساب مبدأ">
+      </label>
+      <label class="support-receipt-field">شماره پیگیری یا شناسه تراکنش
+        <input id="supportTransferReference" name="transaction_reference" type="text" maxlength="120" required placeholder="شناسه درج‌شده در رسید بانکی">
+      </label>
+      <label class="support-receipt-field">تاریخ واریز
+        <input id="supportTransferDate" name="transfer_date" type="date" required>
+      </label>
+    </div>
+    <label class="support-receipt-field support-receipt-file">تصویر یا فایل رسید
+      <input id="supportReceiptFile" name="receipt" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" required>
+      <small>فرمت‌های مجاز: JPG، PNG، WEBP و PDF. حداکثر حجم: ۸ مگابایت.</small>
+    </label>
+    <button class="support-zibal-btn" id="supportReceiptSubmit" type="submit">ثبت رسید برای بررسی</button>
+    <p class="support-payment-status" id="supportReceiptStatus" role="status" aria-live="polite">برای ثبت رسید باید وارد حساب کاربری شوی.</p>
+  </form>
+  <p class="support-login-note" id="supportReceiptLogin"><a href="/login.html?redirect=%2Fsupport.html">ورود به حساب کاربری</a> برای ثبت و پیگیری رسید الزامی است.</p>
+</article>
+</div></section>
+<section class="section" id="about-support"><div class="wrap"><div class="section-head reveal"><span class="eyebrow">HOW IT WORKS</span><h2>اگر تصمیم به حمایت گرفتی</h2><p>برای پرداخت آنلاین، مبلغ دلخواه را انتخاب کن و از درگاه زیبال بپرداز. در روش کارت‌به‌کارت، رسید را از همین صفحه ثبت کن تا در سوابق مالی حساب کاربری‌ات نمایش داده شود.</p></div><div class="steps"><article class="step reveal"><span class="step-num">01 / COPY</span><h3>شماره کارت را کپی کن</h3><p>روی دکمه سبزرنگ بزن تا شماره کارت بدون فاصله در کلیپ‌بورد ذخیره شود.</p></article><article class="step reveal"><span class="step-num">02 / TRANSFER</span><h3>واریز را انجام بده</h3><p>در اپلیکیشن بانکی، شماره کارت را وارد کن و نام صاحب کارت را با اطلاعات همین صفحه تطبیق بده.</p></article><article class="step reveal"><span class="step-num">03 / THANK YOU</span><h3>رسید را ثبت کن</h3><p>پس از انتقال، فرم ثبت رسید همین صفحه را تکمیل کن تا پرداخت به حساب کاربری‌ات متصل و برای بررسی مدیریت ارسال شود.</p></article></div></div></section>
 <section class="section"><div class="wrap"><div class="section-head reveal"><span class="eyebrow">GOOD TO KNOW</span><h2>چند پاسخ کوتاه</h2></div><div class="faq"><details class="reveal"><summary>آیا برای حمایت مبلغ مشخصی وجود دارد؟</summary><p>برای پرداخت آنلاین با زیبال، حداقل مبلغ ۱۰٬۰۰۰ تومان است و سقف دلخواهت را خودت انتخاب می‌کنی. حمایت همچنان کاملاً داوطلبانه است.</p></details><details class="reveal"><summary>آیا حمایت مالی اجباری است؟</summary><p>اصلاً. تمام بخش‌های عمومی سایت و استفاده از محتوای در دسترس، به حمایت مالی وابسته نیست.</p></details><details class="reveal"><summary>چطور مطمئن شوم واریز به حساب درست انجام می‌شود؟</summary><p>پیش از تأیید انتقال، شماره کارت و نام صاحب کارت را در اپلیکیشن بانکی خودت بررسی کن. اگر اطلاعات نمایش‌داده‌شده با این صفحه مطابقت نداشت، انتقال را انجام نده.</p></details></div></div></section>
 <section class="section"><div class="wrap"><div class="closing reveal"><div><h2>ممنون که بخشی از این مسیر هستی. ✦</h2><p>حتی اگر امکان حمایت مالی نداری، معرفی این صفحه به دیگران هم لطف بزرگی است.</p></div><button class="btn btn-primary" id="shareSupport" type="button">هم‌رسانی این صفحه ↗</button></div></div></section>
 </main>
@@ -202,6 +245,53 @@ payButton.addEventListener("click",async()=>{const amount=Number(amountInput.val
 (()=>{const card='6219861927099035',copy=document.getElementById('copyCard'),status=document.getElementById('copyStatus');copy?.addEventListener('click',async()=>{try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(card)}else{const t=document.createElement('textarea');t.value=card;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();const ok=document.execCommand('copy');t.remove();if(!ok)throw new Error('copy failed')}status.textContent='شماره کارت با موفقیت کپی شد.';copy.querySelector('span').textContent='کپی شد ✓';setTimeout(()=>copy.querySelector('span').textContent='کپی شماره کارت',2200)}catch(e){status.textContent='کپی خودکار انجام نشد؛ شماره کارت را به‌صورت دستی انتخاب کن.'}});
 const share=document.getElementById('shareSupport');share?.addEventListener('click',async()=>{const data={title:document.title,text:'اگر دوست داشتی از ادامه مسیر پروژه‌های علی شمس حمایت کنی:',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);share.textContent='لینک صفحه کپی شد ✓';setTimeout(()=>share.textContent='هم‌رسانی این صفحه ↗',2200)}else{window.prompt('لینک صفحه را کپی کن:',location.href)}}catch(e){}});
 document.getElementById('year').textContent=new Date().getFullYear();
+const receiptForm=document.getElementById('supportReceiptForm');
+if(receiptForm){
+ const SUPABASE_URL="https://srfldjfrzmtnlabusssq.supabase.co";
+ const SUPABASE_KEY="sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB";
+ const receiptClient=window.supabase?.createClient?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}):null;
+ const receiptButton=document.getElementById('supportReceiptSubmit');
+ const receiptStatus=document.getElementById('supportReceiptStatus');
+ const receiptLogin=document.getElementById('supportReceiptLogin');
+ const receiptDate=document.getElementById('supportTransferDate');
+ if(receiptDate)receiptDate.value=new Date().toISOString().slice(0,10);
+ let receiptSession=null;
+ const showReceiptStatus=(message,type='')=>{receiptStatus.textContent=message;receiptStatus.className='support-payment-status'+(type?' '+type:'')};
+ const syncReceiptAuth=async()=>{
+  if(!receiptClient){showReceiptStatus('ارتباط با سامانه حساب کاربری برقرار نشد.','error');receiptButton.disabled=true;return}
+  const {data,error}=await receiptClient.auth.getSession();
+  receiptSession=data?.session||null;
+  receiptButton.disabled=!receiptSession;
+  receiptLogin.style.display=receiptSession?'none':'block';
+  if(!receiptSession)showReceiptStatus('برای ثبت رسید ابتدا وارد حساب کاربری شو.');
+  else showReceiptStatus('رسید پس از ثبت به حساب کاربری فعلی متصل می‌شود.');
+ };
+ syncReceiptAuth();
+ receiptClient?.auth.onAuthStateChange((_event,session)=>{receiptSession=session;receiptButton.disabled=!session;receiptLogin.style.display=session?'none':'block'});
+ receiptForm.addEventListener('submit',async event=>{
+  event.preventDefault();
+  if(!receiptClient)return;
+  const {data,error}=await receiptClient.auth.getSession();
+  const session=data?.session;
+  if(error||!session){showReceiptStatus('برای ثبت رسید ابتدا وارد حساب کاربری شو.','error');receiptLogin.style.display='block';return}
+  const file=document.getElementById('supportReceiptFile').files?.[0];
+  if(!file){showReceiptStatus('فایل رسید را انتخاب کن.','error');return}
+  if(file.size>8*1024*1024){showReceiptStatus('حجم فایل رسید نباید بیشتر از ۸ مگابایت باشد.','error');return}
+  const amount=Number(document.getElementById('supportTransferAmount').value);
+  if(!Number.isSafeInteger(amount)||amount<=0){showReceiptStatus('مبلغ واریزی معتبر نیست.','error');return}
+  receiptButton.disabled=true;receiptButton.textContent='در حال ثبت رسید...';
+  showReceiptStatus('در حال بارگذاری امن رسید و ثبت اطلاعات تراکنش...');
+  try{
+   const payload=new FormData(receiptForm);
+   const response=await fetch(SUPABASE_URL+'/functions/v1/support-donation-submit',{method:'POST',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+session.access_token},body:payload});
+   const result=await response.json().catch(()=>({}));
+   if(!response.ok||result.ok!==true)throw new Error(result.error||'ثبت رسید انجام نشد.');
+   receiptForm.reset();receiptDate.value=new Date().toISOString().slice(0,10);
+   showReceiptStatus(result.message||'رسید ثبت شد و در سوابق مالی حساب کاربری‌ات قرار می‌گیرد.','success');
+  }catch(error){showReceiptStatus(error.message||'ثبت رسید انجام نشد. دوباره تلاش کن.','error')}
+  finally{receiptButton.disabled=!receiptSession;receiptButton.textContent='ثبت رسید برای بررسی'}
+ });
+}
 const items=document.querySelectorAll('.reveal');if('IntersectionObserver'in window){const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});items.forEach(el=>io.observe(el))}else items.forEach(el=>el.classList.add('visible'));
 })();
 </script>
