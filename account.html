@@ -1160,13 +1160,13 @@ function renderFinance(data={}){
   records.push({kind:"plus",title:"خرید یا تمدید پلاس+",detail:"عضویت پلاس+ · تخفیف "+faNum(x.discount_percent||0)+"٪"+(x.admin_note?" · "+x.admin_note:""),amount:Number(x.amount_toman||0),status:paymentState(x.payment_status,z),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:paymentMethod(x.payment_provider,z),tracking:paymentRef(x.payment_reference,z),link:"/plus.html"});
  });
  if(plus.latest_manual_payment&&!plusHistory.some(x=>x.id&&x.id===plus.latest_manual_payment.id)){
-  const x=plus.latest_manual_payment;records.push({kind:"plus",title:"رسید پرداخت پلاس+",detail:"رسید ارسالی · "+(x.admin_note||"در انتظار بررسی"),amount:Number(x.amount_toman||0),status:x.payment_status||"pending",date:x.created_at,id:x.id||"",method:"روش پرداخت قبلی (غیرفعال)",tracking:x.payment_reference||"",link:"/plus.html"});
+  const x=plus.latest_manual_payment;records.push({kind:"plus",title:"درخواست پرداخت قبلی پلاس+",detail:"سوابق روش پرداخت غیرفعال · "+(x.admin_note||"در انتظار بررسی"),amount:Number(x.amount_toman||0),status:x.payment_status||"pending",date:x.created_at,id:x.id||"",method:"روش پرداخت قبلی (غیرفعال)",tracking:x.payment_reference||"",link:"/plus.html"});
  }
  (data.plusPaymentIntents||[]).forEach(x=>{
   const duplicate=plusHistory.some(p=>String(p.id)===String(x.id)||(statusClass(p.payment_status)==="paid"&&statusClass(x.status)==="paid"&&Number(p.amount_toman)===Number(x.amount_toman)&&Math.abs(new Date(p.paid_at||p.created_at).getTime()-new Date(x.paid_at||x.created_at).getTime())<10*60*1000));
   if(duplicate)return;
   const z=zibalFor(["plus_purchase","plus_membership","plus"],x.id);
-  records.push({kind:"plus",title:"درخواست پرداخت پلاس+",detail:"درخواست پرداخت عضویت پلاس+",amount:Number(x.amount_toman||0),status:paymentState(x.status,z,x.expires_at),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:z?"زیبال":"بله",tracking:paymentRef(x.provider_charge_id||x.bale_charge_id,z),link:"/plus.html"});
+  records.push({kind:"plus",title:"درخواست پرداخت پلاس+",detail:"درخواست پرداخت عضویت پلاس+",amount:Number(x.amount_toman||0),status:paymentState(x.status,z,x.expires_at),date:z?.verified_at||x.paid_at||x.created_at,id:x.id||"",method:z?"درگاه آنلاین زیبال":"روش پرداخت قبلی (غیرفعال)",tracking:paymentRef(x.provider_charge_id||x.bale_charge_id,z),link:"/plus.html"});
  });
  (data.codmOrders||[]).forEach(x=>{
   const z=zibalFor(["codm_cp_order","codm_cp_orders"],x.id);
