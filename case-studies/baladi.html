@@ -141,8 +141,8 @@ img,svg,a,button{-webkit-user-drag:none!important;user-drag:none!important}
 .coin-crosslink-copy h2{font-size:clamp(17px,2.4vw,23px);line-height:1.55;margin:4px 0 5px;color:#f5f7fb}
 .coin-crosslink-copy p{margin:0;color:#a5afc1;font-size:11px;line-height:2;max-width:650px}
 .coin-crosslink-action{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:13px 19px;border-radius:14px;background:linear-gradient(110deg,#d9ff72,#b6a0ff);color:#101522;font-size:11px;font-weight:900;box-shadow:0 12px 30px rgba(217,255,114,.16);transition:transform .22s,box-shadow .22s}
-.coin-crosslink-action:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(217,255,114,.24)}
-@media(max-width:680px){.coin-crosslink{display:block;padding:18px;margin-bottom:24px;border-radius:20px}.coin-crosslink-main{align-items:flex-start;gap:12px}.coin-crosslink-icon{width:49px;height:49px;border-radius:15px}.coin-crosslink-icon img{width:34px;height:34px}.coin-crosslink-copy h2{font-size:16px}.coin-crosslink-copy p{font-size:10px}.coin-crosslink-action{width:100%;margin-top:16px;padding:12px}}
+.coin-crosslink-action:hover{transform:translateY(-3px);box-shadow:0 16px 35px rgba(217,255,114,.24)}.baladi-guide-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.coin-crosslink-action.guide-secondary{background:rgba(255,255,255,.07);border:1px solid rgba(217,255,114,.28);color:#eaf2d7;box-shadow:none}
+@media(max-width:680px){.coin-crosslink{display:block;padding:18px;margin-bottom:24px;border-radius:20px}.coin-crosslink-main{align-items:flex-start;gap:12px}.coin-crosslink-icon{width:49px;height:49px;border-radius:15px}.coin-crosslink-icon img{width:34px;height:34px}.coin-crosslink-copy h2{font-size:16px}.coin-crosslink-copy p{font-size:10px}.baladi-guide-actions{width:100%;margin-top:16px;flex-direction:column}.baladi-guide-actions .coin-crosslink-action{width:100%;padding:12px}}
 
 
 /* Official Bazaar download panel, styled to match the Baladi case study. */
@@ -328,7 +328,7 @@ body:before{background:radial-gradient(ellipse at 8% 2%,#d9ff721f,transparent 36
      <p>بسته‌های سکه را ببین، تعداد موردنیازت را انتخاب کن و درخواست شارژ حساب بازی را از صفحه رسمی خرید سکه ثبت کن.</p>
     </div>
    </div>
-   <a class="coin-crosslink-action" href="https://alishams.ir/game-coins.html">مشاهده بسته‌های سکه <span aria-hidden="true">←</span></a>
+   <div class="baladi-guide-actions"><a class="coin-crosslink-action" href="https://alishams.ir/game-coins.html">مشاهده بسته‌های سکه <span aria-hidden="true">←</span></a><a class="coin-crosslink-action guide-secondary" href="https://alishams.ir/baladi-guide.html">آموزش کامل بازی <span aria-hidden="true">←</span></a></div>
   </div>
  </div>
 </section>
