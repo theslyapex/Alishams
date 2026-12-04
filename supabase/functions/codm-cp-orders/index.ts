@@ -75,29 +75,15 @@ Deno.serve(async(req:Request)=>{
    if(!user.email_confirmed_at)return reply({error:"برای ثبت سفارش، ابتدا ایمیل حساب کاربری را تأیید کن."},403,origin);
    const fullName=clean(body.full_name,120),phone=clean(body.phone,40),uid=clean(body.player_uid,40),region=clean(body.region,30),transaction=clean(body.transaction_ref,100);
    const accountEmail=clean(body.game_account_email,254).toLowerCase(),accountName=clean(body.game_account_name,100),accountLevel=Number(body.game_account_level),accountPassword=String(body.game_account_password??"").slice(0,256),twoFactor=String(body.two_factor_enabled)==="true",otpReady=String(body.customer_online_for_otp)==="true",accountConsent=String(body.account_access_consent)==="true";
-   const cp=Number(body.package_cp),p=await price(cp),file=body.receipt as File|null,paymentMethod=clean(body.payment_method,20)||"card_transfer";
-   if(!["card_transfer","zibal"].includes(paymentMethod))return reply({error:"روش پرداخت انتخاب‌شده معتبر نیست."},400,origin);
+   const cp=Number(body.package_cp),p=await price(cp),paymentMethod=clean(body.payment_method,20)||"zibal";
+   if(paymentMethod!=="zibal")return reply({error:"تنها روش پرداخت سفارش CP، درگاه آنلاین زیبال است."},410,origin);
    const isZibal=paymentMethod==="zibal";
    if(!p)return reply({error:"بسته انتخاب‌شده معتبر نیست."},400,origin);
-   if(fullName.length<2||phone.length<7||!/^\S+@\S+\.\S+$/.test(accountEmail)||accountName.length<2||!Number.isInteger(accountLevel)||accountLevel<1||accountLevel>5000||accountPassword.length<4||(!isZibal&&transaction.length<5))return reply({error:"نام، تماس، ایمیل، اسم و لول اکانت و رمز را کامل وارد کن؛ برای کارت‌به‌کارت شماره پیگیری هم لازم است."},400,origin);
+   if(fullName.length<2||phone.length<7||!/^\S+@\S+\.\S+$/.test(accountEmail)||accountName.length<2||!Number.isInteger(accountLevel)||accountLevel<1||accountLevel>5000||accountPassword.length<4)return reply({error:"نام، تماس، ایمیل، اسم و لول اکانت و رمز را کامل وارد کن."},400,origin);
    if(twoFactor&&!otpReady)return reply({error:"برای اکانت دومرحله‌ای باید در دسترس بودن مشتری هنگام دریافت کد تأیید ثبت شود."},400,origin);
    if(!accountConsent)return reply({error:"تأیید اجازه دسترسی موقت به اکانت برای انجام سفارش الزامی است."},400,origin);
    const encryptedPassword=await encryptSecret(accountPassword);
-   let path="",receiptMime="",receiptSize=0,paymentDate:string|null=null;
-   const orderId=crypto.randomUUID();
-   if(!isZibal){
-    if(!(file instanceof File)||file.size<1||file.size>5242880)return reply({error:"فایل رسید باید حداکثر ۵ مگابایت باشد."},400,origin);
-    const allowed=["image/jpeg","image/png","image/webp","application/pdf"];
-    if(!allowed.includes(file.type))return reply({error:"فرمت رسید باید JPG، PNG، WEBP یا PDF باشد."},400,origin);
-    receiptMime=file.type;receiptSize=file.size;
-    paymentDate=body.payment_date?new Date(String(body.payment_date)).toISOString():null;
-    const ext=({ "image/jpeg":"jpg","image/png":"png","image/webp":"webp","application/pdf":"pdf"} as Record<string,string>)[file.type];
-    path=user.id+"/"+orderId+"."+ext;
-    const bytes=new Uint8Array(await file.arrayBuffer());
-    const {error:uploadError}=await db.storage.from(BUCKET).upload(path,bytes,{contentType:file.type,upsert:false});
-    if(uploadError)throw uploadError;
-   }
-   const {data:row,error}=await db.from("codm_cp_orders").insert({
+   const path="",receiptMime="",receiptSize=0,paymentDate:string|null=null;const orderId=crypto.randomUUID();const {data:row,error}=await db.from("codm_cp_orders").insert({
     id:orderId,user_id:user.id,customer_name:fullName,customer_email:user.email,phone,player_uid:uid,player_name:accountName,region,game_account_email:accountEmail,game_account_name:accountName,game_account_level:accountLevel,game_account_password_ciphertext:encryptedPassword.ciphertext,game_account_password_iv:encryptedPassword.iv,two_factor_enabled:twoFactor,customer_online_for_otp:otpReady,account_access_consent:accountConsent,
     package_cp:cp,base_price:p.base,supply_fee:p.fee,total_price:p.total,payment_provider:paymentMethod,transaction_ref:isZibal?"ZIBAL_PENDING":transaction,payment_date:paymentDate,
     receipt_path:path,receipt_mime:receiptMime,receipt_size:receiptSize
@@ -107,7 +93,7 @@ Deno.serve(async(req:Request)=>{
    const bot=Deno.env.get("TELEGRAM_BOT_TOKEN"),chat=Deno.env.get("TELEGRAM_CHAT_ID");
    if(bot&&chat){
     try{
-     const message="🎮 سفارش جدید CP کالاف دیوتی موبایل | Alishams\n\n👤 نام: "+safe(fullName,120)+"\n📧 ایمیل: "+safe(user.email,254)+"\n📱 تماس: "+safe(phone,40)+"\n🆔 UID: "+safe(uid,40)+"\n🎯 نام بازیکن: "+safe(accountName||"ثبت نشده",80)+"\n🌍 منطقه: "+safe(region,30)+"\n📦 بسته: "+cp.toLocaleString("fa-IR")+" CP\n💳 روش پرداخت: "+(isZibal?"درگاه زیبال، در انتظار پرداخت":"کارت‌به‌کارت")+"\n💰 مبلغ پرداختی: "+p.total.toLocaleString("fa-IR")+" تومان\n🔎 شناسه تراکنش: "+safe(isZibal?"در انتظار پرداخت":transaction,100)+"\n🕒 زمان: "+new Date(row.created_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"})+"\n\nمدیریت: https://alishams.ir/admin-panel.html#codmcp";
+     const message="🎮 سفارش جدید CP کالاف دیوتی موبایل | Alishams\n\n👤 نام: "+safe(fullName,120)+"\n📧 ایمیل: "+safe(user.email,254)+"\n📱 تماس: "+safe(phone,40)+"\n🆔 UID: "+safe(uid,40)+"\n🎯 نام بازیکن: "+safe(accountName||"ثبت نشده",80)+"\n🌍 منطقه: "+safe(region,30)+"\n📦 بسته: "+cp.toLocaleString("fa-IR")+" CP\n💳 روش پرداخت: درگاه آنلاین زیبال، در انتظار پرداخت+"\n💰 مبلغ پرداختی: "+p.total.toLocaleString("fa-IR")+" تومان\n🔎 شناسه تراکنش: "+safe(isZibal?"در انتظار پرداخت":transaction,100)+"\n🕒 زمان: "+new Date(row.created_at).toLocaleString("fa-IR",{timeZone:"Asia/Tehran"})+"\n\nمدیریت: https://alishams.ir/admin-panel.html#codmcp";
      const response=await fetch("https://api.telegram.org/bot"+bot+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:chat,text:message,disable_web_page_preview:true})});
      const result=await response.json();telegramSent=response.ok&&result.ok===true;
     }catch(e){console.error("Telegram notification failed",e);}
@@ -126,11 +112,10 @@ Deno.serve(async(req:Request)=>{
     const {data,error}=await db.from("codm_cp_orders").select("*").order("created_at",{ascending:false}).limit(300);
     if(error)throw error;
     const orders=await Promise.all((data||[]).map(async row=>{
-     const {data:signed}=row.receipt_path?await db.storage.from(BUCKET).createSignedUrl(row.receipt_path,300):{data:null};
      let accountPassword="";
      if(row.game_account_password_ciphertext&&row.game_account_password_iv){accountPassword=await decryptSecret(row.game_account_password_ciphertext,row.game_account_password_iv);}
      const {game_account_password_ciphertext,game_account_password_iv,...safeRow}=row;
-     return {...safeRow,game_account_password:accountPassword,receipt_available:!!row.receipt_path,receipt_url:signed?.signedUrl||null};
+     return {...safeRow,game_account_password:accountPassword};
     }));
     return reply({ok:true,orders},200,origin);
    }
@@ -138,8 +123,8 @@ Deno.serve(async(req:Request)=>{
    if(!/^[0-9a-f-]{36}$/i.test(id)||!["pending","reviewing","paid","processing","completed","rejected"].includes(status)||!["pending","verified","failed"].includes(payment))return reply({error:"وضعیت یا شناسه سفارش معتبر نیست."},400,origin);
    const {data:existing,error:existingError}=await db.from("codm_cp_orders").select("payment_provider,payment_status").eq("id",id).maybeSingle();
    if(existingError)throw existingError;
-   if(existing?.payment_provider==="zibal"&&payment!==existing.payment_status)return reply({error:"وضعیت پرداخت سفارش زیبال فقط پس از تأیید خودکار درگاه تغییر می‌کند."},409,origin);
-   const update:any={status,payment_status:payment,admin_note:note,updated_at:new Date().toISOString()};
+   if(payment!==existing?.payment_status)return reply({error:"وضعیت پرداخت فقط با تأیید خودکار درگاه زیبال تغییر می‌کند و از پنل مدیریت قابل ویرایش نیست."},409,origin);
+   const update:any={status,payment_status:existing?.payment_status||"pending",admin_note:note,updated_at:new Date().toISOString()};
    if(status==="completed"||status==="rejected"){update.game_account_password_ciphertext=null;update.game_account_password_iv=null;}
    const {data,error}=await db.from("codm_cp_orders").update(update).eq("id",id).select("*").single();
    if(error)throw error;
