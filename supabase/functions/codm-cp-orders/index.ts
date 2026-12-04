@@ -67,17 +67,15 @@ Deno.serve(async(req:Request)=>{
   if(contentType.includes("multipart/form-data")){
    const form=await req.formData();
    body=Object.fromEntries([...form.entries()].filter(([k,v])=>typeof v==="string"));
-   body.receipt=form.get("receipt");
    body.action="submit";
   }else body=await req.json();
   const action=clean(body.action,30);
   if(action==="submit"){
    if(!user.email_confirmed_at)return reply({error:"برای ثبت سفارش، ابتدا ایمیل حساب کاربری را تأیید کن."},403,origin);
-   const fullName=clean(body.full_name,120),phone=clean(body.phone,40),uid=clean(body.player_uid,40),region=clean(body.region,30),transaction=clean(body.transaction_ref,100);
+   const fullName=clean(body.full_name,120),phone=clean(body.phone,40),uid=clean(body.player_uid,40),region=clean(body.region,30);
    const accountEmail=clean(body.game_account_email,254).toLowerCase(),accountName=clean(body.game_account_name,100),accountLevel=Number(body.game_account_level),accountPassword=String(body.game_account_password??"").slice(0,256),twoFactor=String(body.two_factor_enabled)==="true",otpReady=String(body.customer_online_for_otp)==="true",accountConsent=String(body.account_access_consent)==="true";
    const cp=Number(body.package_cp),p=await price(cp),paymentMethod=clean(body.payment_method,20)||"zibal";
    if(paymentMethod!=="zibal")return reply({error:"تنها روش پرداخت سفارش CP، درگاه آنلاین زیبال است."},410,origin);
-   const isZibal=paymentMethod==="zibal";
    if(!p)return reply({error:"بسته انتخاب‌شده معتبر نیست."},400,origin);
    if(fullName.length<2||phone.length<7||!/^\S+@\S+\.\S+$/.test(accountEmail)||accountName.length<2||!Number.isInteger(accountLevel)||accountLevel<1||accountLevel>5000||accountPassword.length<4)return reply({error:"نام، تماس، ایمیل، اسم و لول اکانت و رمز را کامل وارد کن."},400,origin);
    if(twoFactor&&!otpReady)return reply({error:"برای اکانت دومرحله‌ای باید در دسترس بودن مشتری هنگام دریافت کد تأیید ثبت شود."},400,origin);
