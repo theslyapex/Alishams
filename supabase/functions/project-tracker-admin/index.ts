@@ -205,18 +205,7 @@ Deno.serve(async(req:Request)=>{
    }
    return out({ok:true,project},200,origin);
   }
-  if(action==="payment"){
-   const project_id=str(b.project_id,50),amount=Number(b.amount),note=str(b.note,1000),method=str(b.method,30)||"other";
-   if(!project_id||!Number.isFinite(amount)||amount<=0||!["cash","bank_transfer","online","other"].includes(method))return out({error:"مبلغ یا اطلاعات پرداخت معتبر نیست."},400,origin);
-   const {data:project,error:projectError}=await storageDb.from("client_projects").select("id,total_price,discount_amount,status").eq("id",project_id).maybeSingle();if(projectError)throw projectError;if(!project)return out({error:"پروژه پیدا نشد."},404,origin);
-   const {data:priorPayments,error:priorError}=await storageDb.from("project_payments").select("amount").eq("project_id",project_id).eq("confirmed",true);if(priorError)throw priorError;
-   const paid=(priorPayments||[]).reduce((sum:any,row:any)=>sum+Number(row.amount||0),0),remaining=Math.max(0,Number(project.total_price||0)-Number(project.discount_amount||0)-paid);
-   if(amount>remaining)return out({error:"مبلغ پرداخت از مانده نهایی پروژه بیشتر است."},400,origin);
-   const {data:payment,error}=await storageDb.from("project_payments").insert({project_id,amount,note,method,confirmed:true}).select("*").single();if(error)throw error;
-   const {data:settlement,error:settlementError}=await storageDb.rpc("settle_project_discount_if_paid",{p_project_id:project_id});if(settlementError)throw settlementError;
-   return out({ok:true,payment,settlement},201,origin);
-  }
-  if(action==="delete"){
+  if(action==="payment")return out({error:"ثبت دستی پرداخت غیرفعال است؛ پرداخت مشتری فقط از طریق زیبال ثبت می‌شود."},410,origin); if(action==="delete"){
    const id=str(b.id,50);if(!id)return out({error:"شناسه پروژه لازم است."},400,origin);
    const {error}=await db.from("client_projects").delete().eq("id",id);if(error)throw error;
    return out({ok:true},200,origin);
