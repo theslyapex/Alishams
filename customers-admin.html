@@ -53,7 +53,7 @@ const text=(tag,value,className="")=>{const el=document.createElement(tag);if(cl
 const statusLabels={new:"ثبت‌شده",reviewing:"در حال بررسی",awaiting_customer:"در انتظار مشتری",ready_to_convert:"آماده تبدیل",approved:"تأییدشده",rejected:"ردشده",converted:"تبدیل‌شده",awaiting_payment:"در انتظار پرداخت",not_started:"شروع‌نشده",in_progress:"در حال اجرا",review:"در مرحله بررسی",on_hold:"متوقف",completed:"تکمیل‌شده",cancelled:"لغوشده",open:"باز",answered:"پاسخ‌داده‌شده",closed:"بسته",visitor:"مشتری",owner:"مدیر"};
 function normalizedEmail(v){return String(v||"").trim().toLowerCase()}
 function normalizedPhone(v){return String(v||"").replace(/[^0-9+]/g,"").replace(/^0098/,"0").replace(/^\+98/,"0")}
-function identityTokens(item){const out=[];if(item.id&&item.user_metadata)out.push("uid:"+item.id);if(item.user_id)out.push("uid:"+item.user_id);if(item.account_user_id)out.push("uid:"+item.account_user_id);const email=normalizedEmail(item.email||item.client_email||item.sender_email);if(email)out.push("email:"+email);const phone=normalizedPhone(item.phone||item.contact_info||item.user_metadata?.phone);if(phone)out.push("phone:"+phone);return out}
+function identityTokens(item){const out=[];if(item.id&&("user_metadata" in item||"last_sign_in_at" in item||"email_confirmed_at" in item))out.push("uid:"+item.id);if(item.user_id)out.push("uid:"+item.user_id);if(item.account_user_id)out.push("uid:"+item.account_user_id);const email=normalizedEmail(item.email||item.client_email||item.sender_email);if(email)out.push("email:"+email);const phone=normalizedPhone(item.phone||item.contact_info||item.user_metadata?.phone);if(phone)out.push("phone:"+phone);return out}
 function buildCustomers(){
  const users=data.users||[],orders=data.orders||[],projects=data.projects||[],requests=data.requests||[];
  const parent=new Map();const find=x=>{if(!parent.has(x))parent.set(x,x);let p=parent.get(x);if(p!==x){p=find(p);parent.set(x,p)}return p};const unite=(a,b)=>{const x=find(a),y=find(b);if(x!==y)parent.set(y,x)};
@@ -68,7 +68,7 @@ function buildCustomers(){
   const email=u.email||o.client_email||p.client_email||r.sender_email||"";
   const phone=u.phone||u.user_metadata?.phone||o.contact_info||"";
   const times=[...g.orders,...g.projects,...g.requests,...g.users].map(x=>x.updated_at||x.last_message_at||x.created_at||x.last_sign_in_at).filter(Boolean).sort((a,b)=>new Date(b)-new Date(a));
-  const orderIds=new Set(g.orders.map(x=>x.id));const projectIds=new Set(g.projects.map(x=>x.id));const requestIds=new Set(g.requests.map(x=>x.id));
+  const requestIds=new Set(g.requests.map(x=>x.id));
   const relatedMessages=messages.filter(m=>requestIds.has(m.request_id));
   return {...g,name,email,phone,lastActivity:times[0]||null,relatedMessages,account:!!g.users.length};
  }).sort((a,b)=>new Date(b.lastActivity||0)-new Date(a.lastActivity||0));
