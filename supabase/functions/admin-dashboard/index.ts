@@ -65,9 +65,9 @@ Deno.serve(async (req: Request) => {
       const debit=normalized.reduce((n:number,x:any)=>n+x.debit,0),credit=normalized.reduce((n:number,x:any)=>n+x.credit,0);
       if (debit<=0 || Math.abs(debit-credit)>0.005) return response({error:"سند تراز نیست؛ جمع بدهکار و بستانکار باید برابر باشد."},400,origin);
       const {data:entry,error:entryError}=await db.from("accounting_journal_entries").insert({entry_date:entryDate,memo,status:"draft",source_type:"manual",created_by:authData.user!.id}).select("id,entry_number").single();
-      if(entryError) throw entryError;
+      if(entryError) return response({error:String(entryError.message||"ایجاد سند انجام نشد.")},422,origin);
       const {error:linesError}=await db.from("accounting_journal_lines").insert(normalized.map((x:any,i:number)=>({...x,entry_id:entry.id,line_number:i+1})));
-      if(linesError){await db.from("accounting_journal_entries").delete().eq("id",entry.id);throw linesError;}
+      if(linesError){await db.from("accounting_journal_entries").delete().eq("id",entry.id);return response({error:String(linesError.message||"ثبت آرتیکل‌های سند انجام نشد.")},422,origin);}
       await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.entry_created",entity_type:"accounting_journal_entry",entity_id:entry.id,summary:"ایجاد سند حسابداری پیش‌نویس شماره "+entry.entry_number,after_data:{debit,credit,lines:normalized.length},metadata:{auth_level:"aal2"}});
       return response({ok:true,entry},200,origin);
     }
@@ -75,7 +75,7 @@ Deno.serve(async (req: Request) => {
       const entryId=String(body.entry_id||"");
       if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(entryId)) return response({error:"شناسه سند معتبر نیست."},400,origin);
       const {data:entry,error}=await db.from("accounting_journal_entries").update({status:"posted",posted_by:authData.user!.id}).eq("id",entryId).eq("status","draft").select("id,entry_number,status,posted_at").single();
-      if(error) throw error;
+      if(error) return response({error:String(error.message||"قطعی‌کردن سند انجام نشد.")},422,origin);
       await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.entry_posted",entity_type:"accounting_journal_entry",entity_id:entryId,summary:"قطعی‌کردن سند حسابداری شماره "+entry.entry_number,metadata:{auth_level:"aal2"}});
       return response({ok:true,entry},200,origin);
     }
@@ -87,7 +87,7 @@ Deno.serve(async (req: Request) => {
       if(row.source_order_id){const {data:existing}=await db.from("accounting_job_orders").select("id,job_number").eq("source_order_id",row.source_order_id).maybeSingle();if(existing)return response({error:"برای این سفارش قبلاً برگه بهایابی ایجاد شده است.",existing},409,origin);}
       if(row.source_project_id){const {data:existing}=await db.from("accounting_job_orders").select("id,job_number").eq("source_project_id",row.source_project_id).maybeSingle();if(existing)return response({error:"برای این پروژه قبلاً برگه بهایابی ایجاد شده است.",existing},409,origin);}
       const {data:job,error}=await db.from("accounting_job_orders").insert(row).select("*").single();
-      if(error) throw error;
+      if(error) return response({error:String(error.message||"ایجاد برگه بهایابی انجام نشد.")},422,origin);
       await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.job_created",entity_type:"accounting_job_order",entity_id:job.id,summary:"ایجاد برگه بهایابی سفارش کار "+job.job_number,metadata:{auth_level:"aal2"}});
       return response({ok:true,job},200,origin);
     }
@@ -95,13 +95,13 @@ Deno.serve(async (req: Request) => {
       const jobId=String(body.job_order_id||"");
       if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(jobId)) return response({error:"شناسه سفارش کار معتبر نیست."},400,origin);
       const {data,error}=await db.rpc("accounting_complete_job",{p_job_order_id:jobId,p_created_by:authData.user!.id});
-      if(error) throw error;
+      if(error) return response({error:String(error.message||"تکمیل سفارش کار انجام نشد.")},422,origin);
       await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.job_completed",entity_type:"accounting_job_order",entity_id:jobId,summary:"تکمیل سفارش کار و انتقال بهای تمام‌شده به حساب بهای تمام‌شده",after_data:data,metadata:{auth_level:"aal2"}});
       return response({ok:true,result:data},200,origin);
     }
     if (action === "accounting_add_cost") {
       const {data,error}=await db.rpc("accounting_record_job_cost",{p_job_order_id:body.job_order_id,p_cost_type:body.cost_type,p_description:String(body.description||"").trim(),p_quantity:Number(body.quantity||1),p_unit:String(body.unit||"مورد"),p_unit_cost:Number(body.unit_cost||0),p_vendor_or_person:String(body.vendor_or_person||""),p_credit_account_code:String(body.credit_account_code||"1020"),p_cost_date:body.cost_date||new Date().toISOString().slice(0,10),p_created_by:authData.user!.id});
-      if(error) throw error;
+      if(error) return response({error:String(error.message||"ثبت بهای سفارش کار انجام نشد.")},422,origin);
       await db.from("admin_audit_logs").insert({actor_user_id:authData.user!.id,actor_email:authData.user!.email||OWNER,action_key:"accounting.job_cost_recorded",entity_type:"accounting_job_order",entity_id:String(body.job_order_id),summary:"ثبت هزینه واقعی سفارش کار",after_data:data,metadata:{auth_level:"aal2"}});
       return response({ok:true,result:data},200,origin);
     }
