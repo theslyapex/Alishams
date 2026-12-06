@@ -250,7 +250,14 @@ async function fetchAllPages(makeQuery){
  return {data:all,error:null};
 }
 async function load(){
- if(!db){$('#stream').innerHTML='<div class="error">اتصال پایگاه داده برقرار نشد. صفحه را دوباره بارگذاری کن.</div>';return}
+ function useStaticVideoSnapshot(){
+  var node=$('#staticVideoData');
+  try{videos=JSON.parse(node?node.textContent:'[]')||[]}catch(e){console.warn('Could not parse static video snapshot:',e);videos=[]}
+  if(!videos.length)return false;
+  render();
+  return true;
+ }
+ if(!db){if(!useStaticVideoSnapshot())$('#stream').innerHTML='<div class="error">اتصال پایگاه داده برقرار نشد. صفحه را دوباره بارگذاری کن.</div>';return}
  var selectFields='id,slug,title,description,category,categories,video_url,poster_url,aspect_ratio,featured,published_at';
  var res, lastError;
  // Retry transient network/API failures, then fall back to core fields if optional fields cause a schema error.
@@ -265,7 +272,7 @@ async function load(){
   res=await fetchAllPages(function(){return db.from('studio_videos').select('id,slug,title,description,category,video_url,poster_url,featured,published_at').eq('is_published',true).order('featured',{ascending:false}).order('published_at',{ascending:false})});
   if(res.error){
    console.error('Could not load published videos:',res.error,'Previous error:',lastError);
-   $('#stream').innerHTML='<div class="error">دریافت ویدئوها از سرور با خطا روبه‌رو شد. صفحه را یک‌بار تازه‌سازی کن؛ اگر مشکل ادامه داشت، بعداً دوباره امتحان کن.</div>';
+   if(!useStaticVideoSnapshot())$('#stream').innerHTML='<div class="error">دریافت ویدئوها از سرور با خطا روبه‌رو شد. صفحه را یک‌بار تازه‌سازی کن؛ اگر مشکل ادامه داشت، بعداً دوباره امتحان کن.</div>';
    return;
   }
  }
