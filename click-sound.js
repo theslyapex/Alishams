@@ -102,7 +102,12 @@
       updateControl();
       return;
     }
-    const host = document.querySelector('.footer-trust-section .footer-trust-inner')
+    const host = document.querySelector('.foot-bottom')
+      || document.querySelector('.footer-bottom')
+      || document.querySelector('.footer-links')
+      || document.querySelector('.footrow')
+      || document.querySelector('.footer-inner')
+      || document.querySelector('.footer-trust-section .footer-trust-inner')
       || document.querySelector('.footer-trust-section')
       || document.querySelector('.alishams-footer')
       || document.querySelector('footer');
