@@ -26,6 +26,7 @@
     .alishams-click-sound-control:hover{border-color:rgba(217,255,114,.55);background:rgba(217,255,114,.1);color:#efffc9}
     .alishams-click-sound-control svg{width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
     .alishams-click-sound-control[aria-pressed="false"]{color:#9296a0;border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.025)}
+    .alishams-click-sound-control.is-floating{position:fixed;z-index:10030;left:16px;bottom:calc(16px + env(safe-area-inset-bottom));margin:0;padding:8px 12px;background:rgba(15,17,22,.92);box-shadow:0 8px 26px #0008;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
     @media(prefers-reduced-motion:reduce){.alishams-click-sound-control{transition:none}}
   `;
   (document.head || document.documentElement).appendChild(style);
@@ -111,11 +112,13 @@
       || document.querySelector('.footer-trust-section')
       || document.querySelector('.alishams-footer')
       || document.querySelector('footer');
-    if (!host) return;
+    const floating = !host;
+    const mount = host || document.body;
+    if (!mount) return;
 
     const button = document.createElement('button');
     button.type = 'button';
-    button.className = 'alishams-click-sound-control';
+    button.className = 'alishams-click-sound-control' + (floating ? ' is-floating' : '');
     button.setAttribute('aria-pressed', String(enabled));
     button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg><span></span>';
     button.addEventListener('click', () => {
@@ -123,7 +126,7 @@
       try { localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch {}
       updateControl();
     });
-    host.appendChild(button);
+    mount.appendChild(button);
     updateControl();
   }
 
