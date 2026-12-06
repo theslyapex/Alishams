@@ -1,4 +1,12 @@
 (function(){
+  if (document.querySelector('script[data-alishams-click-sound]')) return;
+  var soundScript = document.createElement('script');
+  soundScript.src = '/click-sound.js?v=20261207';
+  soundScript.defer = true;
+  soundScript.dataset.alishamsClickSound = 'true';
+  (document.head || document.documentElement).appendChild(soundScript);
+})();
+(function(){
 'use strict';
 if(location.pathname==='/'||location.pathname==='/index.html'||document.getElementById('alishamsShareRoot'))return;
 function init(){
