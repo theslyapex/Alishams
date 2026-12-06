@@ -13,8 +13,9 @@ async function fetchAllPages(makeQuery){
  return all;
 }
 async function loadGallery(category){
- const sb=await getPortfolioSB(); const grid=document.getElementById("galleryGrid");
+ const grid=document.getElementById("galleryGrid");
  try{
+  const sb=await getPortfolioSB();
   const [items,pageStats]=await Promise.all([
    fetchAllPages(()=>sb.from("portfolio_items").select("id,category,title,description,image_path,cover_path,created_at,view_count").eq("category",category).eq("published",true).order("created_at",{ascending:false})),
    sb.rpc("get_portfolio_page_view_count",{p_page_key:category})
@@ -25,7 +26,21 @@ async function loadGallery(category){
   document.getElementById("itemCount").textContent=faNum(items.length);
   document.getElementById("sortOrder")?.addEventListener("change",()=>render(items,category,sb),{once:true});
   window.__portfolioItems=items;window.__portfolioCategory=category;document.body.dataset.portfolioCategory=category;render(items,category,sb);
- }catch(e){grid.innerHTML='<div class="empty">دریافت نمونه‌کارها با خطا مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.<br><small>'+escapeHTML(e.message||"خطای نامشخص")+'</small></div>';}
+ }catch(e){
+  console.warn("Live portfolio data unavailable; using static HTML snapshot.",e);
+  const source=document.getElementById("portfolioStaticData");
+  let items=[];
+  try{items=JSON.parse(source?.textContent||"[]");}catch(parseError){console.warn("Could not parse static portfolio snapshot.",parseError);}
+  if(items.length){
+   const total=items.reduce((n,x)=>n+(Number(x.view_count)||0),0);
+   document.getElementById("itemViews").textContent=faNum(total);
+   document.getElementById("itemCount").textContent=faNum(items.length);
+   window.__portfolioItems=items;window.__portfolioCategory=category;document.body.dataset.portfolioCategory=category;
+   render(items,category,null);
+  }else{
+   grid.innerHTML='<div class="empty">دریافت نمونه‌کارها با خطا مواجه شد. لطفاً کمی بعد دوباره تلاش کنید.<br><small>'+escapeHTML(e.message||"خطای نامشخص")+'</small></div>';
+  }
+ }
 }
 function render(items,category,sb){
  const grid=document.getElementById("galleryGrid");const sort=document.getElementById("sortOrder")?.value||"new";
@@ -45,7 +60,7 @@ async function openPortfolioItem(id,category,sb){
 function closePortfolioModal(){const m=document.getElementById("imageModal");if(m){m.classList.remove("open");m.setAttribute("aria-hidden","true");document.body.style.overflow="";}}
 document.addEventListener("click",e=>{
  const opener=e.target.closest("#galleryGrid [data-open]");
- if(opener){e.preventDefault();e.stopPropagation();const sb=portfolioSB;if(!sb){getPortfolioSB().then(client=>openPortfolioItem(opener.dataset.open,document.body.dataset.portfolioCategory||window.__portfolioCategory||"",client)).catch(err=>console.error("Could not open portfolio details",err));return;}openPortfolioItem(opener.dataset.open,document.body.dataset.portfolioCategory||window.__portfolioCategory||"",sb).catch(err=>console.error("Could not open portfolio details",err));return;}
+ if(opener){e.preventDefault();e.stopPropagation();const sb=portfolioSB;if(!sb){getPortfolioSB().then(client=>openPortfolioItem(opener.dataset.open,document.body.dataset.portfolioCategory||window.__portfolioCategory||"",client)).catch(()=>openPortfolioItem(opener.dataset.open,document.body.dataset.portfolioCategory||window.__portfolioCategory||"",null));return;}openPortfolioItem(opener.dataset.open,document.body.dataset.portfolioCategory||window.__portfolioCategory||"",sb).catch(err=>console.error("Could not open portfolio details",err));return;}
  if(e.target.closest("[data-close-modal]")||e.target.id==="imageModal")closePortfolioModal();
 });
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("#galleryGrid [role=button][data-open]")){e.preventDefault();e.target.click();}});

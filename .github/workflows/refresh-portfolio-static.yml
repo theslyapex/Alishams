@@ -1,0 +1,43 @@
+name: Refresh static portfolio pages
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 */4 * * *"
+  push:
+    branches: [main]
+    paths:
+      - "scripts/refresh-portfolio-static.py"
+      - ".github/workflows/refresh-portfolio-static.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-static-portfolio
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Render published portfolio and video records into HTML
+        env:
+          SUPABASE_URL: https://srfldjfrzmtnlabusssq.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB
+        run: python3 scripts/refresh-portfolio-static.py
+
+      - name: Commit generated HTML when changed
+        run: |
+          if git diff --quiet -- logo-portfolio.html ad-image-portfolio.html videos.html; then
+            echo "Static portfolio HTML is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add logo-portfolio.html ad-image-portfolio.html videos.html
+          git commit -m "chore: refresh static portfolio content"
+          git push
