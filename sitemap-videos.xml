@@ -1,6 +1,16 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
+    <loc>https://alishams.ir/videos.html?v=motion-graphic-08</loc>
+    <video:video>
+      <video:thumbnail_loc>https://my.uploadkon.ir/d/75FqIv1jXs0zJjCdBoUwn5PPZfQzKY/MTUzNTY3fHBhZA.jpg</video:thumbnail_loc>
+      <video:title>بازی بلدی؟ دانلود از کافه بازار</video:title>
+      <video:description>موشن گرافیک تبلیغاتی برای بازی بلدی؟، دانلود از کافه بازار.</video:description>
+      <video:content_loc>https://my.uploadkon.ir/d/9MTw9IMQbqseoKDBrhKq32Gs6G17KD/MTUzNTY1fHBhZA.mp4</video:content_loc>
+      <video:publication_date>2026-12-05T20:57:22Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
     <loc>https://alishams.ir/videos.html?v=motion-graphic-07</loc>
     <video:video>
       <video:thumbnail_loc>https://my.uploadkon.ir/d/rCLEqNn7j3sIQbf7APe6cZmKXd3t9V/MTMyOTcwfHBhZA.jpg</video:thumbnail_loc>
