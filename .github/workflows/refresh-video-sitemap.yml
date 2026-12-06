@@ -37,7 +37,7 @@ jobs:
           base = os.environ["SUPABASE_URL"].rstrip("/")
           key = os.environ["SUPABASE_ANON_KEY"]
           query = urllib.parse.urlencode({
-              "select": "slug,title,description,video_url,poster_url,published_at",
+              "select": "title,description,video_url,poster_url,published_at",
               "is_published": "eq.true",
               "order": "published_at.desc"
           })
@@ -62,39 +62,49 @@ jobs:
               value = " ".join(str(value or "").split())
               return value[:limit] if limit else value
 
+          eligible_videos = []
           for video in videos:
-              slug = clean(video.get("slug"))
               title = clean(video.get("title"), 100)
               description = clean(video.get("description"), 2048)
               content_url = clean(video.get("video_url"))
               thumbnail = clean(video.get("poster_url"))
-              if not (slug and title and description and content_url and thumbnail):
+              if not (title and description and content_url and thumbnail):
                   continue
               if not (content_url.startswith("https://") and thumbnail.startswith("https://")):
                   continue
+              eligible_videos.append({
+                  "title": title,
+                  "description": description,
+                  "content_url": content_url,
+                  "thumbnail": thumbnail,
+                  "published_at": clean(video.get("published_at"))
+              })
 
-              page_url = "https://alishams.ir/videos.html?v=" + urllib.parse.quote(slug, safe="-._~")
+          # All videos are embedded on the same canonical landing page.
+          # Keep one URL entry and attach each eligible video as a video:video child.
+          if eligible_videos:
               url_node = ET.SubElement(root, f"{{{sitemap_ns}}}url")
-              ET.SubElement(url_node, f"{{{sitemap_ns}}}loc").text = page_url
-              video_node = ET.SubElement(url_node, f"{{{video_ns}}}video")
-              ET.SubElement(video_node, f"{{{video_ns}}}thumbnail_loc").text = thumbnail
-              ET.SubElement(video_node, f"{{{video_ns}}}title").text = title
-              ET.SubElement(video_node, f"{{{video_ns}}}description").text = description
-              ET.SubElement(video_node, f"{{{video_ns}}}content_loc").text = content_url
-              published = clean(video.get("published_at"))
-              if published:
-                  try:
-                      normalized = datetime.fromisoformat(published.replace("Z", "+00:00"))
-                      if normalized.tzinfo is None:
-                          normalized = normalized.replace(tzinfo=timezone.utc)
-                      ET.SubElement(video_node, f"{{{video_ns}}}publication_date").text = normalized.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-                  except ValueError:
-                      pass
+              ET.SubElement(url_node, f"{{{sitemap_ns}}}loc").text = "https://alishams.ir/videos.html"
 
+              for video in eligible_videos:
+                  video_node = ET.SubElement(url_node, f"{{{video_ns}}}video")
+                  ET.SubElement(video_node, f"{{{video_ns}}}thumbnail_loc").text = video["thumbnail"]
+                  ET.SubElement(video_node, f"{{{video_ns}}}title").text = video["title"]
+                  ET.SubElement(video_node, f"{{{video_ns}}}description").text = video["description"]
+                  ET.SubElement(video_node, f"{{{video_ns}}}content_loc").text = video["content_url"]
+                  published = video["published_at"]
+                  if published:
+                      try:
+                          normalized = datetime.fromisoformat(published.replace("Z", "+00:00"))
+                          if normalized.tzinfo is None:
+                              normalized = normalized.replace(tzinfo=timezone.utc)
+                          ET.SubElement(video_node, f"{{{video_ns}}}publication_date").text = normalized.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+                      except ValueError:
+                          pass
           ET.indent(root, space="  ")
           tree = ET.ElementTree(root)
           tree.write("sitemap-videos.xml", encoding="utf-8", xml_declaration=True)
-          print(f"Generated video sitemap with {len(root)} eligible published videos from {len(videos)} published records.")
+          print(f"Generated video sitemap with {len(eligible_videos)} videos on {len(root)} canonical page URL from {len(videos)} published records.")
           PY
 
       - name: Commit sitemap when changed
