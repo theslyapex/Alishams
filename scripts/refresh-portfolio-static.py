@@ -157,10 +157,8 @@ def video_card(video):
     tags = "، ".join(category_names.get(value, value) for value in categories if value)
     featured = '<span class="tag featured">✦ اثر منتخب</span>' if video.get("featured") else ""
     poster_attr = f' poster="{esc(poster)}"' if poster else ""
-    poster_image = (
-        f'<img class="poster" src="{esc(poster)}" alt="{esc(title)}" loading="lazy" decoding="async">'
-        if poster else ""
-    )
+    # The native video poster keeps the initial HTML playable without an overlay covering controls.
+    poster_image = ""
     return (
         f'<article class="video-card" id="video-{esc(slug)}" data-id="{esc(video_id)}">'
         '<div class="video-main">'
