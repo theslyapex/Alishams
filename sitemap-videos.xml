@@ -1,83 +1,62 @@
 <?xml version='1.0' encoding='utf-8'?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-08</loc>
+    <loc>https://alishams.ir/videos.html</loc>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/75FqIv1jXs0zJjCdBoUwn5PPZfQzKY/MTUzNTY3fHBhZA.jpg</video:thumbnail_loc>
-      <video:title>بازی بلدی؟ دانلود از کافه بازار</video:title>
-      <video:description>موشن گرافیک تبلیغاتی برای بازی بلدی؟، دانلود از کافه بازار.</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/9MTw9IMQbqseoKDBrhKq32Gs6G17KD/MTUzNTY1fHBhZA.mp4</video:content_loc>
-      <video:publication_date>2026-12-05T20:57:22Z</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-07</loc>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/75FqIv1jXs0zJjCdBoUwn5PPZfQzKY/MTUzNTY3fHBhZA.jpg</video:thumbnail_loc>
+          <video:title>بازی بلدی؟ دانلود از کافه بازار</video:title>
+          <video:description>موشن گرافیک تبلیغاتی برای بازی بلدی؟، دانلود از کافه بازار.</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/9MTw9IMQbqseoKDBrhKq32Gs6G17KD/MTUzNTY1fHBhZA.mp4</video:content_loc>
+          <video:publication_date>2026-12-05T20:57:22Z</video:publication_date>
+        </video:video>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/rCLEqNn7j3sIQbf7APe6cZmKXd3t9V/MTMyOTcwfHBhZA.jpg</video:thumbnail_loc>
-      <video:title>موشن گرافیک نرم تبلیغاتی</video:title>
-      <video:description>موشن گرافیک ۳۰ ثانیه ای مخصوص استوری برای کارشناس مامایی</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/kwPMIDjNsXR5zn3JGibQxu7xt0AWfy/MTMyOTcxfHBhZA.mp4</video:content_loc>
-      <video:publication_date>2026-11-28T23:08:57Z</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-06</loc>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/rCLEqNn7j3sIQbf7APe6cZmKXd3t9V/MTMyOTcwfHBhZA.jpg</video:thumbnail_loc>
+          <video:title>موشن گرافیک نرم تبلیغاتی</video:title>
+          <video:description>موشن گرافیک ۳۰ ثانیه ای مخصوص استوری برای کارشناس مامایی</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/kwPMIDjNsXR5zn3JGibQxu7xt0AWfy/MTMyOTcxfHBhZA.mp4</video:content_loc>
+          <video:publication_date>2026-11-28T23:08:57Z</video:publication_date>
+        </video:video>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/Stxl42jj7BcAEOxwa9SMBa53Ll3hMQ/MTMyMDY1fHBhZA.jpg</video:thumbnail_loc>
-      <video:title>موشن گرافیک ویژه به زبان انگلیسی</video:title>
-      <video:description>به صورت تیزر تبلیغاتی با ابعاد 9:16</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/5PDOTXN7J29GnVnLg7d8t4IV1yAWHc/MTI3MDQzfHBhZA.mp4</video:content_loc>
-      <video:publication_date>2026-11-22T20:39:55Z</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-05</loc>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/Stxl42jj7BcAEOxwa9SMBa53Ll3hMQ/MTMyMDY1fHBhZA.jpg</video:thumbnail_loc>
+          <video:title>موشن گرافیک ویژه به زبان انگلیسی</video:title>
+          <video:description>به صورت تیزر تبلیغاتی با ابعاد 9:16</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/5PDOTXN7J29GnVnLg7d8t4IV1yAWHc/MTI3MDQzfHBhZA.mp4</video:content_loc>
+          <video:publication_date>2026-11-22T20:39:55Z</video:publication_date>
+        </video:video>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/gSDkkTAcU6LaToOLQgMTPqBTvSSDhp/MTMyMDU2fHBhZA.jpg</video:thumbnail_loc>
-      <video:title>تیزر تبلیغاتی کارشناس مامایی</video:title>
-      <video:description>ساخت تیزر تبلیغاتی حرفه‌ای به سبک موشن‌گرافیک برای معرفی خدمات دکتر مامایی، با طراحی بصری جذاب، انیمیشن‌های نرم و مدرن، المان‌های مرتبط با سلامت مادر و نوزاد، تایپوگرافی چشم‌نواز و فضاسازی آرامش‌بخش؛ با هدف معرفی تخصص، خدمات و ایجاد حس اعتماد در مخاطبان.</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/vR4I0LoC4Ritev9dNF7QjdvhYi5nAW/MTEwODA0fHBhZA.mp4</video:content_loc>
-      <video:publication_date>2026-11-07T19:30:55Z</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-04</loc>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/gSDkkTAcU6LaToOLQgMTPqBTvSSDhp/MTMyMDU2fHBhZA.jpg</video:thumbnail_loc>
+          <video:title>تیزر تبلیغاتی کارشناس مامایی</video:title>
+          <video:description>ساخت تیزر تبلیغاتی حرفه‌ای به سبک موشن‌گرافیک برای معرفی خدمات دکتر مامایی، با طراحی بصری جذاب، انیمیشن‌های نرم و مدرن، المان‌های مرتبط با سلامت مادر و نوزاد، تایپوگرافی چشم‌نواز و فضاسازی آرامش‌بخش؛ با هدف معرفی تخصص، خدمات و ایجاد حس اعتماد در مخاطبان.</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/vR4I0LoC4Ritev9dNF7QjdvhYi5nAW/MTEwODA0fHBhZA.mp4</video:content_loc>
+          <video:publication_date>2026-11-07T19:30:55Z</video:publication_date>
+        </video:video>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/bSSgeTgUnqp0o7HRvKaMNGxcLgneEn/OTUxNzZ8cGFkZA.jpg</video:thumbnail_loc>
-      <video:title>پک اقتصادی طراحی سایت، شروع حرفه‌ای کسب‌وکار تو!</video:title>
-      <video:description>با پک اقتصادی علی شمس، حضوری حرفه‌ای در دنیای دیجیتال داشته باش! از طراحی وب‌سایت اختصاصی و لوگو تا هاست، سئو، موشن‌گرافیک تبلیغاتی و ایمیل سازمانی، همه در یک پکیج. فقط با ۶٬۴۹۹٬۰۰۰ تومان کسب‌وکارت رو آنلاین کن</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/iBHa2sAheG0Az8LPY2JB82PK0VfZpe/OTUxNzN8cGFkZA.mp4</video:content_loc>
-      <video:publication_date>2026-10-31T20:09:19Z</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-03</loc>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/bSSgeTgUnqp0o7HRvKaMNGxcLgneEn/OTUxNzZ8cGFkZA.jpg</video:thumbnail_loc>
+          <video:title>پک اقتصادی طراحی سایت، شروع حرفه‌ای کسب‌وکار تو!</video:title>
+          <video:description>با پک اقتصادی علی شمس، حضوری حرفه‌ای در دنیای دیجیتال داشته باش! از طراحی وب‌سایت اختصاصی و لوگو تا هاست، سئو، موشن‌گرافیک تبلیغاتی و ایمیل سازمانی، همه در یک پکیج. فقط با ۶٬۴۹۹٬۰۰۰ تومان کسب‌وکارت رو آنلاین کن</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/iBHa2sAheG0Az8LPY2JB82PK0VfZpe/OTUxNzN8cGFkZA.mp4</video:content_loc>
+          <video:publication_date>2026-10-31T20:09:19Z</video:publication_date>
+        </video:video>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/xUuN3Xlg8PwIm0AU2DmVVDPl4O1m8a/ODE4MDl8cGFkZA.png</video:thumbnail_loc>
-      <video:title>تیزر برای یکی از فایل‌های املاک ارژنگ</video:title>
-      <video:description>تیزر تبلیغاتی موشن‌گرافیک حرفه‌ای و اختصاصی که مطابق با درخواست‌ها و توضیحات ارائه‌شده از سوی کاربر تهیه شده است. ابعاد ویدئو: 9:16</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/936kAzKksR7hUdcwAoWy4P5gTYxbDM/ODE4MDJ8cGFkZA.mp4</video:content_loc>
-      <video:publication_date>2026-10-27T22:10:39Z</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-02</loc>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/xUuN3Xlg8PwIm0AU2DmVVDPl4O1m8a/ODE4MDl8cGFkZA.png</video:thumbnail_loc>
+          <video:title>تیزر برای یکی از فایل‌های املاک ارژنگ</video:title>
+          <video:description>تیزر تبلیغاتی موشن‌گرافیک حرفه‌ای و اختصاصی که مطابق با درخواست‌ها و توضیحات ارائه‌شده از سوی کاربر تهیه شده است. ابعاد ویدئو: 9:16</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/936kAzKksR7hUdcwAoWy4P5gTYxbDM/ODE4MDJ8cGFkZA.mp4</video:content_loc>
+          <video:publication_date>2026-10-27T22:10:39Z</video:publication_date>
+        </video:video>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/eZe7S7kXP3ug7dgyaWbT4kmy4geVzG/NzgzNTZ8cGFkZA.jpg</video:thumbnail_loc>
-      <video:title>محتوای شبکه‌های اجتماعی | موشن گرافیک</video:title>
-      <video:description>طراحی و تولید تیزر تبلیغاتی موشن‌گرافیک برای وب‌سایت Alishams.ir با هدف معرفی هویت بصری، خدمات و فضای خلاقانه برند. این پروژه با بهره‌گیری از انیمیشن، حرکت‌های پویا و ترکیب‌بندی بصری جذاب اجرا شده تا پیام برند را به شکلی مدرن و تأثیرگذار به مخاطب منتقل کند. ابعاد ویدئو: 16:9</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/fiAYUB2VONooFR6dmGxJYRvhRVCeMG/NzgzNTB8cGFkZA.mp4</video:content_loc>
-      <video:publication_date>2026-10-25T17:38:35Z</video:publication_date>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html?v=motion-graphic-01</loc>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/eZe7S7kXP3ug7dgyaWbT4kmy4geVzG/NzgzNTZ8cGFkZA.jpg</video:thumbnail_loc>
+          <video:title>محتوای شبکه‌های اجتماعی | موشن گرافیک</video:title>
+          <video:description>طراحی و تولید تیزر تبلیغاتی موشن‌گرافیک برای وب‌سایت Alishams.ir با هدف معرفی هویت بصری، خدمات و فضای خلاقانه برند. این پروژه با بهره‌گیری از انیمیشن، حرکت‌های پویا و ترکیب‌بندی بصری جذاب اجرا شده تا پیام برند را به شکلی مدرن و تأثیرگذار به مخاطب منتقل کند. ابعاد ویدئو: 16:9</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/fiAYUB2VONooFR6dmGxJYRvhRVCeMG/NzgzNTB8cGFkZA.mp4</video:content_loc>
+          <video:publication_date>2026-10-25T17:38:35Z</video:publication_date>
+        </video:video>
     <video:video>
-      <video:thumbnail_loc>https://my.uploadkon.ir/d/CXhEd1GQWzE6l8QtL0uazSJ2UHj6dM/NzgxOTl8cGFkZA.jpg</video:thumbnail_loc>
-      <video:title>تیزر تبلیغاتی | موشن گرافیک</video:title>
-      <video:description>این پروژه با هدف معرفی هویت بصری و فضای خلاقانه‌ی Alishams Digital Studio طراحی و اجرا شده است. در این تیزر تبلیغاتی، از تکنیک‌های موشن‌گرافیک، انیمیشن و ترکیب‌بندی پویا برای خلق تجربه‌ای بصری منسجم و هماهنگ با هویت برند استفاده شده است. تمرکز پروژه بر ارائه‌ی جذاب برند، تقویت جلوه‌ی بصری آن و ایجاد ارتباط مؤثرتر با مخاطب است. ابعاد ویدئو: 16:9</video:description>
-      <video:content_loc>https://my.uploadkon.ir/d/XEKeq2ygayoo5GEwqzvN8RXfPGA9FR/NzgxNzF8cGFkZA.mp4</video:content_loc>
-      <video:publication_date>2026-10-25T13:11:53Z</video:publication_date>
-    </video:video>
+          <video:thumbnail_loc>https://my.uploadkon.ir/d/CXhEd1GQWzE6l8QtL0uazSJ2UHj6dM/NzgxOTl8cGFkZA.jpg</video:thumbnail_loc>
+          <video:title>تیزر تبلیغاتی | موشن گرافیک</video:title>
+          <video:description>این پروژه با هدف معرفی هویت بصری و فضای خلاقانه‌ی Alishams Digital Studio طراحی و اجرا شده است. در این تیزر تبلیغاتی، از تکنیک‌های موشن‌گرافیک، انیمیشن و ترکیب‌بندی پویا برای خلق تجربه‌ای بصری منسجم و هماهنگ با هویت برند استفاده شده است. تمرکز پروژه بر ارائه‌ی جذاب برند، تقویت جلوه‌ی بصری آن و ایجاد ارتباط مؤثرتر با مخاطب است. ابعاد ویدئو: 16:9</video:description>
+          <video:content_loc>https://my.uploadkon.ir/d/XEKeq2ygayoo5GEwqzvN8RXfPGA9FR/NzgxNzF8cGFkZA.mp4</video:content_loc>
+          <video:publication_date>2026-10-25T13:11:53Z</video:publication_date>
+        </video:video>
   </url>
 </urlset>
