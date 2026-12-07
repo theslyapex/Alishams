@@ -16,37 +16,47 @@
   style.id = 'alishams-click-sound-style';
   style.textContent = `
     .alishams-click-sound-control{
-      position:fixed;z-index:10040;left:18px;bottom:calc(112px + env(safe-area-inset-bottom));
-      display:inline-flex;align-items:center;gap:11px;min-height:54px;margin:0;padding:8px 14px 8px 10px;
-      border:1px solid rgba(217,255,114,.22);border-radius:18px;
-      background:linear-gradient(145deg,rgba(27,31,37,.96),rgba(12,14,18,.94));
-      color:#edf0e7;font:600 11px/1.45 Estedad,Tahoma,sans-serif;text-align:right;
-      box-shadow:0 12px 34px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.07);
-      backdrop-filter:blur(18px) saturate(145%);-webkit-backdrop-filter:blur(18px) saturate(145%);
-      cursor:pointer;isolation:isolate;overflow:hidden;
-      transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease;
+      position:fixed;z-index:10040;right:max(22px,env(safe-area-inset-right));
+      bottom:calc(102px + env(safe-area-inset-bottom));
+      display:grid;place-items:center;width:62px;height:62px;min-width:62px;min-height:62px;
+      margin:0;padding:0;border:1px solid #efffb2;border-radius:50%;
+      color:#17200b;cursor:pointer;overflow:visible;isolation:isolate;
+      background:radial-gradient(circle at 32% 24%,#f3ffd0,#dfff8d 38%,#b9e83d);
+      box-shadow:0 12px 34px #0009,0 0 0 6px #d9ff7217,0 0 28px #d9ff7240;
+      transition:transform .28s,box-shadow .28s,border-color .28s;
       -webkit-tap-highlight-color:transparent;
     }
-    .alishams-click-sound-control:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 12% 50%,rgba(217,255,114,.13),transparent 52%)}
-    .alishams-click-sound-control:hover{transform:translateY(-2px);border-color:rgba(217,255,114,.48);box-shadow:0 16px 38px rgba(0,0,0,.44),0 0 0 3px rgba(217,255,114,.055),inset 0 1px 0 rgba(255,255,255,.08)}
-    .alishams-click-sound-control:active{transform:translateY(0) scale(.98)}
-    .alishams-click-sound-control:focus-visible{outline:2px solid #d9ff72;outline-offset:4px}
-    .alishams-click-sound-control .sound-icon-wrap{display:grid;place-items:center;width:35px;height:35px;flex:0 0 35px;border:1px solid rgba(217,255,114,.22);border-radius:12px;background:rgba(217,255,114,.09);color:#d9ff72;transition:background .2s,border-color .2s,color .2s}
-    .alishams-click-sound-control svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
-    .alishams-click-sound-control .sound-copy{display:flex;flex-direction:column;gap:2px;min-width:76px}
-    .alishams-click-sound-control .sound-title{font-size:11px;font-weight:700;color:#f0f2e9;white-space:nowrap}
-    .alishams-click-sound-control .sound-state{display:flex;align-items:center;gap:5px;font-size:9px;font-weight:500;color:#a8ad9f;white-space:nowrap}
-    .alishams-click-sound-control .sound-state-dot{width:5px;height:5px;border-radius:50%;background:#d9ff72;box-shadow:0 0 9px rgba(217,255,114,.7)}
-    .alishams-click-sound-control .sound-switch{position:relative;width:30px;height:17px;flex:0 0 30px;margin-right:2px;border:1px solid rgba(217,255,114,.3);border-radius:999px;background:rgba(217,255,114,.18);transition:background .2s,border-color .2s}
-    .alishams-click-sound-control .sound-switch:after{content:"";position:absolute;top:2px;right:2px;width:11px;height:11px;border-radius:50%;background:#d9ff72;box-shadow:0 1px 4px #0005;transition:transform .2s,background .2s}
-    .alishams-click-sound-control[aria-pressed="false"]{border-color:rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(30,32,37,.96),rgba(14,15,19,.94))}
-    .alishams-click-sound-control[aria-pressed="false"]:before{background:radial-gradient(circle at 12% 50%,rgba(180,185,196,.08),transparent 52%)}
-    .alishams-click-sound-control[aria-pressed="false"] .sound-icon-wrap{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.045);color:#a7acb6}
-    .alishams-click-sound-control[aria-pressed="false"] .sound-state-dot{background:#777d88;box-shadow:none}
-    .alishams-click-sound-control[aria-pressed="false"] .sound-switch{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.08)}
-    .alishams-click-sound-control[aria-pressed="false"] .sound-switch:after{transform:translateX(-13px);background:#9da3ad}
-    @media(max-width:480px){.alishams-click-sound-control{left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:6px 10px 6px 8px;border-radius:15px;gap:8px}.alishams-click-sound-control:hover{transform:translateX(-50%) translateY(-2px)}.alishams-click-sound-control:active{transform:translateX(-50%) scale(.98)}.alishams-click-sound-control .sound-icon-wrap{width:31px;height:31px;flex-basis:31px}.alishams-click-sound-control .sound-copy{min-width:66px}}
-    @media(prefers-reduced-motion:reduce){.alishams-click-sound-control,.alishams-click-sound-control *{transition:none!important}}
+    .alishams-click-sound-control:before{
+      content:"";position:absolute;inset:-7px;border:1px solid #d9ff7250;
+      border-radius:50%;animation:alishamsSoundHalo 3s ease-out infinite;pointer-events:none;
+    }
+    .alishams-click-sound-control:after{
+      content:"";position:absolute;top:-35%;left:-65%;width:45%;height:170%;
+      transform:rotate(28deg);background:linear-gradient(90deg,transparent,#ffffffa8,transparent);
+      animation:alishamsSoundShine 5.2s ease-in-out infinite;pointer-events:none;
+    }
+    .alishams-click-sound-control:hover{transform:translateY(-5px) scale(1.045);box-shadow:0 17px 42px #000a,0 0 0 9px #d9ff7220,0 0 38px #d9ff7260}
+    .alishams-click-sound-control:active{transform:scale(.94)}
+    .alishams-click-sound-control:focus-visible{outline:2px solid #d9ff72;outline-offset:5px}
+    .alishams-click-sound-control svg{position:relative;z-index:1;display:block;width:32px;height:32px;fill:none;stroke:#17200b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .alishams-click-sound-control .sound-tooltip{
+      position:absolute;right:74px;top:50%;transform:translate(4px,-50%);
+      padding:6px 10px;border:1px solid #d9ff7233;border-radius:999px;
+      background:#151a12ed;color:#e8f5d1;font:750 10px/1.6 Estedad,Tahoma,sans-serif;
+      white-space:nowrap;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s;
+      pointer-events:none;
+    }
+    .alishams-click-sound-control:hover .sound-tooltip,
+    .alishams-click-sound-control:focus-visible .sound-tooltip{opacity:1;visibility:visible;transform:translate(0,-50%)}
+    .alishams-click-sound-control[aria-pressed="false"] svg{opacity:.72}
+    @keyframes alishamsSoundHalo{0%{transform:scale(.94);opacity:.65}75%,100%{transform:scale(1.18);opacity:0}}
+    @keyframes alishamsSoundShine{0%,72%,100%{left:-65%;opacity:0}78%{opacity:.8}90%{left:125%;opacity:0}}
+    @media(max-width:480px){
+      .alishams-click-sound-control{right:max(22px,env(safe-area-inset-right));bottom:calc(102px + env(safe-area-inset-bottom));width:62px;height:62px;min-width:62px;min-height:62px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .alishams-click-sound-control,.alishams-click-sound-control:before,.alishams-click-sound-control:after,.alishams-click-sound-control .sound-tooltip{animation:none!important;transition:none!important}
+    }
   `;
   (document.head || document.documentElement).appendChild(style);
 
@@ -130,7 +140,7 @@
     button.className = 'alishams-click-sound-control';
     button.setAttribute('aria-pressed', String(enabled));
     button.setAttribute('aria-label', 'تغییر وضعیت صدای کلیک سایت');
-    button.innerHTML = '<span class="sound-icon-wrap" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/></svg></span><span class="sound-copy"><span class="sound-title">صدای سایت</span><span class="sound-state"><i class="sound-state-dot"></i><span></span></span></span><span class="sound-switch" aria-hidden="true"></span>';
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6" hidden/></svg><span class="sound-tooltip">صدای سایت: روشن</span>';
     button.addEventListener('click', () => {
       enabled = !enabled;
       try { localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch {}
@@ -144,8 +154,13 @@
     const button = document.querySelector('.alishams-click-sound-control');
     if (!button) return;
     button.setAttribute('aria-pressed', String(enabled));
-    const label = button.querySelector('.sound-state span');
-    if (label) label.textContent = enabled ? 'روشن' : 'خاموش';
+    button.setAttribute('aria-label', enabled ? 'صدای سایت روشن است؛ برای خاموش‌کردن لمس کنید' : 'صدای سایت خاموش است؛ برای روشن‌کردن لمس کنید');
+    const wave = button.querySelector('.sound-wave');
+    const muted = button.querySelector('.sound-muted');
+    if (wave) wave.hidden = !enabled;
+    if (muted) muted.hidden = enabled;
+    const tooltip = button.querySelector('.sound-tooltip');
+    if (tooltip) tooltip.textContent = enabled ? 'صدای سایت: روشن' : 'صدای سایت: خاموش';
     button.title = enabled ? 'صدای کلیک روشن است، برای خاموش‌کردن بزنید' : 'صدای کلیک خاموش است، برای روشن‌کردن بزنید';
   }
 
