@@ -16,8 +16,8 @@
   style.id = 'alishams-click-sound-style';
   style.textContent = `
     .alishams-click-sound-control{
-      position:fixed;z-index:10040;right:max(22px,env(safe-area-inset-right));
-      bottom:calc(108px + env(safe-area-inset-bottom));
+      position:fixed;z-index:10040;right:max(15px,env(safe-area-inset-right));
+      bottom:calc(84px + env(safe-area-inset-bottom));
       display:grid!important;place-items:center!important;
       box-sizing:border-box!important;width:52px!important;height:52px!important;
       min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important;
@@ -56,7 +56,7 @@
     @keyframes alishamsSoundHalo{0%{transform:scale(.94);opacity:.65}75%,100%{transform:scale(1.18);opacity:0}}
     @keyframes alishamsSoundShine{0%,72%,100%{left:-65%;opacity:0}78%{opacity:.8}90%{left:125%;opacity:0}}
     @media(max-width:480px){
-      .alishams-click-sound-control{right:max(22px,env(safe-area-inset-right));bottom:calc(108px + env(safe-area-inset-bottom));width:52px;height:52px;min-width:52px;min-height:52px}
+      .alishams-click-sound-control{right:max(15px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:52px;min-width:52px;min-height:52px}
     }
     @media(prefers-reduced-motion:reduce){
       .alishams-click-sound-control,.alishams-click-sound-control:before,.alishams-click-sound-control:after,.alishams-click-sound-control .sound-tooltip{animation:none!important;transition:none!important}
