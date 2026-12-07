@@ -16,7 +16,7 @@
   style.id = 'alishams-click-sound-style';
   style.textContent = `
     .alishams-click-sound-control{
-      position:fixed;z-index:10030;left:18px;bottom:calc(18px + env(safe-area-inset-bottom));
+      position:fixed;z-index:10040;left:18px;bottom:calc(112px + env(safe-area-inset-bottom));
       display:inline-flex;align-items:center;gap:11px;min-height:54px;margin:0;padding:8px 14px 8px 10px;
       border:1px solid rgba(217,255,114,.22);border-radius:18px;
       background:linear-gradient(145deg,rgba(27,31,37,.96),rgba(12,14,18,.94));
@@ -45,7 +45,7 @@
     .alishams-click-sound-control[aria-pressed="false"] .sound-state-dot{background:#777d88;box-shadow:none}
     .alishams-click-sound-control[aria-pressed="false"] .sound-switch{border-color:rgba(255,255,255,.16);background:rgba(255,255,255,.08)}
     .alishams-click-sound-control[aria-pressed="false"] .sound-switch:after{transform:translateX(-13px);background:#9da3ad}
-    @media(max-width:480px){.alishams-click-sound-control{left:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:50px;padding:7px 11px 7px 8px;border-radius:16px;gap:9px}.alishams-click-sound-control .sound-icon-wrap{width:32px;height:32px;flex-basis:32px}.alishams-click-sound-control .sound-copy{min-width:68px}}
+    @media(max-width:480px){.alishams-click-sound-control{left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translateX(-50%);min-height:48px;padding:6px 10px 6px 8px;border-radius:15px;gap:8px}.alishams-click-sound-control:hover{transform:translateX(-50%) translateY(-2px)}.alishams-click-sound-control:active{transform:translateX(-50%) scale(.98)}.alishams-click-sound-control .sound-icon-wrap{width:31px;height:31px;flex-basis:31px}.alishams-click-sound-control .sound-copy{min-width:66px}}
     @media(prefers-reduced-motion:reduce){.alishams-click-sound-control,.alishams-click-sound-control *{transition:none!important}}
   `;
   (document.head || document.documentElement).appendChild(style);
