@@ -378,6 +378,33 @@
     </image:image>
   </url>
   <url>
+    <loc>https://alishams.ir/videos.html</loc>
+    <image:image>
+      <image:loc>https://my.uploadkon.ir/d/P4GHXS6AAoDszXI88o0KSJAk3KP5Aq/MTEwODIxfHBhZA.jpg</image:loc>
+      <image:title>پوستر تیزر تبلیغاتی دکتر مریم احسانی</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://my.uploadkon.ir/d/CXhEd1GQWzE6l8QtL0uazSJ2UHj6dM/NzgxOTl8cGFkZA.jpg</image:loc>
+      <image:title>پوستر تیزر تبلیغاتی موشن‌گرافیک استودیو علی شمس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://my.uploadkon.ir/d/eZe7S7kXP3ug7dgyaWbT4kmy4geVzG/NzgzNTZ8cGFkZA.jpg</image:loc>
+      <image:title>پوستر محتوای شبکه‌های اجتماعی با موشن‌گرافیک</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://my.uploadkon.ir/d/xUuN3Xlg8PwIm0AU2DmVVDPl4O1m8a/ODE4MDl8cGFkZA.png</image:loc>
+      <image:title>پوستر تیزر موشن‌گرافیک فایل املاک ارژنگ</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://my.uploadkon.ir/d/bSSgeTgUnqp0o7HRvKaMNGxcLgneEn/OTUxNzZ8cGFkZA.jpg</image:loc>
+      <image:title>پوستر تیزر پک اقتصادی طراحی سایت</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://alishams.ir/assets/images/alishams-studio-workspace.jpg</image:loc>
+      <image:title>تصویر پیش‌نمایش موشن گرافیک ویژه به زبان انگلیسی</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://alishams.ir/logo-portfolio.html</loc>
     <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796295848539-efae38b6-c115-4e11-b4f6-13c0e697c5b1.png</image:loc>
@@ -506,32 +533,5 @@
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1793143425337-47453fde-6282-4727-a9c1-a88cfa5e3aa1.jpg</image:loc>
       <image:title>املاک ارژنگ</image:title>
     </image:image>
-  </url>
-  <url>
-    <loc>https://alishams.ir/videos.html</loc>
-    <image:image>
-          <image:loc>https://my.uploadkon.ir/d/P4GHXS6AAoDszXI88o0KSJAk3KP5Aq/MTEwODIxfHBhZA.jpg</image:loc>
-          <image:title>پوستر تیزر تبلیغاتی دکتر مریم احسانی</image:title>
-        </image:image>
-    <image:image>
-          <image:loc>https://my.uploadkon.ir/d/CXhEd1GQWzE6l8QtL0uazSJ2UHj6dM/NzgxOTl8cGFkZA.jpg</image:loc>
-          <image:title>پوستر تیزر تبلیغاتی موشن‌گرافیک استودیو علی شمس</image:title>
-        </image:image>
-    <image:image>
-          <image:loc>https://my.uploadkon.ir/d/eZe7S7kXP3ug7dgyaWbT4kmy4geVzG/NzgzNTZ8cGFkZA.jpg</image:loc>
-          <image:title>پوستر محتوای شبکه‌های اجتماعی با موشن‌گرافیک</image:title>
-        </image:image>
-    <image:image>
-          <image:loc>https://my.uploadkon.ir/d/xUuN3Xlg8PwIm0AU2DmVVDPl4O1m8a/ODE4MDl8cGFkZA.png</image:loc>
-          <image:title>پوستر تیزر موشن‌گرافیک فایل املاک ارژنگ</image:title>
-        </image:image>
-    <image:image>
-          <image:loc>https://my.uploadkon.ir/d/bSSgeTgUnqp0o7HRvKaMNGxcLgneEn/OTUxNzZ8cGFkZA.jpg</image:loc>
-          <image:title>پوستر تیزر پک اقتصادی طراحی سایت</image:title>
-        </image:image>
-    <image:image>
-          <image:loc>https://alishams.ir/assets/images/alishams-studio-workspace.jpg</image:loc>
-          <image:title>تصویر پیش‌نمایش موشن گرافیک ویژه به زبان انگلیسی</image:title>
-        </image:image>
   </url>
 </urlset>
