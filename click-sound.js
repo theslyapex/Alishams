@@ -18,8 +18,12 @@
     .alishams-click-sound-control{
       position:fixed;z-index:10040;right:max(22px,env(safe-area-inset-right));
       bottom:calc(102px + env(safe-area-inset-bottom));
-      display:grid;place-items:center;width:62px;height:62px;min-width:62px;min-height:62px;
-      margin:0;padding:0;border:1px solid #efffb2;border-radius:50%;
+      display:grid!important;place-items:center!important;
+      box-sizing:border-box!important;width:62px!important;height:62px!important;
+      min-width:62px!important;min-height:62px!important;max-width:62px!important;max-height:62px!important;
+      flex:0 0 62px!important;aspect-ratio:1/1!important;
+      margin:0!important;padding:0!important;border:1px solid #efffb2!important;border-radius:50%!important;
+      font-size:0!important;line-height:0!important;
       color:#17200b;cursor:pointer;overflow:visible;isolation:isolate;
       background:radial-gradient(circle at 32% 24%,#f3ffd0,#dfff8d 38%,#b9e83d);
       box-shadow:0 12px 34px #0009,0 0 0 6px #d9ff7217,0 0 28px #d9ff7240;
@@ -38,7 +42,7 @@
     .alishams-click-sound-control:hover{transform:translateY(-5px) scale(1.045);box-shadow:0 17px 42px #000a,0 0 0 9px #d9ff7220,0 0 38px #d9ff7260}
     .alishams-click-sound-control:active{transform:scale(.94)}
     .alishams-click-sound-control:focus-visible{outline:2px solid #d9ff72;outline-offset:5px}
-    .alishams-click-sound-control svg{position:relative;z-index:1;display:block;width:32px;height:32px;fill:none;stroke:#17200b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .alishams-click-sound-control svg{position:relative;z-index:1;display:block;width:32px!important;height:32px!important;max-width:32px!important;max-height:32px!important;fill:none;stroke:#17200b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .alishams-click-sound-control .sound-tooltip{
       position:absolute;right:74px;top:50%;transform:translate(4px,-50%);
       padding:6px 10px;border:1px solid #d9ff7233;border-radius:999px;
