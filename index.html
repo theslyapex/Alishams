@@ -1487,6 +1487,19 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 }
 </style>
 <script src="/zibal-only-ui.js?v=20261204" defer></script><script src="/click-sound.js?v=20261212" data-alishams-click-sound="true" defer></script>
+<style id="hide-ai-launcher-when-main-menu-open">
+/* Keep the floating AI launcher out of the way while the homepage navigation menu is expanded. */
+@media(max-width:760px){
+  body:has(.topbar .navlinks.open) #alishams-ai-launcher{
+    opacity:0!important;
+    visibility:hidden!important;
+    pointer-events:none!important;
+    transform:translateY(8px) scale(.94)!important;
+  }
+}
+#alishams-ai-launcher{transition:opacity .18s ease,visibility .18s ease,transform .18s ease}
+@media(prefers-reduced-motion:reduce){#alishams-ai-launcher{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="علی شمس"><span class="brand-mark brand-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span class="brand-copy">علی شمس<small>Alishams DIGITAL STUDIO</small></span></a><nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
