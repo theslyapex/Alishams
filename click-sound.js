@@ -18,7 +18,7 @@
     .alishams-sound-setting{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;margin:12px 0 2px;padding:13px 14px;border:1px solid rgba(217,255,114,.22);border-radius:16px;background:linear-gradient(115deg,rgba(217,255,114,.09),rgba(182,160,255,.07)),rgba(18,20,25,.92);box-shadow:inset 0 1px rgba(255,255,255,.045),0 10px 28px rgba(0,0,0,.18);direction:rtl;box-sizing:border-box}
     .alishams-sound-setting-info{display:flex;align-items:center;gap:11px;min-width:0}
     .alishams-sound-setting-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid rgba(217,255,114,.24);border-radius:12px;background:linear-gradient(145deg,rgba(217,255,114,.18),rgba(217,255,114,.045));color:#d9ff72;box-shadow:0 0 18px rgba(217,255,114,.08)}
-    .alishams-sound-setting-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .alishams-sound-setting-icon img{width:25px;height:25px;object-fit:contain;filter:brightness(0) saturate(100%) invert(91%) sepia(43%) saturate(698%) hue-rotate(25deg) brightness(105%) contrast(103%);transition:opacity .2s,filter .2s}.alishams-sound-setting[data-enabled="false"] .alishams-sound-setting-icon img{opacity:.48;filter:grayscale(1) brightness(1.5)}
     .alishams-sound-setting-copy{display:grid;gap:1px;min-width:0}
     .alishams-sound-setting-title{color:#f2f3ed;font:750 12px/1.8 Estedad,Tahoma,sans-serif}
     .alishams-sound-setting-state{color:#9da394;font:500 10px/1.7 Estedad,Tahoma,sans-serif}
@@ -105,7 +105,7 @@
       if (nav.querySelector('.alishams-sound-setting')) return;
       const item = document.createElement('div');
       item.className = 'alishams-sound-setting';
-      item.innerHTML = '<div class="alishams-sound-setting-info"><span class="alishams-sound-setting-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4H4Z"/><path class="sound-wave" d="M16 9a5 5 0 0 1 0 6M18.5 6.5a8.5 8.5 0 0 1 0 11"/><path class="sound-muted" d="m16 9 5 6m0-6-5 6"/></svg></span><span class="alishams-sound-setting-copy"><span class="alishams-sound-setting-title">صدای کلیک سایت</span><span class="alishams-sound-setting-state"></span></span></div><button class="alishams-sound-setting-switch" type="button" role="switch" aria-label="صدای کلیک سایت" aria-checked="true"></button>';
+      item.innerHTML = '<div class="alishams-sound-setting-info"><span class="alishams-sound-setting-icon" aria-hidden="true"><img src="https://img.icons8.com/m_two_tone/48/room-sound.png" alt="" loading="lazy" decoding="async"></span><span class="alishams-sound-setting-copy"><span class="alishams-sound-setting-title">صدای کلیک سایت</span><span class="alishams-sound-setting-state"></span></span></div><button class="alishams-sound-setting-switch" type="button" role="switch" aria-label="صدای کلیک سایت" aria-checked="true"></button>';
       item.querySelector('.alishams-sound-setting-switch').addEventListener('click', () => {
         enabled = !enabled;
         try { localStorage.setItem(STORAGE_KEY, enabled ? 'on' : 'off'); } catch {}
@@ -124,8 +124,9 @@
     document.querySelectorAll('.alishams-sound-setting-state').forEach(state => {
       state.textContent = enabled ? 'روشن · صدای ظریف هنگام لمس دکمه‌ها' : 'خاموش · بدون صدای کلیک';
     });
-    document.querySelectorAll('.alishams-sound-setting-icon .sound-wave').forEach(wave => { wave.hidden = !enabled; });
-    document.querySelectorAll('.alishams-sound-setting-icon .sound-muted').forEach(muted => { muted.hidden = enabled; });
+    document.querySelectorAll('.alishams-sound-setting').forEach(item => {
+      item.dataset.enabled = String(enabled);
+    });
   }
 
   const menuObserver = new MutationObserver(() => renderControl());
