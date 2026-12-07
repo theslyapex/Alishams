@@ -99,6 +99,87 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a{-
 .suggest-tool-section{padding:8px 0 58px}.suggest-tool-card{width:min(100%,820px);min-height:138px;margin:0 auto;padding:25px 28px;display:flex;align-items:center;gap:20px;border:1px solid #b6a0ff35;border-radius:22px;background:radial-gradient(ellipse at 0% 50%,#b6a0ff12,transparent 48%),linear-gradient(115deg,#151720,#101319);box-shadow:0 18px 48px #0003}.suggest-tool-icon{width:54px;height:54px;flex:0 0 54px;display:grid;place-items:center;border:1px solid #b6a0ff35;border-radius:17px;background:#b6a0ff15;color:var(--lav);font-size:22px}.suggest-tool-copy{flex:1;min-width:0}.suggest-tool-kicker{color:var(--lav);font:800 8px Manrope;letter-spacing:1.7px}.suggest-tool-copy h2{margin:5px 0 3px;font-size:17px;font-weight:800}.suggest-tool-copy p{max-width:470px;margin:0;color:var(--muted);font-size:10px;line-height:2}.suggest-tool-link{flex:0 0 auto;display:inline-flex;align-items:center;gap:10px;padding:12px 15px;border:1px solid #d9ff7250;border-radius:12px;background:#d9ff720d;color:var(--lime);font-size:10px;font-weight:800;white-space:nowrap;transition:.2s}.suggest-tool-link:hover{background:#d9ff7218;border-color:#d9ff72a0;transform:translateY(-2px)}.suggest-tool-link i{transition:transform .2s}.suggest-tool-link:hover i{transform:translateX(-3px)}
 @media(max-width:720px){.suggest-tool-section{padding:12px 0 34px}.suggest-tool-card{width:min(100%,430px);min-height:0;margin:0 auto;padding:27px 22px 25px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-radius:22px;text-align:center;background:radial-gradient(ellipse at 50% 0%,#b6a0ff17,transparent 58%),linear-gradient(145deg,#171923,#101319);box-shadow:0 14px 36px #0003}.suggest-tool-icon{width:52px;height:52px;flex:0 0 52px;margin:0 0 13px;border-radius:16px;font-size:21px}.suggest-tool-copy{width:100%;max-width:310px;flex:0 0 auto;min-width:0}.suggest-tool-kicker{display:block;white-space:nowrap;font-size:8px;letter-spacing:2px}.suggest-tool-copy h2{margin:9px 0 7px;font-size:19px;line-height:1.65}.suggest-tool-copy p{max-width:290px;margin:0 auto;color:var(--muted);font-size:12px;line-height:2.05}.suggest-tool-link{margin:17px 0 0;padding:12px 19px;min-height:44px;justify-content:center;border-radius:13px;font-size:12px}.suggest-tool-link i{font-size:11px}}
 </style>
+<style id="homepage-identical-header">
+.topbar{position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(9,10,13,.76);backdrop-filter:blur(22px)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--lime);color:#10110d;border-radius:13px;font:900 18px Manrope,sans-serif;transform:rotate(-5deg)}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:.4px;margin-top:-3px}.navlinks{display:flex;align-items:center;gap:27px;color:#c3c3ca;font-size:13px}.navlinks a{transition:color .25s}.navlinks a:hover{color:var(--lime)}
+/* Desktop navigation dropdowns */
+.nav-dropdown{position:relative;display:flex;align-items:center}
+.nav-dropdown-toggle{display:inline-flex;align-items:center;gap:7px;padding:10px 0;border:0;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer;transition:color .2s}
+.nav-dropdown-toggle:hover,.nav-dropdown-toggle[aria-expanded="true"]{color:var(--lime)}
+.nav-dropdown-toggle span{font-size:15px;transition:transform .2s}
+.nav-dropdown-toggle[aria-expanded="true"] span{transform:rotate(180deg)}
+.nav-dropdown-menu{position:absolute;top:calc(100% + 13px);right:-14px;z-index:70;display:none;min-width:190px;padding:8px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(17,19,24,.97);box-shadow:0 18px 45px #0009;backdrop-filter:blur(18px)}
+.nav-dropdown.open .nav-dropdown-menu{display:grid;gap:2px}
+.nav-dropdown-menu a{display:block;padding:10px 12px;border-radius:9px;white-space:nowrap}
+.nav-dropdown-menu a:hover{background:rgba(217,255,114,.08)}
+.nav-dropdown-toggle:focus-visible,.nav-dropdown-menu a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.nav-dropdown-menu{max-height:min(72vh,620px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.nav-dropdown-heading{display:block;padding:10px 12px 5px;margin-top:4px;border-top:1px solid #ffffff14;color:var(--lav,#b6a0ff);font-size:10px;font-weight:900;white-space:nowrap}
+@media(max-width:760px){.navlinks{max-height:calc(100dvh - 88px);overflow-y:auto;overscroll-behavior:contain}.navlinks .nav-dropdown{display:block}.navlinks .nav-dropdown-toggle{width:100%;justify-content:space-between;padding:11px 8px}.navlinks .nav-dropdown-menu{position:static;min-width:0;width:100%;max-height:48vh;margin:0 0 8px;padding:6px 8px;border-radius:12px;background:#0c0e13;box-shadow:none;backdrop-filter:none}.navlinks .nav-dropdown-menu a{white-space:normal;padding:10px 12px}}
+/* Mobile dropdowns must be independently scrollable on touch screens. */
+@media(max-width:760px){
+  .navlinks .nav-dropdown.open .nav-dropdown-menu{
+    display:grid!important;
+    max-height:min(48vh,360px)!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-y:contain!important;
+    touch-action:pan-y!important;
+    scrollbar-width:thin;
+    scrollbar-color:rgba(217,255,114,.45) rgba(255,255,255,.06);
+  }
+  .navlinks .nav-dropdown-menu a{flex:0 0 auto}
+}
+@media(min-width:1001px){.nav{gap:22px}.navlinks{gap:clamp(12px,1.45vw,23px);font-size:12px;white-space:nowrap}.nav-dropdown-menu{top:calc(100% + 8px)}}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:12px 19px;font-weight:700;font-size:13px;transition:transform .25s var(--ease),background .25s,border-color .25s;cursor:pointer}.nav-cta:hover,.btn:hover{transform:translateY(-3px)}.nav-cta{background:var(--lime);color:#11120d;border-color:var(--lime)}.account-cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:9px 15px;border:1px solid #d9ff7255;border-radius:999px;background:linear-gradient(135deg,#d9ff7214,#b6a0ff0b);color:var(--lime);font-size:12px;font-weight:800;white-space:nowrap;transition:transform .25s,border-color .25s,background .25s}.account-cta:hover{transform:translateY(-2px);border-color:var(--lime);background:#d9ff7218}.account-cta svg{width:20px;height:20px;flex:0 0 20px}.account-cta-label{display:inline}.account-cta-status{display:none;font-size:10px;line-height:1.3;font-weight:600;color:#c8e88b}.account-plus-mark{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:0;width:auto;height:15px;margin:0 2px;padding:1px 5px;border-radius:5px;background:linear-gradient(135deg,#c4b5fd,#7c3aed);color:#fff;font-size:7px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 0 8px #8b5cf633;vertical-align:middle}.account-plus-mark b{font-size:9px;line-height:1;font-weight:900}.account-plus-mark[hidden]{display:none!important}.account-plus-mark[hidden]{display:none!important}.account-status-row{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:16px}.account-cta.is-authenticated .account-status-row{display:inline-flex}.account-cta.is-authenticated{flex-direction:column;gap:3px;min-height:66px;padding:7px 12px;border-radius:16px}.account-cta.is-authenticated .account-cta-label{display:inline}.account-cta.is-authenticated .account-cta-status{display:block}.nav-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto;direction:ltr}.menu-toggle{display:none;background:none;border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:20px}
+
+.brand-logo{width:46px;height:46px;padding:4px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:transparent!important;border:1px solid rgba(255,255,255,.18);border-radius:13px;transform:none;box-shadow:0 5px 22px #0005}
+.brand-logo img{display:block;width:100%;height:100%;object-fit:contain;border-radius:9px}
+@media(max-width:440px){.brand-logo{width:38px;height:38px;padding:3px}}
+.topbar .nav-actions .account-cta,.topbar .nav-actions .menu-toggle{background:transparent!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important;border-radius:0!important}.topbar .nav-actions .account-cta:hover,.topbar .nav-actions .menu-toggle:hover{background:transparent!important;border-color:transparent!important;box-shadow:none!important;transform:none!important}.topbar .nav-actions{display:flex;align-items:center;gap:12px;flex:0 0 auto;margin-inline-start:0;margin-inline-end:auto;direction:ltr}.topbar .nav-actions .account-cta{width:42px;height:42px;min-height:42px;padding:0;flex:0 0 42px;justify-content:center}.topbar .nav-actions .menu-toggle{width:42px;height:42px;min-height:42px;padding:0;flex:0 0 42px;display:flex;align-items:center;justify-content:center}
+.topbar .nav-actions .account-cta{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;width:42px;height:48px;min-height:48px;padding:2px 0;overflow:visible}.topbar .nav-actions .account-cta svg{width:22px;height:22px;flex:0 0 22px}.topbar .nav-actions .account-cta .account-cta-label{display:block!important;font-family:Vazirmatn,Tahoma,sans-serif;font-size:8px;line-height:1.15;font-weight:600;letter-spacing:-.2px;color:currentColor;white-space:nowrap;opacity:.92}
+.topbar .nav-actions{display:flex!important;align-items:flex-start!important;gap:12px!important;direction:ltr}.topbar .nav-actions .menu-toggle,.topbar .nav-actions .account-cta{box-sizing:border-box!important;width:48px!important;min-width:48px!important;height:54px!important;min-height:54px!important;flex:0 0 48px!important;padding:2px 0!important;margin:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:3px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;overflow:visible!important;color:var(--lime,#d5ff62)}.topbar .nav-actions .menu-toggle{font-size:0!important;line-height:1!important}.topbar .nav-actions .header-control-icon{display:flex;align-items:center;justify-content:center;width:24px;height:24px;font-family:Arial,sans-serif;font-size:28px;font-weight:400;line-height:24px;color:inherit}.topbar .nav-actions .account-cta svg{display:block!important;width:24px!important;height:24px!important;flex:0 0 24px!important;margin:0!important;color:inherit}.topbar .nav-actions .header-control-label,.topbar .nav-actions .account-cta .account-cta-label{display:block!important;width:100%;margin:0!important;padding:0!important;text-align:center!important;white-space:nowrap!important;font-family:Vazirmatn,"IRANSansX","IRANSans",Tahoma,sans-serif!important;font-size:9px!important;font-weight:600!important;line-height:14px!important;letter-spacing:0!important;color:inherit!important;opacity:.95!important}.topbar .nav-actions .menu-toggle:hover,.topbar .nav-actions .account-cta:hover{background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important}@media(max-width:520px){.topbar .nav-actions{gap:8px!important}.topbar .nav-actions .menu-toggle,.topbar .nav-actions .account-cta{width:48px!important;min-width:48px!important;flex-basis:48px!important;height:54px!important;min-height:54px!important}.topbar .nav-actions .header-control-label,.topbar .nav-actions .account-cta .account-cta-label{font-size:9px!important;line-height:14px!important}}
+/* Header controls: equal sizing, white, compact; menu only on mobile */.topbar .nav-actions{display:flex!important;align-items:flex-start!important;gap:8px!important;direction:ltr}.topbar .nav-actions .menu-toggle,.topbar .nav-actions .account-cta{box-sizing:border-box!important;width:38px!important;min-width:38px!important;height:42px!important;min-height:42px!important;flex:0 0 38px!important;margin:0!important;padding:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;gap:2px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;color:#fff!important;overflow:visible!important}.topbar .nav-actions .menu-toggle{display:none!important;font-size:0!important;line-height:1!important}.topbar .nav-actions .header-control-icon{display:flex!important;align-items:center!important;justify-content:center!important;width:20px!important;height:20px!important;flex:0 0 20px!important;font-family:Arial,sans-serif!important;font-size:22px!important;line-height:20px!important;font-weight:400!important;color:#fff!important}.topbar .nav-actions .account-cta svg{display:block!important;width:20px!important;height:20px!important;flex:0 0 20px!important;margin:0!important;color:#fff!important;stroke:#fff!important}.topbar .nav-actions .header-control-label,.topbar .nav-actions .account-cta .account-cta-label{display:block!important;width:100%!important;height:12px!important;margin:0!important;padding:0!important;text-align:center!important;white-space:nowrap!important;font-family:Vazirmatn,"IRANSansX","IRANSans",Tahoma,sans-serif!important;font-size:8px!important;font-weight:500!important;line-height:12px!important;letter-spacing:0!important;color:#fff!important;opacity:1!important}@media(max-width:760px){.topbar .nav-actions .menu-toggle{display:flex!important}.topbar .nav-actions .menu-toggle,.topbar .nav-actions .account-cta{width:38px!important;min-width:38px!important;flex-basis:38px!important;height:42px!important;min-height:42px!important}.topbar .nav-actions .header-control-label,.topbar .nav-actions .account-cta .account-cta-label{font-size:8px!important;line-height:12px!important}}@media(min-width:761px){.topbar .nav-actions .menu-toggle{display:none!important}}
+/* Ensure the Persian labels use the site's loaded Persian typeface */.topbar .nav-actions .header-control-label,.topbar .nav-actions .account-cta .account-cta-label{font-family:"Vazirmatn",Tahoma,sans-serif!important;font-size:9px!important;font-weight:600!important;line-height:12px!important;letter-spacing:0!important;text-rendering:optimizeLegibility!important;-webkit-font-smoothing:antialiased!important}
+.topbar .nav-actions .header-control-icon{font-size:18px!important;width:20px!important;height:20px!important;flex-basis:20px!important;line-height:20px!important}.topbar .nav-actions .header-control-label,.topbar .nav-actions .account-cta .account-cta-label{font-family:"Estedad","Vazirmatn",Tahoma,sans-serif!important}
+/* Fix mobile menu when a phone browser requests desktop mode (viewport up to 1000px) */
+@media (min-width:761px) and (max-width:1000px){
+  .topbar .nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:10px!important}
+  .topbar .navlinks{display:none!important;position:absolute!important;top:68px!important;left:12px!important;right:12px!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 90px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;transform:none!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:12px!important;border:1px solid var(--line)!important;border-radius:18px!important;background:#111318!important;box-shadow:0 20px 50px #0009!important;white-space:normal!important;z-index:1000!important}
+  .topbar .navlinks.open{display:flex!important}
+  .topbar .navlinks a{padding:11px 8px!important}
+  .topbar .nav-actions .menu-toggle{display:flex!important}
+}
+/* Desktop header balance: navigation centered, brand right, account left */@media(min-width:1001px){.topbar .nav{position:relative!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:20px!important}.topbar .brand{position:relative!important;z-index:2!important;flex:0 0 auto!important;margin-inline-start:0!important}.topbar .navlinks{position:absolute!important;left:50%!important;right:auto!important;top:50%!important;transform:translate(-50%,-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(10px,1.1vw,18px)!important;width:max-content!important;max-width:calc(100% - 360px)!important;white-space:nowrap!important;z-index:1!important}.topbar .nav-actions{position:relative!important;z-index:2!important;flex:0 0 auto!important;margin-inline-start:0!important;margin-inline-end:0!important}.topbar .nav-actions .menu-toggle{display:none!important}}
+
+/* Mobile navigation: dropdowns expand inside the menu */
+@media(max-width:760px){
+  .topbar .nav-dropdown{display:block;width:100%;min-width:0}
+  .topbar .nav-dropdown-toggle{
+    display:flex;width:100%;align-items:center;justify-content:space-between;
+    padding:11px 8px;text-align:right;border-radius:10px;
+  }
+  .topbar .nav-dropdown-toggle:hover,
+  .topbar .nav-dropdown-toggle[aria-expanded="true"]{
+    background:transparent;
+  }
+  .topbar .nav-dropdown-menu{
+    position:static;top:auto;right:auto;z-index:auto;
+    display:none;width:100%;min-width:0;margin:0 0 8px;padding:5px 8px 5px 0;
+    border:0;border-right:0;
+    border-radius:0;background:transparent;
+    box-shadow:none;backdrop-filter:none;
+  }
+  .topbar .nav-dropdown.open .nav-dropdown-menu{display:grid;gap:2px}
+  .topbar .nav-dropdown-menu a{
+    padding:9px 12px;white-space:normal;border-radius:8px;font-size:13px;
+  }
+  .topbar .nav-dropdown-menu a:hover{background:transparent}
+  .topbar .nav-dropdown-menu a:active,
+  .topbar .nav-dropdown-menu a:focus-visible{background:rgba(217,255,114,.09);color:var(--lime)}
+}
+</style>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -179,13 +260,97 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,a{-
             l.src=c,
             a.appendChild(l);
         }(window,document,"yektanet");
-        </script></head>
+        </script><link rel="stylesheet" href="/assets/css/search-engine.css?v=20261129-r9">
+</head>
 <body>
-<header class="topbar"><div class="wrap nav">
-<a class="brand" href="/" aria-label="علی شمس، صفحه اصلی"><img class="brand-logo" src="/assets/images/alishams-studio-logo.png" alt="لوگوی استودیو دیجیتال علی شمس"><span>علی شمس<small>ALISHAMS DIGITAL STUDIO</small></span></a>
-<nav class="navlinks" id="mainNav" aria-label="ناوبری اصلی"><a href="/">صفحه اصلی</a><a href="/portfolio.html">نمونه‌کارها</a><a class="active" href="/tools.html">آزمایشگاه ابزارها</a><a href="/blog.html">مجله</a><a href="/about.html">درباره من</a><a href="/contact-center.html">ارتباط</a></nav>
-<div class="nav-actions"><button class="share-btn" id="sharePage" type="button" aria-label="هم‌رسانی این صفحه"><i class="fa-solid fa-arrow-up-from-bracket"></i> هم‌رسانی</button><a class="nav-cta" href="/#services">شروع همکاری <i class="fa-solid fa-arrow-left"></i></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="باز کردن منو" aria-expanded="false"><i class="fa-solid fa-bars"></i></button></div>
-</div></header>
+<header class="topbar"><div class="wrap nav"><a class="brand" href="/" aria-label="علی شمس"><span class="brand-mark brand-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span class="brand-copy">علی شمس<small>Alishams DIGITAL STUDIO</small></span></a><nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
+<a href="/#services">خدمات</a>
+<div class="nav-dropdown">
+<button class="nav-dropdown-toggle" type="button" aria-expanded="false">وبلاگ و ابزار رایگان <span aria-hidden="true">⌄</span></button>
+<div class="nav-dropdown-menu">
+<a href="blog.html">وبلاگ و مقالات</a>
+<a href="tools.html">آزمایشگاه ابزارهای رایگان</a>
+<a href="color-studio.html">استودیو انتخاب رنگ وب‌سایت</a>
+<a href="persian-fonts.html">کتابخانه فونت‌های فارسی</a>
+<a href="site-builder.html">سایت‌ساز آنلاین</a>
+</div></div>
+<div class="nav-dropdown">
+<button class="nav-dropdown-toggle" type="button" aria-expanded="false">نمونه‌کارها <span aria-hidden="true">⌄</span></button>
+<div class="nav-dropdown-menu portfolio-nav-menu">
+<a href="portfolio.html">همه نمونه‌کارها</a>
+<a href="website-demos.html">گالری دموهای طراحی سایت</a>
+<a href="ad-image-portfolio.html">نمونه‌کارهای تصاویر تبلیغاتی</a>
+<a href="videos.html">نمونه‌کارهای ویدئویی</a>
+<a href="logo-portfolio.html">نمونه‌کارهای لوگو</a>
+<span class="nav-dropdown-heading">نمونه‌کارهای وب‌سایت</span>
+<a href="case-studies/iran-ma.html">ایران‌ما</a>
+<a href="case-studies/apex.html">اپکس، فشرده‌ساز ویدئو</a>
+<a href="case-studies/nova.html">نوا، آزمایشگاه تصویر</a>
+<a href="case-studies/abzarino.html">ابزارینو</a>
+<a href="case-studies/shirazeh.html">شیرازه</a>
+<span class="nav-dropdown-heading">نمونه‌کارهای اپلیکیشن اندروید</span>
+<a href="case-studies/homagram.html">هماگرام</a>
+<a href="case-studies/studio-ordering.html">اپلیکیشن سفارش‌گیری</a>
+<a href="case-studies/hardware-shenas.html">سخت‌افزار شناس</a>
+<a href="case-studies/baladi.html">بلدی؟ | بازی واژه‌سازی</a>
+</div></div>
+<a href="/#alishamsLeague">رقابت برای رتبه برتر</a>
+<div class="nav-dropdown"><button class="nav-dropdown-toggle" type="button" aria-expanded="false">درباره استودیو دیجیتال علی‌شمس <span aria-hidden="true">⌄</span></button><div class="nav-dropdown-menu"><a href="about.html">درباره من</a><a href="/#footer-enamad">اینماد</a><a href="/sitemap.xml">نقشه سایت</a></div></div>
+
+<div class="nav-dropdown">
+<button class="nav-dropdown-toggle" type="button" aria-expanded="false">همکاری <span aria-hidden="true">⌄</span></button>
+<div class="nav-dropdown-menu">
+<a href="/codm-cp.html">خرید CP کالاف</a>
+<a href="/avangaar.html">آوانگار</a>
+<a href="pricing.html">قیمت‌گذاری</a>
+<a href="terms.html">شرایط و قوانین سفارش</a>
+<a href="plus.html">عضویت پلاس+</a>
+<a href="/website-care.html">نگهداری و پشتیبانی سایت</a>
+<a href="/lucky-wheel.html">گردونه شانس</a>
+<a href="support.html">حمایت مالی</a>
+<a href="/game-coins.html">خرید سکه بازی بلدی؟</a>
+<a href="/baladi-guide.html">آموزش جامع بازی بلدی؟</a>
+<a href="packages.html">پکیج‌های فروشگاهی</a>
+<a href="/website-demos.html">گالری دموهای طراحی سایت</a>
+<a href="/demo-order.html">ثبت سفارش از روی دمو</a>
+<a href="domain-lab.html">آزمایشگاه دامنه</a>
+<a href="services/economic-website-package.html">پک اقتصادی طراحی سایت</a>
+<a href="services/economic-logo-motion-package.html">پک اقتصادی لوگو و موشن</a>
+<a href="/#reviews">رویکرد کاری</a>
+<a href="/#trust">شفافیت همکاری</a>
+</div></div>
+<div class="nav-dropdown">
+<button class="nav-dropdown-toggle" type="button" aria-expanded="false">پیگیری <span aria-hidden="true">⌄</span></button>
+<div class="nav-dropdown-menu">
+<a href="project-tracking.html">پیگیری پروژه</a>
+<a href="order-tracking.html">پیگیری سفارش</a>
+<a href="account.html">حساب کاربری</a>
+</div></div>
+<div class="nav-dropdown">
+<button class="nav-dropdown-toggle" type="button" aria-expanded="false">پرسش و گفت‌وگو <span aria-hidden="true">⌄</span></button>
+<div class="nav-dropdown-menu">
+<a href="/#faq">پرسش‌های متداول</a>
+<a href="/consultation-booking.html">رزرو مشاوره رایگان</a>
+<a href="/#conversation">گفت‌وگو</a>
+<a href="/community-chat.html">گفت‌وگوی عمومی</a>
+<a href="/feedback.html">ثبت بازخورد</a>
+<a href="https://www.instagram.com/alishams.studio/" target="_blank" rel="noopener noreferrer">اینستاگرام استودیو</a>
+<a href="https://t.me/theslyapex" target="_blank" rel="noopener noreferrer">تلگرام</a>
+</div></div>
+</nav><div class="nav-actions"><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button><a class="account-cta" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg><span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a><div class="home-search" id="homeSearch">
+<button class="home-search-toggle" id="homeSearchToggle" type="button" aria-label="باز کردن جست‌وجوی سایت" aria-expanded="false" aria-controls="homeSearchInput">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+<span class="home-search-label">جستجو</span>
+</button>
+<div class="home-search-panel">
+<div class="home-search-field">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+<input id="homeSearchInput" type="search" autocomplete="off" placeholder="تایپ کن..." aria-label="جست‌وجو در سایت">
+<button class="home-search-clear" id="homeSearchClear" type="button" aria-label="پاک کردن عبارت">×</button>
+</div>
+<div class="home-search-results" id="homeSearchResults" role="listbox" hidden><div class="home-search-hint">عبارت موردنظرت را وارد کن</div></div>
+</div>
+</div></div></div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy"><span class="eyebrow">ALISHAMS · DIGITAL TOOLKIT / 01</span><h1>کارهای روزمره،<br>با ابزارهای <span>هوشمند.</span></h1><p>یک جعبه‌ابزار دیجیتال برای محاسبه، تبدیل، ساخت و بهینه‌سازی. ابزارهای کاربردی و رایگان که سریع اجرا می‌شوند، ساده‌اند و برای استفاده از آن‌ها به نصب برنامه یا ساخت حساب کاربری نیاز نداری.</p>
@@ -607,15 +772,25 @@ $('#toolSearch').addEventListener('input',filterCards);
 let activeFilter='all';
 function filterCards(){let q=$('#toolSearch').value.trim().toLowerCase(),shown=0;$$('.tool-card').forEach(c=>{let ok=(activeFilter==='all'||c.dataset.category===activeFilter)&&(!q||(c.dataset.search+' '+c.innerText).toLowerCase().includes(q));c.style.display=ok?'block':'none';if(ok)shown++});$('#emptyState').style.display=shown?'none':'block'}
 $$('.filter').forEach(b=>b.addEventListener('click',()=>{$$('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;filterCards()}));
-$('#sharePage').addEventListener('click',async()=>{let data={title:document.title,text:'آزمایشگاه ابزارهای آنلاین علی شمس',url:location.href};if(navigator.share){try{await navigator.share(data)}catch(e){if(e.name!=='AbortError')copyText(location.href)}}else copyText(location.href)});
-$('#menuToggle').addEventListener('click',()=>{let n=$('#mainNav'),open=n.classList.toggle('open');$('#menuToggle').setAttribute('aria-expanded',String(open))});
-$('#mainNav').addEventListener('click',e=>{if(e.target.closest('a')){$('#mainNav').classList.remove('open');$('#menuToggle').setAttribute('aria-expanded','false')}});
+const menu=document.getElementById('menuToggle'), nav=document.getElementById('navlinks');
+menu.addEventListener('click',()=>{const opened=nav.classList.toggle('open');document.body.classList.toggle('home-mobile-nav-open',opened);menu.setAttribute('aria-expanded',String(opened));const icon=menu.querySelector('.header-control-icon');if(icon)icon.textContent=opened?'×':'☰';});
+nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');document.body.classList.remove('home-mobile-nav-open');menu.setAttribute('aria-expanded','false');const icon=menu.querySelector('.header-control-icon');if(icon)icon.textContent='☰'}));
+const navDropdowns=[...nav.querySelectorAll('.nav-dropdown')];
+navDropdowns.forEach(drop=>{const toggle=drop.querySelector('.nav-dropdown-toggle');toggle.addEventListener('click',e=>{e.stopPropagation();const open=!drop.classList.contains('open');if(window.matchMedia('(min-width:761px)').matches){navDropdowns.forEach(other=>{if(other!==drop){other.classList.remove('open');other.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded','false')}})}drop.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open));});});
+document.addEventListener('click',e=>{if(!e.target.closest('#navlinks'))navDropdowns.forEach(drop=>{drop.classList.remove('open');drop.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded','false')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')navDropdowns.forEach(drop=>{drop.classList.remove('open');drop.querySelector('.nav-dropdown-toggle').setAttribute('aria-expanded','false')})});
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
 document.addEventListener('copy',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 document.addEventListener('cut',e=>{if(!e.target.closest('input,textarea'))e.preventDefault()});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['c','x','u','s'].includes(e.key.toLowerCase())){if(!e.target.closest('input,textarea'))e.preventDefault()}});
 })();
+</script>
+<script defer src="/assets/js/search-engine.js?v=20261129-r2"></script>
+<script>
+async function customerHasSession(){try{const {createClient}=await import("https://esm.sh/@supabase/supabase-js@2");const sb=createClient("https://srfldjfrzmtnlabusssq.supabase.co","sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB");const {data}=await sb.auth.getSession();return !!data.session}catch(err){console.error("Customer session check failed",err);return false}}
+(async()=>{const accountLink=document.querySelector(".account-cta");const status=accountLink?.querySelector(".account-cta-status");const plusMark=accountLink?.querySelector(".account-plus-mark");if(!accountLink||!status)return;const signedIn=await customerHasSession();if(signedIn){accountLink.classList.add("is-authenticated");accountLink.href="/account.html";accountLink.setAttribute("aria-label","حساب کاربری؛ واردشده‌اید");accountLink.title="حساب کاربری — واردشده‌اید";status.hidden=false;try{const token=await customerSessionToken();const r=await fetch("https://srfldjfrzmtnlabusssq.supabase.co/functions/v1/plus-membership",{method:"POST",headers:{"Content-Type":"application/json","apikey":"sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB","Authorization":"Bearer "+token},body:JSON.stringify({action:"status"})});const d=await r.json();if(plusMark)plusMark.hidden=!(d?.membership?.is_active===true);}catch(e){console.warn("Plus header status unavailable",e)}}else{status.hidden=true;if(plusMark)plusMark.hidden=true;}})();
+
 </script>
 </body>
 </html>
