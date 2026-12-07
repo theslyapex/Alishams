@@ -19,9 +19,9 @@
       position:fixed;z-index:10040;right:max(15px,env(safe-area-inset-right));
       bottom:calc(84px + env(safe-area-inset-bottom));
       display:grid!important;place-items:center!important;
-      box-sizing:border-box!important;width:52px!important;height:52px!important;
-      min-width:52px!important;min-height:52px!important;max-width:52px!important;max-height:52px!important;
-      flex:0 0 52px!important;aspect-ratio:1/1!important;
+      box-sizing:border-box!important;width:48px!important;height:48px!important;
+      min-width:48px!important;min-height:48px!important;max-width:48px!important;max-height:48px!important;
+      flex:0 0 48px!important;aspect-ratio:1/1!important;
       margin:0!important;padding:0!important;border:1px solid #efffb2!important;border-radius:50%!important;
       font-size:0!important;line-height:0!important;
       color:#17200b;cursor:pointer;overflow:visible;isolation:isolate;
@@ -42,7 +42,7 @@
     .alishams-click-sound-control:hover{transform:translateY(-5px) scale(1.045);box-shadow:0 17px 42px #000a,0 0 0 9px #d9ff7220,0 0 38px #d9ff7260}
     .alishams-click-sound-control:active{transform:scale(.94)}
     .alishams-click-sound-control:focus-visible{outline:2px solid #d9ff72;outline-offset:5px}
-    .alishams-click-sound-control svg{position:relative;z-index:1;display:block;width:27px!important;height:27px!important;max-width:27px!important;max-height:27px!important;fill:none;stroke:#17200b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .alishams-click-sound-control svg{position:relative;z-index:1;display:block;width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;fill:none;stroke:#17200b;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
     .alishams-click-sound-control .sound-tooltip{
       position:absolute;right:64px;top:50%;transform:translate(4px,-50%);
       padding:6px 10px;border:1px solid #d9ff7233;border-radius:999px;
@@ -56,7 +56,7 @@
     @keyframes alishamsSoundHalo{0%{transform:scale(.94);opacity:.65}75%,100%{transform:scale(1.18);opacity:0}}
     @keyframes alishamsSoundShine{0%,72%,100%{left:-65%;opacity:0}78%{opacity:.8}90%{left:125%;opacity:0}}
     @media(max-width:480px){
-      .alishams-click-sound-control{right:max(15px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:52px;height:52px;min-width:52px;min-height:52px}
+      .alishams-click-sound-control{right:max(15px,env(safe-area-inset-right));bottom:calc(84px + env(safe-area-inset-bottom));width:48px;height:48px;min-width:48px;min-height:48px}
     }
     @media(prefers-reduced-motion:reduce){
       .alishams-click-sound-control,.alishams-click-sound-control:before,.alishams-click-sound-control:after,.alishams-click-sound-control .sound-tooltip{animation:none!important;transition:none!important}
