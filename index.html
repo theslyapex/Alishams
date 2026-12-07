@@ -5443,115 +5443,47 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
 </style>
 
 
-<style id="alishams-vpn-notification-style">
-#alishams-vpn-notification[hidden]{display:none!important}
-#alishams-vpn-notification{position:fixed;z-index:100500;top:68vh;left:50%;right:auto;width:min(282px,calc(100vw - 54px));box-sizing:border-box;direction:rtl;color:#f5f7f0;font-family:Estedad,Tahoma,sans-serif;border:1px solid rgba(217,255,114,.2);border-radius:22px 22px 22px 7px;background:linear-gradient(145deg,rgba(25,30,33,.985),rgba(13,16,22,.985) 64%,rgba(27,23,39,.985));box-shadow:0 16px 42px rgba(0,0,0,.42),0 4px 17px rgba(185,160,255,.1),inset 0 1px 0 rgba(255,255,255,.1);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);opacity:0;transform:translate3d(-50%,calc(-50% - 20px),0) scale(.96);pointer-events:none;transition:transform .42s cubic-bezier(.2,.85,.25,1),opacity .3s ease;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-#alishams-vpn-notification.is-visible{opacity:1;transform:translate3d(-50%,-50%,0) scale(1);pointer-events:auto}
-#alishams-vpn-notification:before{content:none!important}
-#alishams-vpn-notification:after{content:none!important}
-#alishams-vpn-notification .avn-head{position:relative;z-index:1;display:flex;align-items:center;gap:8px;padding:10px 12px 7px}
-#alishams-vpn-notification .avn-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border:0;border-radius:0;background:transparent;box-shadow:none}
-#alishams-vpn-notification .avn-icon img{display:block;width:28px;height:28px;object-fit:contain;filter:drop-shadow(0 0 7px rgba(217,255,114,.3))}
-#alishams-vpn-notification .avn-brand{min-width:0;flex:1;display:flex;flex-direction:column;gap:1px}
-#alishams-vpn-notification .avn-brand strong{font-size:10px;font-weight:850;color:#eff6d9;line-height:1.7}
-#alishams-vpn-notification .avn-brand small{font:700 7px/1.4 Manrope,Arial,sans-serif;letter-spacing:.55px;color:#929aa5;direction:ltr;text-align:right}
-#alishams-vpn-notification .avn-countdown{width:auto;height:auto;flex:0 0 auto;display:inline-flex;flex-direction:row;align-items:baseline;justify-content:center;gap:2px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#d9ff72;white-space:nowrap}
-#alishams-vpn-notification .avn-countdown strong{font:800 15px/1.2 Estedad,Tahoma,sans-serif;font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(217,255,114,.22)}
-#alishams-vpn-notification .avn-countdown small{font-size:7px;line-height:1.3;color:#aebc83}
-#alishams-vpn-notification .avn-body{position:relative;z-index:1;padding:0 12px 9px}
-#alishams-vpn-notification .avn-title{margin:0 0 3px;color:#d9ff72;font-size:11px;font-weight:850;line-height:1.8}
-#alishams-vpn-notification .avn-message{margin:0;color:#d0d4dc;font-size:9px;font-weight:400;line-height:1.85;text-align:justify}
-#alishams-vpn-notification .avn-foot{display:flex;align-items:center;gap:6px;margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.07);color:#9ca4af;font-size:7px;line-height:1.6}
-#alishams-vpn-notification .avn-dot{width:5px;height:5px;flex:0 0 5px;border-radius:50%;background:#d9ff72;box-shadow:0 0 8px rgba(217,255,114,.7)}
-#alishams-vpn-notification .avn-progress{position:absolute;z-index:3;top:0;left:18px;right:18px;height:2px;margin:0;overflow:hidden;border-radius:0 0 5px 5px;background:rgba(255,255,255,.07);direction:ltr}
-#alishams-vpn-notification .avn-progress span{display:block;width:100%;height:100%;transform-origin:left center;background:linear-gradient(90deg,#b6a0ff,#d9ff72);transition:width 1s linear}
-#alishams-vpn-notification.is-leaving-left{transform:translate3d(calc(-50% - 115%),-50%,0) rotate(-4deg)!important;opacity:0!important}
-#alishams-vpn-notification.is-leaving-right{transform:translate3d(calc(-50% + 115%),-50%,0) rotate(4deg)!important;opacity:0!important}
-@media(max-width:600px){#alishams-vpn-notification{top:68vh;width:min(282px,calc(100vw - 54px));border-radius:21px 21px 21px 7px}#alishams-vpn-notification .avn-head{padding:8px 10px 5px}#alishams-vpn-notification .avn-body{padding:0 10px 7px}#alishams-vpn-notification .avn-message{font-size:8px;line-height:1.75}}#alishams-vpn-notification .avn-head{padding:9px 11px 6px}#alishams-vpn-notification .avn-body{padding:0 11px 8px}#alishams-vpn-notification .avn-message{font-size:8.5px;line-height:1.8}}
-@media(prefers-reduced-motion:reduce){#alishams-vpn-notification{transition:none!important}#alishams-vpn-notification .avn-progress span{transition:none!important}}
-</style>
-<div id="alishams-vpn-notification" role="status" aria-live="polite" aria-label="اعلان امنیت اتصال" hidden>
- <div class="avn-head"><span class="avn-icon"><img src="https://img.icons8.com/ios-filled/50/d9ff72/appointment-reminders.png" alt="" loading="eager" decoding="async"></span><span class="avn-brand"><strong>اعلان امنیت اتصال</strong><small>ALISHAMS DIGITAL STUDIO</small></span><span class="avn-countdown" aria-label="زمان باقی‌مانده"><strong id="avn-seconds">۱۴</strong><small>ثانیه</small></span></div>
- <div class="avn-body"><p class="avn-title">کاربر گرامی، سلام</p><p class="avn-message">سامانه هوشمند Alishams Ai با بررسی نشانه‌های اتصال اینترنت شما، احتمال استفاده از VPN یا ابزار تغییر IP را تشخیص داده است. برای انجام مطمئن پرداخت‌های آنلاین و مشاهده صحیح نمادهای اعتماد و اعتبار، از جمله اینماد و زیبال، پیشنهاد می‌کنیم VPN را خاموش کنید و سپس صفحه را دوباره بارگذاری کنید.</p><div class="avn-foot"><span class="avn-dot" aria-hidden="true"></span><span>با سپاس، تیم Alishams Digital Studio</span></div></div>
- <div class="avn-progress" aria-hidden="true"><span id="avn-progress-fill"></span></div>
-</div>
 <script id="footer-vpn-detection">
 (() => {
-  const notice = document.getElementById('alishams-vpn-notification');
-  if (!notice) return;
   const endpoint = 'https://srfldjfrzmtnlabusssq.supabase.co/functions/v1/vpn-status';
   const publicKey = 'sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB';
-  const duration = 14;
-  let lastCheck = 0, checking = false, pointerStart = null, dismissed = false;
-  let countdownTimer = null, hideTimer = null, shown = false;
-  const secondsNode = notice.querySelector('#avn-seconds');
-  const progressNode = notice.querySelector('#avn-progress-fill');
-  try { dismissed = sessionStorage.getItem('alishamsVpnNoticeDismissed') === '1'; } catch {}
-  const hideNotice = () => { notice.hidden = true; notice.classList.remove('is-visible'); };
-  const dismissNotice = (direction = 'right') => {
-    if (dismissed) return;
-    dismissed = true;
-    try { sessionStorage.setItem('alishamsVpnNoticeDismissed','1'); } catch {}
-    window.clearInterval(countdownTimer);
-    window.clearTimeout(hideTimer);
-    notice.classList.add(direction === 'left' ? 'is-leaving-left' : 'is-leaving-right');
-    notice.classList.remove('is-visible');
-    window.setTimeout(() => { notice.hidden = true; }, 420);
+  let lastCheck = 0, checking = false;
+  const updateAiVpnNotice = isVpn => {
+    const notice = document.querySelector('#alishams-ai-launcher .aai-vpn-notice');
+    if (notice) notice.hidden = isVpn;
   };
-  const showNotice = () => {
-    if (dismissed || shown) return;
-    shown = true;
-    const vpnChatMessage = 'کاربر گرامی، سلام. سامانه هوشمند Alishams AI با بررسی نشانه‌های اتصال اینترنت شما، احتمال استفاده از VPN یا ابزار تغییر IP را تشخیص داده است. برای انجام مطمئن پرداخت‌های آنلاین و مشاهده صحیح نمادهای اعتماد و اعتبار، از جمله اینماد و زیبال، پیشنهاد می‌کنیم VPN را خاموش کنید و سپس صفحه را دوباره بارگذاری کنید. با سپاس، تیم Alishams Digital Studio.';
-    if (typeof window.alishamsAiPushNotice === 'function') window.alishamsAiPushNotice(vpnChatMessage,'vpn-detected');
-    let remaining = duration;
-    secondsNode.textContent = remaining.toLocaleString('fa-IR');
-    progressNode.style.width = '100%';
-    notice.hidden = false;
-    requestAnimationFrame(() => notice.classList.add('is-visible'));
-    countdownTimer = window.setInterval(() => {
-      remaining -= 1;
-      secondsNode.textContent = Math.max(remaining,0).toLocaleString('fa-IR');
-      progressNode.style.width = (Math.max(remaining,0) / duration * 100) + '%';
-      if (remaining <= 0) dismissNotice('right');
-    },1000);
-    hideTimer = window.setTimeout(() => dismissNotice('right'),duration * 1000 + 100);
-  };
-  notice.addEventListener('pointerdown', event => {
-    if (event.target.closest('button')) return;
-    pointerStart = {x:event.clientX,y:event.clientY,id:event.pointerId};
-  });
-  notice.addEventListener('pointerup', event => {
-    if (!pointerStart || pointerStart.id !== event.pointerId) return;
-    const dx = event.clientX - pointerStart.x, dy = event.clientY - pointerStart.y;
-    pointerStart = null;
-    if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.25) dismissNotice(dx < 0 ? 'left' : 'right');
-  });
-  notice.addEventListener('pointercancel',() => { pointerStart = null; });
   async function checkVpn(force = false) {
     const now = Date.now();
     if (checking || (!force && now - lastCheck < 180000)) return;
-    checking = true; lastCheck = now;
+    checking = true;
+    lastCheck = now;
     try {
-      const response = await fetch(endpoint,{method:'GET',headers:{apikey:publicKey},cache:'no-store',credentials:'omit'});
+      const response = await fetch(endpoint, {
+        method: 'GET',
+        headers: { apikey: publicKey },
+        cache: 'no-store',
+        credentials: 'omit'
+      });
       if (!response.ok) throw new Error('VPN lookup unavailable');
       const result = await response.json();
       if (result?.ok === true && typeof result.is_vpn === 'boolean') {
-        result.is_vpn ? showNotice() : hideNotice();
-        const aiVpnNotice = document.querySelector('#alishams-ai-launcher .aai-vpn-notice');
-        if (aiVpnNotice) aiVpnNotice.hidden = result.is_vpn;
+        updateAiVpnNotice(result.is_vpn);
       } else {
-        hideNotice();
-        const aiVpnNotice = document.querySelector('#alishams-ai-launcher .aai-vpn-notice');
-        if (aiVpnNotice) aiVpnNotice.hidden = true;
+        updateAiVpnNotice(true);
       }
-    } catch { hideNotice(); }
-    finally { checking = false; }
+    } catch {
+      updateAiVpnNotice(true);
+    } finally {
+      checking = false;
+    }
   }
-  hideNotice();
-  if (!dismissed) checkVpn(true);
-  window.setInterval(() => { if (document.visibilityState === 'visible') checkVpn(); },180000);
-  document.addEventListener('visibilitychange',() => {
-    if (document.visibilityState === 'visible' && Date.now()-lastCheck >= 180000) checkVpn(true);
+  updateAiVpnNotice(true);
+  checkVpn(true);
+  window.setInterval(() => {
+    if (document.visibilityState === 'visible') checkVpn();
+  }, 180000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && Date.now() - lastCheck >= 180000) checkVpn(true);
   });
 })();
 </script>
