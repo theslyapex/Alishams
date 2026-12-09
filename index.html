@@ -1827,47 +1827,52 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
  }
 }
 </style><style id="home-packages-horizontal-rail">
-/* Homepage website packages: horizontal swipe rail, matching services carousel */
+/* Horizontal package carousel: same swipe interaction as the services rail */
 #website-packages .home-packages-grid{
  display:flex!important;
- flex-flow:row nowrap!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
  direction:rtl!important;
+ align-items:stretch!important;
+ justify-content:flex-start!important;
  gap:15px!important;
  width:100%!important;
  max-width:100%!important;
+ margin:0!important;
+ padding:6px 2px 20px!important;
  overflow-x:auto!important;
  overflow-y:hidden!important;
- padding:4px 2px 18px!important;
- margin:0!important;
+ -webkit-overflow-scrolling:touch!important;
+ overscroll-behavior-x:contain!important;
+ touch-action:pan-x pan-y!important;
  scroll-snap-type:x mandatory!important;
  scroll-padding-inline:2px!important;
- overscroll-behavior-inline:contain!important;
- -webkit-overflow-scrolling:touch!important;
  scrollbar-width:none!important;
  cursor:grab!important;
 }
+#website-packages .home-packages-grid:active{cursor:grabbing!important}
 #website-packages .home-packages-grid::-webkit-scrollbar{display:none!important}
 #website-packages .home-package-card{
- flex:0 0 calc((100% - 30px)/3)!important;
- width:calc((100% - 30px)/3)!important;
+ flex:0 0 clamp(300px,32vw,390px)!important;
+ width:auto!important;
  min-width:0!important;
  max-width:none!important;
+ min-height:225px!important;
  scroll-snap-align:start!important;
  scroll-snap-stop:always!important;
 }
 @media(max-width:760px){
- #website-packages .home-packages-grid{
-  gap:13px!important;
-  padding:4px 2px 16px!important;
- }
+ #website-packages .home-packages-grid{gap:12px!important;padding:6px 2px 18px!important}
  #website-packages .home-package-card{
-  flex:0 0 min(84%,460px)!important;
-  width:min(84%,460px)!important;
-  min-height:190px!important;
+  flex:0 0 min(86vw,390px)!important;
+  width:auto!important;
+  min-height:210px!important;
+  padding:20px!important;
  }
 }
 @media(prefers-reduced-motion:reduce){
  #website-packages .home-packages-grid{scroll-behavior:auto!important}
+ #website-packages .home-package-card{transition:none!important}
 }
 </style></head>
 <body>
