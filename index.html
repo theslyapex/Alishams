@@ -1788,6 +1788,44 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   font-size:10px!important;
  }
 }
+</style><style id="services-cta-grid-final-fix">
+/* Final service-card grid correction: reserve two equal CTA columns */
+#services .services-grid>.service{
+ grid-template-columns:48px minmax(0,1fr) minmax(0,1fr)!important;
+ grid-template-rows:48px minmax(0,1fr) 42px!important;
+}
+#services .services-grid>.service .service-icon{
+ grid-column:1!important;grid-row:1/4!important;
+}
+#services .services-grid>.service h3{
+ grid-column:2!important;grid-row:1!important;
+}
+#services .services-grid>.service .service-status{
+ grid-column:3!important;grid-row:1!important;
+}
+#services .services-grid>.service p{
+ grid-column:2/4!important;grid-row:2!important;
+}
+#services .services-grid>.service .service-detail-link:not(.consultation-booking-cta){
+ grid-column:2!important;grid-row:3!important;
+ width:100%!important;min-width:0!important;
+}
+#services .services-grid>.service>button{
+ grid-column:3!important;grid-row:3!important;
+ display:flex!important;width:100%!important;min-width:0!important;
+ justify-self:stretch!important;align-self:stretch!important;
+}
+@media(max-width:760px){
+ #services .services-grid>.service{
+  grid-template-columns:44px minmax(0,1fr) minmax(0,1fr)!important;
+  grid-template-rows:44px minmax(0,1fr) 40px!important;
+ }
+ #services .services-grid>.service .service-detail-link:not(.consultation-booking-cta),
+ #services .services-grid>.service>button{
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  width:100%!important;min-width:0!important;
+ }
+}
 </style></head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="علی شمس"><span class="brand-mark brand-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span class="brand-copy">علی شمس<small>Alishams DIGITAL STUDIO</small></span></a><nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
