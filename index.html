@@ -1739,6 +1739,55 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
   height:40px!important;min-height:40px!important;max-height:40px!important;
  }
 }
+</style><style id="services-android-persian-text-fix">
+/* Android RTL text-rendering fix for service descriptions */
+#services .services-grid>.service{
+ grid-template-columns:48px minmax(0,1fr) 44px!important;
+ grid-template-rows:48px minmax(0,1fr) 42px!important;
+ align-content:stretch!important;
+}
+#services .services-grid>.service h3{
+ grid-column:2!important;grid-row:1!important;
+ min-width:0!important;max-height:3.1em!important;
+ overflow:hidden!important;
+}
+#services .services-grid>.service .service-status{
+ grid-column:3!important;grid-row:1!important;
+}
+#services .services-grid>.service p{
+ grid-column:2/4!important;grid-row:2!important;
+ position:relative!important;
+ display:block!important;
+ width:100%!important;min-width:0!important;
+ height:auto!important;min-height:0!important;
+ max-height:3.35em!important;
+ margin:0!important;padding:0!important;
+ overflow:hidden!important;
+ white-space:normal!important;
+ overflow-wrap:break-word!important;
+ word-break:normal!important;
+ line-height:1.65!important;
+ text-overflow:ellipsis!important;
+ -webkit-line-clamp:unset!important;
+ -webkit-box-orient:initial!important;
+ text-shadow:none!important;
+ transform:none!important;
+}
+#services .services-grid>.service .service-detail-link,
+#services .services-grid>.service>button{
+ grid-row:3!important;
+}
+@media(max-width:760px){
+ #services .services-grid>.service{
+  grid-template-columns:44px minmax(0,1fr) 40px!important;
+  grid-template-rows:44px minmax(0,1fr) 40px!important;
+ }
+ #services .services-grid>.service p{
+  max-height:3.3em!important;
+  line-height:1.65!important;
+  font-size:10px!important;
+ }
+}
 </style></head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="علی شمس"><span class="brand-mark brand-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span class="brand-copy">علی شمس<small>Alishams DIGITAL STUDIO</small></span></a><nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
