@@ -1501,92 +1501,118 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#alishams-ai-launcher{transition:none!important}}
 </style>
 <style id="services-horizontal-carousel">
-/* Bazaar-inspired horizontal services carousel */
+/* Single-row, Bazaar-style horizontal services rail */
+#services .services-carousel-hint{
+ display:flex;align-items:center;gap:8px;margin:2px 0 12px;
+ color:var(--muted);font-size:11px
+}
+#services .services-carousel-hint:before{
+ content:"";width:22px;height:1px;background:var(--lime);opacity:.8
+}
+#services .services-carousel-hint span{color:var(--lime);font-size:15px}
 #services .services-grid{
- display:grid!important;
- grid-auto-flow:column!important;
- grid-template-rows:repeat(3,minmax(126px,auto))!important;
- grid-auto-columns:minmax(340px,38%)!important;
- gap:12px!important;
+ display:flex!important;
+ flex-flow:row nowrap!important;
+ align-items:stretch!important;
+ gap:14px!important;
+ width:100%!important;
+ max-width:100%!important;
  overflow-x:auto!important;
  overflow-y:hidden!important;
  padding:8px 2px 18px!important;
- margin-inline:-2px;
- direction:rtl;
+ margin:0!important;
+ direction:rtl!important;
  scroll-snap-type:x mandatory;
  scroll-padding-inline:2px;
- overscroll-behavior-inline:contain;
+ overscroll-behavior-x:contain;
  scrollbar-width:none;
  -webkit-overflow-scrolling:touch;
 }
 #services .services-grid::-webkit-scrollbar{display:none}
-#services .service{
+#services .services-grid>.service{
+ position:relative!important;
  display:grid!important;
+ flex:0 0 320px!important;
  grid-template-columns:52px minmax(0,1fr) auto!important;
- grid-template-rows:auto auto auto!important;
+ grid-template-rows:auto 1fr auto!important;
  align-items:center!important;
- column-gap:12px!important;
- row-gap:3px!important;
- min-width:0!important;
- min-height:126px!important;
- padding:13px 14px!important;
- border-radius:17px!important;
+ align-content:stretch!important;
+ gap:8px 12px!important;
+ width:320px!important;
+ min-width:320px!important;
+ max-width:320px!important;
+ height:176px!important;
+ min-height:176px!important;
+ max-height:176px!important;
+ box-sizing:border-box!important;
+ padding:16px!important;
+ margin:0!important;
+ border-radius:18px!important;
+ overflow:hidden!important;
  scroll-snap-align:start;
+ transform:none!important;
 }
-#services .service:after{width:90px;height:90px;right:-42px;bottom:-48px;opacity:.55}
-#services .service .num{display:none!important}
-#services .service .service-icon{
+#services .services-grid>.service:after{
+ width:86px!important;height:86px!important;
+ right:-38px!important;bottom:-45px!important;
+ pointer-events:none;opacity:.45
+}
+#services .services-grid>.service .num{display:none!important}
+#services .services-grid>.service .service-icon{
  grid-column:1!important;grid-row:1/4!important;
+ align-self:center!important;justify-self:center!important;
  width:48px!important;height:48px!important;
- border-radius:14px!important;
+ margin:0!important;border-radius:14px!important
 }
-#services .service .service-icon .service-motion-icon{width:34px;height:34px}
-#services .service .service-status{
+#services .services-grid>.service .service-icon .service-motion-icon{
+ width:34px!important;height:34px!important
+}
+#services .services-grid>.service .service-status{
  grid-column:3!important;grid-row:1!important;
  align-self:center!important;justify-self:end!important;
- margin:0!important;font-size:9px!important;
+ margin:0!important;padding:4px 8px!important;
+ font-size:9px!important;white-space:nowrap
 }
-#services .service h3{
+#services .services-grid>.service h3{
  grid-column:2!important;grid-row:1!important;
- align-self:center!important;margin:0!important;
- font-size:14px!important;line-height:1.6!important;
+ align-self:center!important;min-width:0!important;
+ margin:0!important;font-size:14px!important;
+ line-height:1.55!important
 }
-#services .service p{
+#services .services-grid>.service p{
  grid-column:2/4!important;grid-row:2!important;
- margin:2px 0 3px!important;font-size:10px!important;
- line-height:1.7!important;display:-webkit-box!important;
- -webkit-box-orient:vertical;-webkit-line-clamp:2;
- overflow:hidden!important;min-height:0!important;
+ align-self:center!important;min-width:0!important;
+ margin:0!important;font-size:10px!important;
+ line-height:1.8!important;min-height:0!important;
+ display:-webkit-box!important;-webkit-box-orient:vertical;
+ -webkit-line-clamp:2;overflow:hidden!important
 }
-#services .service .service-detail-link{
+#services .services-grid>.service .service-detail-link{
  grid-column:2!important;grid-row:3!important;
- justify-self:start!important;padding:2px 0 0!important;
- font-size:10px!important;
+ justify-self:start!important;align-self:end!important;
+ margin:0!important;padding:0!important;
+ font-size:10px!important;white-space:nowrap
 }
-#services .service>button{
+#services .services-grid>.service>button{
  grid-column:3!important;grid-row:3!important;
- justify-self:end!important;padding:4px 0 0!important;
- font-size:10px!important;white-space:nowrap;
+ justify-self:end!important;align-self:end!important;
+ min-width:0!important;margin:0!important;
+ padding:5px 8px!important;font-size:10px!important;
+ white-space:nowrap
 }
-#services .service .consultation-booking-cta{display:none!important}
-#services .services-carousel-hint{
- display:flex;align-items:center;justify-content:flex-start;gap:8px;
- margin:2px 0 12px;color:var(--muted);font-size:11px;
-}
-#services .services-carousel-hint:before{
- content:"";width:24px;height:1px;background:var(--lime);opacity:.8
-}
-#services .services-carousel-hint span{color:var(--lime);font-size:15px}
-@media(max-width:700px){
- #services .services-grid{
-  grid-auto-columns:minmax(100%,100%)!important;
-  grid-template-rows:repeat(3,minmax(116px,auto))!important;
-  gap:10px!important;padding-bottom:14px!important;
+#services .services-grid>.service .consultation-booking-cta{display:none!important}
+@media(max-width:760px){
+ #services .services-grid{gap:12px!important}
+ #services .services-grid>.service{
+  flex-basis: min(84vw,340px)!important;
+  width:min(84vw,340px)!important;
+  min-width:min(84vw,340px)!important;
+  max-width:min(84vw,340px)!important;
+  height:164px!important;min-height:164px!important;max-height:164px!important;
+  padding:13px!important;gap:7px 10px!important
  }
- #services .service{min-height:116px!important;padding:11px 12px!important;column-gap:10px!important}
- #services .service .service-icon{width:44px!important;height:44px!important}
- #services .service h3{font-size:13px!important}
- #services .service p{font-size:10px!important;-webkit-line-clamp:2}
+ #services .services-grid>.service h3{font-size:13px!important}
+ #services .services-grid>.service p{font-size:10px!important}
 }
 @media(prefers-reduced-motion:no-preference){
  #services .services-grid{scroll-behavior:smooth}
