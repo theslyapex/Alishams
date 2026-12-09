@@ -5808,7 +5808,7 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
 #all-portfolio-promo .home-portfolio-open{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:9px;color:var(--lime);font-size:10px;font-weight:800}
 #all-portfolio-promo .home-portfolio-open b{font:700 17px Manrope}
 #all-portfolio-promo .home-portfolio-card--all{justify-content:center;align-items:flex-start;gap:13px;padding:22px;border-color:#d9ff7266;background:radial-gradient(circle at 85% 15%,#d9ff7225,transparent 45%),linear-gradient(145deg,#1d2419,#101319 75%);text-align:right}
-#all-portfolio-promo .home-portfolio-card--all .home-portfolio-all-icon{display:grid;place-items:center;width:47px;height:47px;border:1px solid #d9ff7270;border-radius:15px;background:#d9ff7215;color:var(--lime);font:700 24px Manrope}
+#all-portfolio-promo .home-portfolio-card--all .home-portfolio-all-icon{position:relative;display:grid;place-items:center;width:66px;height:66px;border:1px solid #d9ff7280;border-radius:20px;background:radial-gradient(circle at 30% 20%,#eaffad35,transparent 58%),linear-gradient(145deg,#d9ff7224,#d9ff7208);color:var(--lime);box-shadow:0 0 0 5px #d9ff7209,0 10px 28px #d9ff7218,inset 0 1px 0 #ffffff20;overflow:hidden}#all-portfolio-promo .home-portfolio-card--all .home-portfolio-all-icon:after{content:"";position:absolute;inset:5px;border:1px solid #d9ff7224;border-radius:15px;pointer-events:none}#all-portfolio-promo .home-portfolio-card--all .home-portfolio-all-icon svg{width:39px;height:39px;display:block;filter:drop-shadow(0 0 7px #d9ff7240)}
 #all-portfolio-promo .home-portfolio-card--all strong{font-size:19px;line-height:1.6}
 #all-portfolio-promo .home-portfolio-card--all p{margin:0;color:#b1b8c2;font-size:11px;line-height:2}
 #all-portfolio-promo .home-portfolio-card--all .home-portfolio-open{width:100%;font-size:11px}
@@ -5877,7 +5877,7 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
    rail.replaceChildren();
    items.forEach(function(item){rail.appendChild(makeCard(item))});
    var all=document.createElement('a');all.className='home-portfolio-card home-portfolio-card--all';all.href='/portfolio.html';all.setAttribute('aria-label','مشاهده همه نمونه‌کارها');
-   var icon=document.createElement('span');icon.className='home-portfolio-all-icon';icon.textContent='↗';
+   var icon=document.createElement('span');icon.className='home-portfolio-all-icon';icon.setAttribute('aria-hidden','true');icon.innerHTML='<svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="13" width="34" height="27" rx="5" stroke="currentColor" stroke-width="2.2"/><path d="M17 13V9.5A3.5 3.5 0 0 1 20.5 6h7A3.5 3.5 0 0 1 31 9.5V13M7.5 22h33M20 22v4h8v-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m35.5 5 .9 2.6L39 8.5l-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6Z" fill="currentColor"/><path d="M14 31h8m-8 4h13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
    var title=document.createElement('strong');title.textContent='همه نمونه‌کارها';
    var desc=document.createElement('p');desc.textContent='برای دیدن تمام پروژه‌ها، دسته‌بندی‌ها و جزئیات هر اثر وارد گالری کامل شو.';
    var action=document.createElement('span');action.className='home-portfolio-open';action.textContent='ورود به گالری کامل';var arrow=document.createElement('b');arrow.textContent='↗';action.appendChild(arrow);
