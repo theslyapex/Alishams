@@ -462,6 +462,10 @@
   <url>
     <loc>https://alishams.ir/ad-image-portfolio.html</loc>
     <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1797025609747-22938e88-1b94-4809-9777-f24f51256ca9.webp</image:loc>
+      <image:title>بازی بلدی؟</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1796671088666-c311496c-c02b-4c3e-8c2b-a4cd606baccd.jpg</image:loc>
       <image:title>شبکه اجتماعی هماگرام</image:title>
     </image:image>
