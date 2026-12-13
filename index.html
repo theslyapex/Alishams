@@ -2228,6 +2228,42 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
  @media(max-width:600px){.game-topups{padding:48px 0 54px}.game-topups-heading{margin-bottom:23px;padding:0 4px}.game-topups-heading h2{font-size:clamp(25px,7vw,32px);line-height:1.6}.game-topups-heading p{font-size:11px}.game-topups-list{gap:10px}.game-topup-link{min-height:240px;padding:16px 9px 14px;border-radius:20px;gap:7px}.game-topup-art{width:clamp(95px,29vw,128px)}.game-topup-title{font-size:12px;line-height:1.8}.game-topup-desc{font-size:9px;line-height:1.8}.game-topup-action{min-height:37px;padding:7px 10px;font-size:9px;gap:5px}.game-topups-benefits{gap:9px 14px;margin-top:16px;padding:13px 9px;border-radius:15px}.game-topups-benefits span{font-size:9px;gap:5px}.game-topups-benefits i{width:20px;height:20px;font-size:11px}}
  @media(max-width:360px){.game-topup-link{padding-inline:6px;min-height:225px}.game-topup-art{width:91px}.game-topup-title{font-size:11px}.game-topup-action{font-size:8px;padding-inline:8px}.game-topups-benefits{gap:8px}.game-topups-benefits span{font-size:8px}}
  @media(prefers-reduced-motion:reduce){.game-topup-link,.game-topup-link:after,.game-topup-art img,.game-topup-action{transition:none!important}}
+
+ /* Compact homepage coin/diamond purchase tiles */
+ .game-topups{padding:clamp(30px,4vw,48px) 0}
+ .game-topups-heading{margin-bottom:20px}
+ .game-topups-heading h2{font-size:clamp(23px,3vw,34px);margin:8px 0 5px}
+ .game-topups-heading p{font-size:11px;line-height:1.8}
+ .game-topups-list{max-width:680px;gap:12px}
+ .game-topup-link{min-height:0;height:174px;padding:13px 14px 12px;gap:5px;border-radius:20px}
+ .game-topup-art{width:64px;margin:0 0 1px}
+ .game-topup-title{font-size:14px;line-height:1.55}
+ .game-topup-desc{font-size:10px;line-height:1.6}
+ .game-topup-action{min-height:32px;margin-top:3px;padding:5px 13px;font-size:10px;gap:6px}
+ .game-topup-action b{font-size:14px}
+ .game-topups-benefits{margin-top:14px;padding:10px 14px;gap:8px 20px}
+ @media(max-width:600px){
+  .game-topups{padding:28px 0 34px}
+  .game-topups-heading{margin-bottom:15px}
+  .game-topups-heading h2{font-size:clamp(21px,5.8vw,27px)}
+  .game-topups-heading p{font-size:10px}
+  .game-topups-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .game-topup-link{height:150px;min-height:0;padding:10px 7px 9px;gap:4px;border-radius:16px}
+  .game-topup-art{width:52px}
+  .game-topup-title{font-size:11px;line-height:1.55}
+  .game-topup-desc{font-size:8px;line-height:1.55}
+  .game-topup-action{min-height:28px;margin-top:2px;padding:4px 7px;font-size:8px;gap:4px}
+  .game-topup-action b{font-size:12px}
+  .game-topups-benefits{margin-top:12px;padding:9px 7px;gap:7px 10px}
+  .game-topups-benefits span{font-size:8px}
+ }
+ @media(max-width:360px){
+  .game-topup-link{height:142px;padding-inline:5px}
+  .game-topup-art{width:46px}
+  .game-topup-title{font-size:10px}
+  .game-topup-action{font-size:7px;padding-inline:5px}
+ }
+
  </style>
  <div class="wrap">
   <div class="game-topups-heading reveal">
