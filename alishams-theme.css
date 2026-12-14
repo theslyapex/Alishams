@@ -26,3 +26,15 @@ html[data-alishams-theme="light"] .alishams-theme-setting-switch:before{backgrou
 html[data-alishams-theme="light"] .alishams-theme-setting-switch[aria-checked="true"]{border-color:#1976a577;background:linear-gradient(135deg,#17658f,#3198c7)}
 @media(min-width:761px){.alishams-theme-setting{display:none!important}}
 @media(prefers-reduced-motion:reduce){.alishams-theme-setting-switch,.alishams-theme-setting-switch:before{transition:none!important}}
+
+/* Icon contrast and the shared sound control in light mode. */
+html[data-alishams-theme="light"] .account-cta svg{color:#17212b!important;stroke:currentColor!important}
+html[data-alishams-theme="light"] .alishams-sound-setting{border-color:#1976a52b!important;background:linear-gradient(115deg,#1976a50c,#1976a505),#fff!important;box-shadow:0 8px 24px #18344b0c!important}
+html[data-alishams-theme="light"] .alishams-sound-setting-title{color:#17212b!important}
+html[data-alishams-theme="light"] .alishams-sound-setting-state{color:#627386!important}
+html[data-alishams-theme="light"] .alishams-sound-setting-icon{color:#1976a5!important;border-color:#1976a54a!important;background:linear-gradient(145deg,#1976a51c,#1976a508)!important;box-shadow:none!important}
+html[data-alishams-theme="light"] .alishams-sound-setting-icon img{filter:brightness(0) saturate(100%) invert(34%) sepia(45%) saturate(1144%) hue-rotate(157deg) brightness(91%) contrast(92%)!important}
+html[data-alishams-theme="light"] .alishams-sound-setting-switch[aria-checked="true"]{border-color:#1976a577!important;background:linear-gradient(135deg,#17658f,#3198c7)!important;box-shadow:0 0 0 3px #1976a514,0 0 18px #1976a522,inset 0 1px #ffffff77!important}
+html[data-alishams-theme="light"] .alishams-sound-setting-switch[aria-checked="true"]:before{background:#fff!important}
+html[data-alishams-theme="light"] .alishams-sound-setting-switch:focus-visible{outline-color:#238bb8!important}
+html[data-alishams-theme="light"] .account-cta .account-cta-status{color:#1976a5!important;-webkit-text-fill-color:#1976a5!important}
