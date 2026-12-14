@@ -1,0 +1,28 @@
+/* Alishams global light theme. The dark theme remains the default. */
+html[data-alishams-theme="light"]{color-scheme:light}
+html[data-alishams-theme="light"] body{background:#f4f7fb!important;color:#17212b!important}
+html[data-alishams-theme="light"] ::selection{background:#b9ddf4;color:#102b40}
+html[data-alishams-theme="light"] a{color:inherit}
+html[data-alishams-theme="light"] input,html[data-alishams-theme="light"] textarea,html[data-alishams-theme="light"] select{color-scheme:light}
+html[data-alishams-theme="light"] .alishams-theme-setting{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:8px 0 2px;padding:12px 14px;border:1px solid #1976a52b;border-radius:16px;background:linear-gradient(115deg,#1976a510,#1976a506),#fff;box-shadow:0 8px 24px #18344b0c;direction:rtl;box-sizing:border-box}
+.alishams-theme-setting{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin:8px 0 2px;padding:12px 14px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:linear-gradient(115deg,rgba(255,255,255,.06),rgba(255,255,255,.025)),rgba(18,20,25,.94);box-shadow:0 10px 28px rgba(0,0,0,.18);direction:rtl;box-sizing:border-box}
+.alishams-theme-setting-info{display:flex;align-items:center;gap:11px;min-width:0}
+.alishams-theme-setting-icon{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border:1px solid #1976a54a;border-radius:12px;background:linear-gradient(145deg,#1976a526,#1976a50a);color:#1976a5}
+.alishams-theme-setting-icon svg{width:21px;height:21px}
+.alishams-theme-setting-copy{display:grid;gap:1px;min-width:0}
+.alishams-theme-setting-title{color:#f2f3ed;font:750 12px/1.8 Estedad,Tahoma,sans-serif}
+.alishams-theme-setting-state{color:#a7abb2;font:500 10px/1.7 Estedad,Tahoma,sans-serif}
+.alishams-theme-setting-switch{position:relative;display:inline-flex;align-items:center;justify-content:flex-start;width:54px;height:30px;flex:0 0 54px;padding:3px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:linear-gradient(135deg,#30333a,#202229);cursor:pointer;box-shadow:inset 0 2px 5px rgba(0,0,0,.3);transition:background .22s,border-color .22s,box-shadow .22s;-webkit-tap-highlight-color:transparent}
+.alishams-theme-setting-switch:before{content:"";width:22px;height:22px;border-radius:50%;background:#a4a8a0;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:transform .22s cubic-bezier(.2,.8,.2,1),background .22s,box-shadow .22s}
+.alishams-theme-setting-switch[aria-checked="true"]{border-color:#1976a577;background:linear-gradient(135deg,#17658f,#3198c7);box-shadow:0 0 0 3px #1976a514,0 0 18px #1976a522,inset 0 1px #ffffff77}
+.alishams-theme-setting-switch[aria-checked="true"]:before{transform:translateX(-24px);background:#fff;box-shadow:0 2px 8px #0e385344}
+.alishams-theme-setting-switch:focus-visible{outline:2px solid #238bb8;outline-offset:4px}
+.alishams-theme-setting-switch:active:before{width:25px}
+html[data-alishams-theme="light"] .alishams-theme-setting{border-color:#1976a52b;background:linear-gradient(115deg,#1976a510,#1976a506),#fff;box-shadow:0 8px 24px #18344b0c}
+html[data-alishams-theme="light"] .alishams-theme-setting-title{color:#17212b}
+html[data-alishams-theme="light"] .alishams-theme-setting-state{color:#627386}
+html[data-alishams-theme="light"] .alishams-theme-setting-switch{border-color:#c5d0da;background:linear-gradient(135deg,#dce4eb,#cbd6df);box-shadow:inset 0 2px 5px #25394a16}
+html[data-alishams-theme="light"] .alishams-theme-setting-switch:before{background:#fff}
+html[data-alishams-theme="light"] .alishams-theme-setting-switch[aria-checked="true"]{border-color:#1976a577;background:linear-gradient(135deg,#17658f,#3198c7)}
+@media(min-width:761px){.alishams-theme-setting{display:none!important}}
+@media(prefers-reduced-motion:reduce){.alishams-theme-setting-switch,.alishams-theme-setting-switch:before{transition:none!important}}
