@@ -20,7 +20,7 @@
   };
   const lum = c => {const a=[c.r,c.g,c.b].map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*a[0]+.7152*a[1]+.0722*a[2]};
   const isGreen = c => c.g > c.r*1.12 && c.g > c.b*1.2 && c.g > 95;
-  const asCss = c => 'rgb('+Math.round(c.r)+', '+Math.round(c.g)+', '+Math.round(c.b)+')';
+  const chroma = c => Math.max(c.r,c.g,c.b)-Math.min(c.r,c.g,c.b);
   function mapColor(value, kind) {
     const c=parse(value); if(!c || c.a<.08) return value;
     if(isGreen(c)) return BLUE;
@@ -30,8 +30,8 @@
       if(l>.27 && l<.72) return MUTED_TEXT;
       return value;
     }
-    if(kind==='background' && l<.20) return '#ffffff';
-    if(kind==='background' && l<.38) return '#f2f6fa';
+    if(kind==='background' && chroma(c)<48 && l<.20) return '#ffffff';
+    if(kind==='background' && chroma(c)<48 && l<.38) return '#f2f6fa';
     if(kind==='border' && l<.35) return '#d9e2ea';
     if(kind==='border' && l>.72) return '#d5dfe8';
     return value;
@@ -42,8 +42,8 @@
       const c=parse(token); if(!c || c.a<.08) return token;
       if(isGreen(c)) return BLUE;
       const l=lum(c);
-      if(l<.13) return '#ffffff';
-      if(l<.28) return '#f1f5f9';
+      if(chroma(c)<48 && l<.13) return '#ffffff';
+      if(chroma(c)<48 && l<.28) return '#f1f5f9';
       if(l>.88) return '#ffffff';
       if(l>.68) return '#e8eef4';
       return token;
@@ -70,13 +70,15 @@
     if(el.dataset.alishamsThemeManaged==='1') return;
     const cs=getComputedStyle(el);
     const bg=parse(cs.backgroundColor), color=parse(cs.color), border=parse(cs.borderTopColor);
-    if(bg && bg.a>.08 && lum(bg)<.38) el.style.setProperty('background-color',mapColor(cs.backgroundColor,'background'),'important');
+    const parentBg=el.parentElement?parse(getComputedStyle(el.parentElement).backgroundColor):null;
+    const hasColorSurface=(bg&&chroma(bg)>48&&lum(bg)>.10)||(parentBg&&chroma(parentBg)>48&&lum(parentBg)>.10);
+    if(bg && bg.a>.08 && (lum(bg)<.38 || isGreen(bg))) el.style.setProperty('background-color',mapColor(cs.backgroundColor,'background'),'important');
     if(cs.backgroundImage && cs.backgroundImage!=='none') {
       const mapped=mapGradient(cs.backgroundImage);
       if(mapped!==cs.backgroundImage) el.style.setProperty('background-image',mapped,'important');
     }
     if(color) {
-      const mapped=mapColor(cs.color,'text');
+      const mapped=(lum(color)>.68 && hasColorSurface && !isGreen(bg||parentBg))?cs.color:mapColor(cs.color,'text');
       if(mapped!==cs.color) el.style.setProperty('color',mapped,'important');
     }
     if(border && (lum(border)<.35 || isGreen(border))) el.style.setProperty('border-color',mapColor(cs.borderTopColor,'border'),'important');
