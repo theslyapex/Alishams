@@ -16,14 +16,19 @@ export async function onRequest(context) {
   const response = await context.next();
   const url = requestUrl;
   const type = response.headers.get("content-type") || "";
-  if (!type.toLowerCase().includes("text/html") || SKIP.has(url.pathname)) return response;
+  if (!type.toLowerCase().includes("text/html")) return response;
   return new HTMLRewriter()
     .on("head", {
       element(element) {
-        element.append('<link rel="stylesheet" href="/site-header.css?v=1">', { html: true });
-        element.append('<link rel="stylesheet" href="/share-page.css?v=1">', { html: true });
-        element.append('<script src="/site-header.js?v=1" defer></script>', { html: true });
-        element.append('<script src="/share-page.js?v=1" defer></script>', { html: true });
+        element.append('<meta name="color-scheme" content="dark light">', { html: true });
+        element.append('<link rel="stylesheet" href="/alishams-theme.css?v=20261214">', { html: true });
+        element.append('<script src="/alishams-theme.js?v=20261214" defer></script>', { html: true });
+        if (!SKIP.has(url.pathname)) {
+          element.append('<link rel="stylesheet" href="/site-header.css?v=20261128-account-status">', { html: true });
+          element.append('<link rel="stylesheet" href="/share-page.css?v=1">', { html: true });
+          element.append('<script src="/site-header.js?v=20261129-header-mount-fix" defer></script>', { html: true });
+          element.append('<script src="/share-page.js?v=1" defer></script>', { html: true });
+        }
       }
     })
     .transform(response);
