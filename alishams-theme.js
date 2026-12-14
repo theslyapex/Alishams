@@ -82,7 +82,32 @@
       const mapped=(lum(color)>.68 && hasColorSurface)?cs.color:mapColor(cs.color,'text');
       if(mapped!==cs.color) el.style.setProperty('color',mapped,'important');
     }
+    const textFill=parse(cs.getPropertyValue('-webkit-text-fill-color'));
+    if(textFill && isGreen(textFill)) el.style.setProperty('-webkit-text-fill-color',BLUE,'important');
     if(border && (lum(border)<.35 || isGreen(border))) el.style.setProperty('border-color',mapColor(cs.borderTopColor,'border'),'important');
+    const shadowProps=['text-shadow','box-shadow'];
+    shadowProps.forEach(prop=>{
+      const value=cs.getPropertyValue(prop);
+      if(value && value!=='none'){
+        const mapped=value.replace(/#[0-9a-f]{3,8}\\b|rgba?\\([^)]*\\)/gi,token=>{
+          const c=parse(token);return c&&isGreen(c)?BLUE:token;
+        });
+        if(mapped!==value) el.style.setProperty(prop,mapped,'important');
+      }
+    });
+    ['::before','::after'].forEach(pseudo=>{
+      const ps=getComputedStyle(el,pseudo);
+      if(!ps || ps.content==='none' || ps.content==='normal') return;
+      const pc=parse(ps.color), pb=parse(ps.backgroundColor), pborder=parse(ps.borderTopColor);
+      const values={};
+      if(pc&&isGreen(pc)) values.color=BLUE;
+      if(pb&&isGreen(pb)) values.background=BLUE;
+      if(pborder&&isGreen(pborder)) values.border=BLUE;
+      if(Object.keys(values).length){
+        el.dataset.alishamsAccentPseudo='1';
+        Object.entries(values).forEach(([key,value])=>el.style.setProperty('--alishams-pseudo-'+pseudo.replace(':','')+'-'+key,value));
+      }
+    });
     el.dataset.alishamsThemeManaged='1';
   }
 
@@ -152,7 +177,15 @@
     });
   }
 
+  function installAccentPseudoRules(){
+    if(document.getElementById('alishams-accent-pseudo-rules')) return;
+    const style=document.createElement('style');
+    style.id='alishams-accent-pseudo-rules';
+    style.textContent='html[data-alishams-theme="light"] [data-alishams-accent-pseudo="1"]::before{color:var(--alishams-pseudo-before-color,inherit)!important;background-color:var(--alishams-pseudo-before-background,initial)!important;border-color:var(--alishams-pseudo-before-border,currentColor)!important}html[data-alishams-theme="light"] [data-alishams-accent-pseudo="1"]::after{color:var(--alishams-pseudo-after-color,inherit)!important;background-color:var(--alishams-pseudo-after-background,initial)!important;border-color:var(--alishams-pseudo-after-border,currentColor)!important}';
+    (document.head||document.documentElement).appendChild(style);
+  }
   function applyTheme(){
+    installAccentPseudoRules();
     root.dataset.alishamsTheme=mode;
     root.style.colorScheme=mode==='light'?'light':'dark';
     if(mode==='dark'){
