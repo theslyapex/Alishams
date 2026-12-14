@@ -19,7 +19,7 @@ jobs:
           ref: main
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Add theme loader to standalone HTML pages
+      - name: Add and normalize theme loader on HTML pages
         shell: bash
         run: |
           python3 <<'PY'
@@ -35,27 +35,31 @@ jobs:
               if any(part in {'.git', 'node_modules'} for part in path.parts):
                   continue
               source = path.read_text(encoding='utf-8')
+              original = source
+
+              # Normalize only the literal separators accidentally introduced around these exact tags.
+              source = source.replace(r'\n<meta name="color-scheme"', '\n<meta name="color-scheme"')
+              source = source.replace(r'\n<link rel="stylesheet" href="/alishams-theme.css', '\n<link rel="stylesheet" href="/alishams-theme.css')
+              source = source.replace(r'\n<script src="/alishams-theme.js', '\n<script src="/alishams-theme.js')
+
               # The shared header and click-sound scripts already load both theme assets.
-              if 'alishams-theme.js' in source or 'site-header.js' in source or 'click-sound.js' in source:
-                  continue
-              if not re.search(r'<head(?:\s[^>]*)?>', source, re.I):
-                  continue
+              if 'alishams-theme.js' not in source and 'site-header.js' not in source and 'click-sound.js' not in source:
+                  if re.search(r'<head(?:\s[^>]*)?>', source, re.I):
+                      additions = []
+                      if 'name="color-scheme"' not in source.lower():
+                          additions.append(meta)
+                      if 'alishams-theme.css' not in source:
+                          additions.append(css)
+                      if 'alishams-theme.js' not in source:
+                          additions.append(js)
+                      if additions:
+                          source = re.sub(r'(<head(?:\s[^>]*)?>)', lambda m: m.group(1) + '\n' + '\n'.join(additions), source, count=1, flags=re.I)
 
-              additions = []
-              if 'name="color-scheme"' not in source.lower():
-                  additions.append(meta)
-              if 'alishams-theme.css' not in source:
-                  additions.append(css)
-              if 'alishams-theme.js' not in source:
-                  additions.append(js)
-              if not additions:
-                  continue
+              if source != original:
+                  path.write_text(source, encoding='utf-8')
+                  changed.append(str(path))
 
-              source = re.sub(r'(<head(?:\s[^>]*)?>)', lambda m: m.group(1) + '\\n' + '\\n'.join(additions), source, count=1, flags=re.I)
-              path.write_text(source, encoding='utf-8')
-              changed.append(str(path))
-
-          print(f'Updated {len(changed)} HTML pages')
+          print(f'Normalized or updated {len(changed)} HTML pages')
           for item in changed:
               print(item)
           PY
@@ -70,5 +74,5 @@ jobs:
             echo "All HTML pages already have a theme loader."
             exit 0
           fi
-          git commit -m "Add global theme loader to standalone pages"
+          git commit -m "Normalize and complete global theme loader markup"
           git push origin HEAD:main
