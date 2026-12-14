@@ -1,4 +1,13 @@
 (function(){
+  if(!document.querySelector('link[data-alishams-theme-style]')){
+    var link=document.createElement('link');link.rel='stylesheet';link.href='/alishams-theme.css?v=20261214';link.dataset.alishamsThemeStyle='true';(document.head||document.documentElement).appendChild(link);
+  }
+  if(!window.__alishamsThemeLoaderAdded){
+    window.__alishamsThemeLoaderAdded=true;
+    var script=document.createElement('script');script.src='/alishams-theme.js?v=20261214';script.defer=true;script.dataset.alishamsThemeScript='true';(document.head||document.documentElement).appendChild(script);
+  }
+})();
+(function(){
   if (document.querySelector('script[data-alishams-click-sound]')) return;
   var soundScript = document.createElement('script');
   soundScript.src = '/click-sound.js?v=20261212';
