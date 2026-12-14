@@ -3,10 +3,10 @@
   if (window.__alishamsClickSoundLoaded) return;
   window.__alishamsClickSoundLoaded = true;
 (function(){
-  if(!document.querySelector('link[data-alishams-theme-style]')){
+  if(!document.querySelector('link[href*="alishams-theme.css"]')){
     var link=document.createElement('link');link.rel='stylesheet';link.href='/alishams-theme.css?v=20261214';link.dataset.alishamsThemeStyle='true';(document.head||document.documentElement).appendChild(link);
   }
-  if(!window.__alishamsThemeLoaderAdded){
+  if(!document.querySelector('script[src*="alishams-theme.js"]')){
     window.__alishamsThemeLoaderAdded=true;
     var script=document.createElement('script');script.src='/alishams-theme.js?v=20261214';script.defer=true;script.dataset.alishamsThemeScript='true';(document.head||document.documentElement).appendChild(script);
   }
