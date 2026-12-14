@@ -78,7 +78,7 @@
       if(mapped!==cs.backgroundImage) el.style.setProperty('background-image',mapped,'important');
     }
     if(color) {
-      const mapped=(lum(color)>.68 && hasColorSurface && !isGreen(bg||parentBg))?cs.color:mapColor(cs.color,'text');
+      const mapped=(lum(color)>.68 && hasColorSurface)?cs.color:mapColor(cs.color,'text');
       if(mapped!==cs.color) el.style.setProperty('color',mapped,'important');
     }
     if(border && (lum(border)<.35 || isGreen(border))) el.style.setProperty('border-color',mapColor(cs.borderTopColor,'border'),'important');
