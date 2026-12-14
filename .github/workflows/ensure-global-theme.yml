@@ -26,8 +26,8 @@ jobs:
           from pathlib import Path
           import re
 
-          css = '<link rel="stylesheet" href="/alishams-theme.css?v=20261216">'
-          js = '<script src="/alishams-theme.js?v=20261216" defer></script>'
+          css = '<link rel="stylesheet" href="/alishams-theme.css?v=20261217">'
+          js = '<script src="/alishams-theme.js?v=20261217" defer></script>'
           meta = '<meta name="color-scheme" content="dark light">'
 
           changed = []
@@ -36,8 +36,8 @@ jobs:
                   continue
               source = path.read_text(encoding='utf-8')
               original = source
-              source = re.sub(r'(/alishams-theme\.css)(?:\?v=\d+)?', lambda m: m.group(1) + '?v=20261216', source)
-              source = re.sub(r'(/alishams-theme\.js)(?:\?v=\d+)?', lambda m: m.group(1) + '?v=20261216', source)
+              source = re.sub(r'(/alishams-theme\.css)(?:\?v=\d+)?', lambda m: m.group(1) + '?v=20261217', source)
+              source = re.sub(r'(/alishams-theme\.js)(?:\?v=\d+)?', lambda m: m.group(1) + '?v=20261217', source)
 
               # Normalize only the literal separators accidentally introduced around these exact tags.
               source = source.replace(r'\n<meta name="color-scheme"', '\n<meta name="color-scheme"')
