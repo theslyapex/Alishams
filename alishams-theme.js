@@ -96,7 +96,7 @@
         return lum(bg)>.72;
       }
       if(s.backgroundImage && s.backgroundImage!=='none'){
-        const tokens=s.backgroundImage.match(/#[0-9a-f]{3,8}\\b|rgba?\\([^)]*\\)/gi)||[];
+        const tokens=s.backgroundImage.match(/#[0-9a-f]{3,8}\b|rgba?\([^)]*\)/gi)||[];
         const stops=tokens.map(parse).filter(c=>c && c.a>.08);
         if(stops.length){
           if(stops.some(c=>chroma(c)>45 && lum(c)>.12)) return false;
@@ -117,7 +117,7 @@
     document.querySelectorAll('img').forEach(img=>{
       const current=img.getAttribute('src')||'';
       const original=img.dataset.alishamsIconOriginalSrc||current;
-      if(/img\\.icons8\\.com/i.test(original) && /d9ff72/i.test(original)){
+      if(/img\.icons8\.com/i.test(original) && /d9ff72/i.test(original)){
         if(!img.dataset.alishamsIconOriginalSrc) img.dataset.alishamsIconOriginalSrc=original;
         const themed=original.replace(/d9ff72/ig,'1976a5');
         if(current!==themed) img.setAttribute('src',themed);
