@@ -71,7 +71,8 @@
     const cs=getComputedStyle(el);
     const bg=parse(cs.backgroundColor), color=parse(cs.color), border=parse(cs.borderTopColor);
     const parentBg=el.parentElement?parse(getComputedStyle(el.parentElement).backgroundColor):null;
-    const hasColorSurface=(bg&&chroma(bg)>48&&lum(bg)>.10)||(parentBg&&chroma(parentBg)>48&&lum(parentBg)>.10);
+    const gradientSurface=cs.backgroundImage&&cs.backgroundImage!=='none'&&(/#[\\da-f]{3,8}|rgba?\\([^)]*\\)/gi).test(cs.backgroundImage)&&cs.backgroundImage.match(/#[\\da-f]{3,8}|rgba?\\([^)]*\\)/gi).some(token=>{const stop=parse(token);return stop&&stop.a>.08&&chroma(stop)>48&&lum(stop)>.10;});
+    const hasColorSurface=(bg&&chroma(bg)>48&&lum(bg)>.10)||(parentBg&&chroma(parentBg)>48&&lum(parentBg)>.10)||gradientSurface;
     if(bg && bg.a>.08 && (lum(bg)<.38 || isGreen(bg))) el.style.setProperty('background-color',mapColor(cs.backgroundColor,'background'),'important');
     if(cs.backgroundImage && cs.backgroundImage!=='none') {
       const mapped=mapGradient(cs.backgroundImage);
