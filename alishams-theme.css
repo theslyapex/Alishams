@@ -59,3 +59,13 @@ html[data-alishams-theme="light"] .ticker-logo img,
 html[data-alishams-theme="light"] .principle-logo img{
   filter:none!important;
 }
+
+
+/* The floating website-design/order launcher uses the light-theme sky-blue accent. */
+html[data-alishams-theme="light"] #website-order-launcher svg [fill="#d9ff72"],
+html[data-alishams-theme="light"] #website-order-launcher svg [fill="#D9FF72"],
+html[data-alishams-theme="light"] #website-order-launcher svg [stroke="#d9ff72"],
+html[data-alishams-theme="light"] #website-order-launcher svg [stroke="#D9FF72"]{
+  fill:#55b9f2!important;
+  stroke:#55b9f2!important;
+}
