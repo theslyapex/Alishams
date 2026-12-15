@@ -38,3 +38,24 @@ html[data-alishams-theme="light"] .alishams-sound-setting-switch[aria-checked="t
 html[data-alishams-theme="light"] .alishams-sound-setting-switch[aria-checked="true"]:before{background:#fff!important}
 html[data-alishams-theme="light"] .alishams-sound-setting-switch:focus-visible{outline-color:#238bb8!important}
 html[data-alishams-theme="light"] .account-cta .account-cta-status{color:#42A5F5!important;-webkit-text-fill-color:#42A5F5!important}
+
+
+/* White brand artwork keeps its own dark backing in the light theme. */
+html[data-alishams-theme="light"] .brand-logo,
+html[data-alishams-theme="light"] .ticker-logo,
+html[data-alishams-theme="light"] .principle-logo,
+html[data-alishams-theme="light"] .logo-specimen,
+html[data-alishams-theme="light"] .logo-specimen-main,
+html[data-alishams-theme="light"] [class*="logo-container"],
+html[data-alishams-theme="light"] [class*="logo-wrap"],
+html[data-alishams-theme="light"] [class*="logo-frame"]{
+  background-color:#101318!important;
+  background-image:linear-gradient(145deg,#222831,#101318 72%)!important;
+  color:#f5f7fa!important;
+  border-color:rgba(255,255,255,.16)!important;
+}
+html[data-alishams-theme="light"] .brand-logo img,
+html[data-alishams-theme="light"] .ticker-logo img,
+html[data-alishams-theme="light"] .principle-logo img{
+  filter:none!important;
+}
