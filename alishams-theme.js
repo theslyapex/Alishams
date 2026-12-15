@@ -50,7 +50,7 @@
     });
   }
   function addControl() {
-    document.querySelectorAll('#navlinks, #alishamsSharedNav, .topbar .navlinks').forEach(nav => {
+    document.querySelectorAll('#navlinks, #alishamsSharedNav').forEach(nav => {
       if(nav.querySelector('.alishams-theme-setting')) return;
       const item=document.createElement('div');
       item.className='alishams-theme-setting';
