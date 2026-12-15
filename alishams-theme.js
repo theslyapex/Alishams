@@ -6,7 +6,7 @@
   const root = document.documentElement;
   let mode = 'dark';
   try { mode = localStorage.getItem(KEY) === 'light' ? 'light' : 'dark'; } catch {}
-  const BLUE = '#1976a5';
+  const BLUE = '#42A5F5';
   const DARK_TEXT = '#17212b';
   const MUTED_TEXT = '#5c6b7a';
   let scheduled = false;
@@ -63,7 +63,7 @@
   }
   function updateControl(){
     document.querySelectorAll('.alishams-theme-setting-switch').forEach(b=>{b.setAttribute('aria-checked',String(mode==='light'));b.title=mode==='light'?'تم روشن فعال است':'تم تیره فعال است'});
-    document.querySelectorAll('.alishams-theme-setting-state').forEach(s=>s.textContent=mode==='light'?'روشن · زمینه سفید و طیف آبی اقیانوسی':'تیره · ظاهر اصلی استودیو');
+    document.querySelectorAll('.alishams-theme-setting-state').forEach(s=>s.textContent=mode==='light'?'روشن · زمینه روشن و طیف آبی آسمانی':'تیره · ظاهر اصلی استودیو');
   }
   function applyLight(el) {
     if(!(el instanceof Element) || el.closest('script,style,noscript,svg,canvas,video,audio,img,picture')) return;
@@ -144,7 +144,7 @@
       const original=img.dataset.alishamsIconOriginalSrc||current;
       if(/img\.icons8\.com/i.test(original) && /d9ff72/i.test(original)){
         if(!img.dataset.alishamsIconOriginalSrc) img.dataset.alishamsIconOriginalSrc=original;
-        const themed=original.replace(/d9ff72/ig,'1976a5');
+        const themed=original.replace(/d9ff72/ig,'42a5f5');
         if(current!==themed) img.setAttribute('src',themed);
       }
     });
