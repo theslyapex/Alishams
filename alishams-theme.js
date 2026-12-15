@@ -145,9 +145,10 @@
     document.querySelectorAll('img').forEach(img=>{
       const current=img.getAttribute('src')||'';
       const original=img.dataset.alishamsIconOriginalSrc||current;
-      if(/img\.icons8\.com/i.test(original) && /d9ff72/i.test(original)){
+      const isWebsiteOrderIcon=!!img.closest('#website-order-launcher');
+      if((/img\.icons8\.com/i.test(original) || isWebsiteOrderIcon) && /d9ff72/i.test(original)){
         if(!img.dataset.alishamsIconOriginalSrc) img.dataset.alishamsIconOriginalSrc=original;
-        const themed=original.replace(/d9ff72/ig,'42a5f5');
+        const themed=original.replace(/d9ff72/ig,'55b9f2');
         if(current!==themed) img.setAttribute('src',themed);
       }
     });
