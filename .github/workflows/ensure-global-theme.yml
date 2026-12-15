@@ -36,8 +36,8 @@ jobs:
                   continue
               source = path.read_text(encoding='utf-8')
               original = source
-              source = re.sub(r'(/alishams-theme\.css)(?:\?v=[^"' )]+)?', lambda m: m.group(1) + '?v=2026121501', source)
-              source = re.sub(r'(/alishams-theme\.js)(?:\?v=[^"' )]+)?', lambda m: m.group(1) + '?v=2026121501', source)
+              source = re.sub(r'(/alishams-theme\.css)(?:\?v=\d+)?', lambda m: m.group(1) + '?v=2026121501', source)
+              source = re.sub(r'(/alishams-theme\.js)(?:\?v=\d+)?', lambda m: m.group(1) + '?v=2026121501', source)
 
               # Normalize only the literal separators accidentally introduced around these exact tags.
               source = source.replace(r'\n<meta name="color-scheme"', '\n<meta name="color-scheme"')
