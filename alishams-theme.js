@@ -65,8 +65,11 @@
     document.querySelectorAll('.alishams-theme-setting-switch').forEach(b=>{b.setAttribute('aria-checked',String(mode==='light'));b.title=mode==='light'?'تم روشن فعال است':'تم تیره فعال است'});
     document.querySelectorAll('.alishams-theme-setting-state').forEach(s=>s.textContent=mode==='light'?'روشن · زمینه روشن و طیف آبی آسمانی':'تیره · ظاهر اصلی استودیو');
   }
+  const LOGO_ZONE = '.brand-logo,.ticker-logo,.principle-logo,.logo-specimen,.logo-specimen-main,[class*="logo-container"],[class*="logo-wrap"],[class*="logo-frame"]';
   function applyLight(el) {
     if(!(el instanceof Element) || el.closest('script,style,noscript,svg,canvas,video,audio,img,picture')) return;
+    // White logo artwork must retain a dark, high-contrast backing in light mode.
+    if(el.matches(LOGO_ZONE) || el.closest(LOGO_ZONE)) return;
     if(el.dataset.alishamsThemeManaged==='1') return;
     const cs=getComputedStyle(el);
     const bg=parse(cs.backgroundColor), color=parse(cs.color), border=parse(cs.borderTopColor);
