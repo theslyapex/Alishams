@@ -5977,7 +5977,46 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
  frame.src='/portfolio.html?home-portfolio-source=1';
  document.body.appendChild(frame);
 })();
-</script></body>
+</script>
+<style id="footer-work-strip-visibility-fix">
+.alishams-footer .footer-work-strip{
+  display:flex!important;align-items:center;flex-wrap:wrap;gap:11px 12px;
+  margin:28px 0 0;padding:20px 22px;
+  border:1px solid rgba(217,255,114,.2);border-radius:18px;
+  background:linear-gradient(115deg,rgba(217,255,114,.075),rgba(182,160,255,.045) 58%,rgba(255,255,255,.025));
+  color:#c8cbd1;font-size:12px;line-height:1.9;
+}
+.alishams-footer .footer-work-strip>span{
+  display:inline-flex;align-items:center;gap:8px;margin-inline-end:5px;
+  color:#f0f2e8;font-size:13px;font-weight:900;white-space:nowrap;
+}
+.alishams-footer .footer-work-strip>span:before{
+  content:"";width:7px;height:7px;border-radius:50%;background:#d9ff72;
+  box-shadow:0 0 12px rgba(217,255,114,.55);
+}
+.alishams-footer .footer-work-strip a{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:34px;padding:5px 12px;border:1px solid rgba(255,255,255,.11);
+  border-radius:999px;background:rgba(255,255,255,.045);
+  color:#d5d7dc;font-size:11px;font-weight:700;text-decoration:none;
+  transition:transform .2s,border-color .2s,background .2s,color .2s;
+}
+.alishams-footer .footer-work-strip a:hover{
+  transform:translateY(-2px);border-color:rgba(217,255,114,.45);
+  background:rgba(217,255,114,.09);color:#e5ff9b;
+}
+.alishams-footer .footer-work-strip a[href="/case-studies/vahedyab.html"]{
+  border-color:rgba(217,255,114,.42);background:rgba(217,255,114,.11);
+  color:#e4ff9a;font-weight:900;
+}
+@media(max-width:600px){
+  .alishams-footer .footer-work-strip{gap:9px 8px;margin-top:22px;padding:16px 13px;border-radius:15px}
+  .alishams-footer .footer-work-strip>span{width:100%;margin:0 0 2px;font-size:12px}
+  .alishams-footer .footer-work-strip a{min-height:32px;padding:4px 10px;font-size:10px}
+}
+</style>
+
+</body>
 <style id="remove-visible-legacy-order-service">
 /* Keep the native select only as the form's hidden data source; the custom picker below is the sole visible control. */
 html body dialog#orderDialog div.modal > select#serviceSelect,
