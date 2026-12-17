@@ -93,9 +93,6 @@ if (window.location.pathname === "/index.html") {
 <style>
 :root{--bg:#090a0d;--panel:#111318;--panel2:#171920;--ink:#f5f3ee;--muted:#a5a5ad;--line:rgba(255,255,255,.12);--lime:#d9ff72;--lav:#b6a0ff;--coral:#ff8e75;--max:1200px;--radius:24px;--ease:cubic-bezier(.2,.75,.25,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.9 Estedad,Tahoma,sans-serif;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(ellipse at 10% 10%,rgba(182,160,255,.09),transparent 34%),radial-gradient(ellipse at 90% 32%,rgba(217,255,114,.055),transparent 32%),linear-gradient(180deg,#090a0d,#0b0c10 55%,#090a0d)}a{color:inherit;text-decoration:none}button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{color:inherit}::selection{background:var(--lime);color:#10110d}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--lime);font:700 11px/1.5 Manrope,Estedad,sans-serif;letter-spacing:1.5px;text-transform:uppercase}.eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 16px #d9ff7288}.section{padding:110px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}.section-head h2{font-size:clamp(30px,4vw,50px);letter-spacing:-1.4px;line-height:1.35;max-width:680px}.section-head p{max-width:390px;color:var(--muted);margin:0}.topbar{position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.07);background:rgba(9,10,13,.76);backdrop-filter:blur(22px)}.nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:800}.brand-mark{width:39px;height:39px;display:grid;place-items:center;background:var(--lime);color:#10110d;border-radius:13px;font:900 18px Manrope,sans-serif;transform:rotate(-5deg)}.brand small{display:block;color:var(--muted);font-size:10px;font-weight:400;letter-spacing:.4px;margin-top:-3px}.navlinks{display:flex;align-items:center;gap:27px;color:#c3c3ca;font-size:13px}.navlinks a{transition:color .25s}.navlinks a:hover{color:var(--lime)}
-.navlinks a.nav-direct-vahedyab{display:inline-flex;align-items:center;justify-content:center;color:#10110d!important;font-weight:900;padding:8px 16px;border:1px solid var(--lime);border-radius:999px;background:var(--lime);white-space:nowrap;box-shadow:0 5px 18px rgba(217,255,114,.16)}
-@media(max-width:760px){.topbar .navlinks a.nav-direct-vahedyab{width:100%;margin:0 0 8px;padding:13px 14px;border-radius:12px;font-size:14px;order:-1}}
-.navlinks a.nav-direct-vahedyab:hover{background:rgba(217,255,114,.18);border-color:rgba(217,255,114,.65)}
 .nav-dropdown-menu a.nav-featured-project{background:linear-gradient(100deg,rgba(217,255,114,.14),rgba(217,255,114,.045));border:1px solid rgba(217,255,114,.28);color:var(--lime);font-weight:800}
 .nav-dropdown-menu a.nav-featured-project:after{content:"↗";float:left;font:700 13px Manrope,sans-serif;opacity:.85}
 .nav-dropdown-menu a.nav-featured-project:hover{background:rgba(217,255,114,.2);border-color:rgba(217,255,114,.55)}
@@ -1891,7 +1888,6 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 </style></head>
 <body>
 <header class="topbar"><div class="wrap nav"><a class="brand" href="#top" aria-label="علی شمس"><span class="brand-mark brand-logo"><img src="/assets/images/alishams-studio-logo.png" alt="لوگوی علی شمس" decoding="async"></span><span class="brand-copy">علی شمس<small>Alishams DIGITAL STUDIO</small></span></a><nav class="navlinks" id="navlinks" aria-label="ناوبری اصلی">
-<a class="nav-direct-vahedyab" href="/case-studies/vahedyab.html" title="سامانه املاک واحد‌یاب">واحد‌یاب، سامانه املاک</a>
 <a href="#services">خدمات</a>
 <div class="nav-dropdown">
 <button class="nav-dropdown-toggle" type="button" aria-expanded="false">وبلاگ و ابزار رایگان <span aria-hidden="true">⌄</span></button>
@@ -1906,13 +1902,12 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <button class="nav-dropdown-toggle" type="button" aria-expanded="false">نمونه‌کارها <span aria-hidden="true">⌄</span></button>
 <div class="nav-dropdown-menu portfolio-nav-menu">
 <a href="portfolio.html">همه نمونه‌کارها</a>
-    <a class="nav-featured-project" href="/case-studies/vahedyab.html" title="مطالعه موردی طراحی و توسعه سامانه واحد‌یاب" aria-label="مشاهده مطالعه موردی سامانه واحد‌یاب">واحد‌یاب، سامانه املاک</a>
 <a href="website-demos.html">گالری دموهای طراحی سایت</a>
 <a href="ad-image-portfolio.html">نمونه‌کارهای تصاویر تبلیغاتی</a>
 <a href="videos.html">نمونه‌کارهای ویدئویی</a>
 <a href="logo-portfolio.html">نمونه‌کارهای لوگو</a>
 <span class="nav-dropdown-heading" id="websitePortfolioMenuHeading">نمونه‌کارهای وب‌سایت</span>
-
+<a class="nav-featured-project" href="/case-studies/vahedyab.html" title="مطالعه موردی طراحی و توسعه سامانه واحد‌یاب" aria-label="مشاهده مطالعه موردی سامانه واحد‌یاب">واحد‌یاب، سامانه املاک</a>
 <a href="case-studies/baladi-website.html" title="مطالعه موردی طراحی وب‌سایت بازی بلدی">وب‌سایت بازی بلدی؟</a>
 <a href="case-studies/iran-ma.html">ایران‌ما</a>
 <a href="case-studies/apex.html">اپکس، فشرده‌ساز ویدئو</a>
@@ -1968,7 +1963,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
 <a href="https://www.instagram.com/alishams.studio/" target="_blank" rel="noopener noreferrer">اینستاگرام استودیو</a>
 <a href="https://t.me/theslyapex" target="_blank" rel="noopener noreferrer">تلگرام</a>
 </div></div>
-</nav><div class="nav-actions"><a class="header-vahedyab-cta" href="/case-studies/vahedyab.html" aria-label="ورود به سامانه املاک واحد‌یاب">واحد‌یاب</a><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button><a class="account-cta" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg><span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a><div class="home-search" id="homeSearch">
+</nav><div class="nav-actions"><button class="menu-toggle" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false"><span class="header-control-icon" aria-hidden="true">☰</span><span class="header-control-label">منو</span></button><a class="account-cta" href="/login.html" aria-label="ورود به حساب کاربری و ثبت‌نام" title="ورود به حساب کاربری و ثبت‌نام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-1.5a4.5 4.5 0 0 0-4.5-4.5h-7A4.5 4.5 0 0 0 4 19.5V21"/><circle cx="12" cy="7.5" r="4"/><path d="M18.5 8.5h3m-1.5-1.5v3"/></svg><span class="account-cta-label">حساب کاربری</span><span class="account-status-row"><span class="account-cta-status" hidden>واردشده‌اید</span><span class="account-plus-mark" hidden aria-label="عضویت پلاس+"><span>پلاس+</span></span></span></a><div class="home-search" id="homeSearch">
 <button class="home-search-toggle" id="homeSearchToggle" type="button" aria-label="باز کردن جست‌وجوی سایت" aria-expanded="false" aria-controls="homeSearchInput">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
 <span class="home-search-label">جستجو</span>
