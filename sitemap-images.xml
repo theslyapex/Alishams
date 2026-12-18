@@ -407,6 +407,18 @@
   <url>
     <loc>https://alishams.ir/logo-portfolio.html</loc>
     <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1797562836092-0c39d3ed-18bf-4b1c-82a8-15029e1f31a4.png</image:loc>
+      <image:title>بازی Quiz Arena</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1797562785487-e5d8c46c-c784-451c-8c3e-5c75088a2e38.png</image:loc>
+      <image:title>بازی Quiz Arena</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1797562719519-bbc08d24-8e54-429c-bf72-58e7f3c17114.png</image:loc>
+      <image:title>واحدیاب</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1796295848539-efae38b6-c115-4e11-b4f6-13c0e697c5b1.png</image:loc>
       <image:title>پلتفرم کسب‌من</image:title>
     </image:image>
@@ -461,6 +473,18 @@
   </url>
   <url>
     <loc>https://alishams.ir/ad-image-portfolio.html</loc>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1797569503808-f0b22287-94d5-4dc8-81b6-2558a7be713f.webp</image:loc>
+      <image:title>سامانه واحدیاب</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/logo/1797562919428-ddc4f1b9-3154-4f20-afe8-996400ebe4f9.jpg</image:loc>
+      <image:title>بازی Quiz Arena</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1797562900190-2712fed5-d1bb-4e0e-b241-a06bf9f81085.jpg</image:loc>
+      <image:title>بازی Quiz Arena</image:title>
+    </image:image>
     <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1797025609747-22938e88-1b94-4809-9777-f24f51256ca9.webp</image:loc>
       <image:title>بازی بلدی؟</image:title>
