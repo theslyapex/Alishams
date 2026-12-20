@@ -474,6 +474,10 @@
   <url>
     <loc>https://alishams.ir/ad-image-portfolio.html</loc>
     <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1797728520806-b6e694fe-3d1c-40c1-a8a9-fa3e3b58fdb2.jpg</image:loc>
+      <image:title>واحدیاب</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1797569503808-f0b22287-94d5-4dc8-81b6-2558a7be713f.webp</image:loc>
       <image:title>سامانه واحدیاب</image:title>
     </image:image>
