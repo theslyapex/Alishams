@@ -4,7 +4,10 @@
   link.href='/alishams-theme.css?v=2026122302';link.dataset.alishamsThemeStyle='true';
   var script=document.querySelector('script[src*="alishams-theme.js"]');
   if(!script){window.__alishamsThemeLoaderAdded=true;script=document.createElement('script');script.defer=true;(document.head||document.documentElement).appendChild(script);}
-  script.src='/alishams-theme.js?v=2026122302';script.dataset.alishamsThemeScript='true';
+  if(!script.src || !script.src.includes('2026122302')){
+    if(!script.hasAttribute('src')) script.src='/alishams-theme.js?v=2026122302';
+  }
+  script.dataset.alishamsThemeScript='true';
 })();
 (function(){
   if (document.querySelector('script[data-alishams-click-sound]')) return;
