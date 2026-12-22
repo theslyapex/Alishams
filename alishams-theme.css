@@ -346,3 +346,256 @@ html[data-alishams-theme="light"] #website-order-launcher svg [stroke="#D9FF72"]
 @media(prefers-reduced-motion:reduce){
  html[data-alishams-theme="light"] *,html[data-alishams-theme="light"] *:before,html[data-alishams-theme="light"] *:after{scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* =========================================================
+   Site-wide interior pages · premium light design system
+   ========================================================= */
+html[data-alishams-theme="light"]{
+  color-scheme:light!important;
+  --bg:#f7f9fc!important;--panel:#fff!important;--panel2:#eef4fb!important;
+  --ink:#172235!important;--text:#172235!important;--muted:#64748b!important;
+  --line:rgba(30,55,85,.13)!important;--lime:#2788e8!important;
+  --purple:#8068d7!important;--lav:#8b70e8!important;--coral:#df765f!important;
+  --surface:#fff!important;--surface-2:#f1f6fc!important;--surface-soft:#f2f7fd!important;
+}
+html[data-alishams-theme="light"] body{
+  background:#f7f9fc!important;color:#172235!important;
+}
+html[data-alishams-theme="light"] body:before{
+  background:radial-gradient(ellipse at 8% 0%,rgba(63,153,239,.09),transparent 34%),radial-gradient(ellipse at 92% 22%,rgba(144,119,232,.055),transparent 30%),linear-gradient(180deg,#fbfcfe,#f4f8fd 58%,#fbfcfe)!important;
+}
+html[data-alishams-theme="light"] .site-shared-header.topbar,
+html[data-alishams-theme="light"] .topbar.site-shared-header{
+  background:rgba(255,255,255,.94)!important;border-bottom:1px solid #dce6f0!important;
+  color:#172235!important;box-shadow:0 5px 24px rgba(32,60,91,.055)!important;
+}
+html[data-alishams-theme="light"] .site-shared-header .brand,
+html[data-alishams-theme="light"] .site-shared-header .navlinks,
+html[data-alishams-theme="light"] .site-shared-header .navlinks>a,
+html[data-alishams-theme="light"] .site-shared-header .nav-dropdown-toggle,
+html[data-alishams-theme="light"] .site-shared-header .account-cta{color:#263b52!important}
+html[data-alishams-theme="light"] .site-shared-header .brand small{color:#718096!important}
+html[data-alishams-theme="light"] .site-shared-header .navlinks>a:hover,
+html[data-alishams-theme="light"] .site-shared-header .nav-dropdown-toggle:hover,
+html[data-alishams-theme="light"] .site-shared-header .nav-dropdown-toggle[aria-expanded=true]{color:#176fc5!important}
+html[data-alishams-theme="light"] .site-shared-header .brand-mark{background:linear-gradient(145deg,#2788e8,#55b2f5)!important;box-shadow:0 8px 20px #2788e83d!important}
+html[data-alishams-theme="light"] .site-shared-header .nav-dropdown-menu{background:#fff!important;border-color:#dce6f0!important;box-shadow:0 18px 48px #1e3a5b24!important}
+html[data-alishams-theme="light"] .site-shared-header .nav-dropdown-menu a{color:#263b52!important}
+html[data-alishams-theme="light"] .site-shared-header .nav-dropdown-menu a:hover{background:#edf6ff!important;color:#176fc5!important}
+html[data-alishams-theme="light"] .site-shared-header .account-cta{background:#f5f9fe!important;border-color:#d5e3f1!important}
+html[data-alishams-theme="light"] .site-shared-header .menu-toggle{color:#263b52!important}
+html[data-alishams-theme="light"] .site-shared-header .menu-toggle .header-control-icon{color:#263b52!important}
+html[data-alishams-theme="light"] .site-shared-header .nav-cta,
+html[data-alishams-theme="light"] .site-shared-header .btn{color:#1b3551!important;background:#fff!important;border-color:#d5e3f1!important}
+html[data-alishams-theme="light"] .site-shared-header .nav-cta.primary,
+html[data-alishams-theme="light"] .site-shared-header .btn-primary{color:#fff!important;background:linear-gradient(115deg,#2788e8,#4aa9f1)!important}
+html[data-alishams-theme="light"] .hero,
+html[data-alishams-theme="light"] .about-hero{
+  background:radial-gradient(ellipse at 50% 0%,rgba(39,136,232,.09),transparent 55%),linear-gradient(180deg,#f6faff,#f7f9fc 80%)!important;
+}
+html[data-alishams-theme="light"] .hero h1,
+html[data-alishams-theme="light"] .hero h2,
+html[data-alishams-theme="light"] .section h2,
+html[data-alishams-theme="light"] .section-title,
+html[data-alishams-theme="light"] .section-heading,
+html[data-alishams-theme="light"] .section-head h2,
+html[data-alishams-theme="light"] .hero-title,
+html[data-alishams-theme="light"] .hero-copy h1,
+html[data-alishams-theme="light"] .hero-copy h2{color:#172235!important}
+html[data-alishams-theme="light"] .hero p,
+html[data-alishams-theme="light"] .hero-description,
+html[data-alishams-theme="light"] .hero-lead,
+html[data-alishams-theme="light"] .section-lead,
+html[data-alishams-theme="light"] .section-head p,
+html[data-alishams-theme="light"] .muted{color:#64748b!important}
+html[data-alishams-theme="light"] .eyebrow,
+html[data-alishams-theme="light"] .section-kicker,
+html[data-alishams-theme="light"] .section-label{color:#247dcf!important}
+html[data-alishams-theme="light"] .hero h1 span,
+html[data-alishams-theme="light"] .section-title span,
+html[data-alishams-theme="light"] .hero-title span{
+  background:linear-gradient(100deg,#2788e8,#8068d7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+}
+html[data-alishams-theme="light"] .card,
+html[data-alishams-theme="light"] .plan,
+html[data-alishams-theme="light"] .service-card,
+html[data-alishams-theme="light"] .feature,
+html[data-alishams-theme="light"] .feature-card,
+html[data-alishams-theme="light"] .tool-card,
+html[data-alishams-theme="light"] .article-card,
+html[data-alishams-theme="light"] .blog-card,
+html[data-alishams-theme="light"] .project-card,
+html[data-alishams-theme="light"] .portfolio-card,
+html[data-alishams-theme="light"] .featured-card,
+html[data-alishams-theme="light"] .process-card,
+html[data-alishams-theme="light"] .tech-card,
+html[data-alishams-theme="light"] .status-card,
+html[data-alishams-theme="light"] .request-card,
+html[data-alishams-theme="light"] .panel,
+html[data-alishams-theme="light"] .auth-card,
+html[data-alishams-theme="light"] .account-card,
+html[data-alishams-theme="light"] .dashboard-card,
+html[data-alishams-theme="light"] .plus-card,
+html[data-alishams-theme="light"] .plus-dashboard-hero,
+html[data-alishams-theme="light"] .pricing,
+html[data-alishams-theme="light"] .price-panel,
+html[data-alishams-theme="light"] .price-side,
+html[data-alishams-theme="light"] .transfer-card,
+html[data-alishams-theme="light"] .payment-method-panel,
+html[data-alishams-theme="light"] .payment-panel,
+html[data-alishams-theme="light"] .personality-panel,
+html[data-alishams-theme="light"] .contact-panel,
+html[data-alishams-theme="light"] .quote-panel,
+html[data-alishams-theme="light"] .intro-grid>div,
+html[data-alishams-theme="light"] .status-grid>div{
+  color:#172235!important;background:linear-gradient(155deg,#fff 0%,#fbfdff 100%)!important;
+  border-color:#dfe8f2!important;box-shadow:0 12px 34px rgba(32,66,103,.075)!important;
+}
+html[data-alishams-theme="light"] .plan{border-color:#dce6f0!important}
+html[data-alishams-theme="light"] .plan.silver,
+html[data-alishams-theme="light"] .plan.gold{
+  background:radial-gradient(ellipse at 50% 0%,#dceeff 0%,transparent 55%),linear-gradient(145deg,#fff,#f4f8fd)!important;
+  transform:none!important;box-shadow:0 16px 42px rgba(32,66,103,.10)!important;
+}
+html[data-alishams-theme="light"] .plan:hover,
+html[data-alishams-theme="light"] .service-card:hover,
+html[data-alishams-theme="light"] .tool-card:hover,
+html[data-alishams-theme="light"] .article-card:hover{border-color:#a8d4f8!important;box-shadow:0 18px 42px rgba(39,136,232,.13)!important}
+html[data-alishams-theme="light"] .card p,
+html[data-alishams-theme="light"] .plan p,
+html[data-alishams-theme="light"] .service-card p,
+html[data-alishams-theme="light"] .feature p,
+html[data-alishams-theme="light"] .feature-card p,
+html[data-alishams-theme="light"] .tool-card p,
+html[data-alishams-theme="light"] .article-card p,
+html[data-alishams-theme="light"] .blog-card p,
+html[data-alishams-theme="light"] .project-card p{color:#64748b!important}
+html[data-alishams-theme="light"] .price,
+html[data-alishams-theme="light"] .price-value,
+html[data-alishams-theme="light"] .price-main,
+html[data-alishams-theme="light"] .price-points span,
+html[data-alishams-theme="light"] .metal,
+html[data-alishams-theme="light"] .features-title,
+html[data-alishams-theme="light"] .features,
+html[data-alishams-theme="light"] .price-sub{color:#263b52!important}
+html[data-alishams-theme="light"] .btn,
+html[data-alishams-theme="light"] button.btn,
+html[data-alishams-theme="light"] .nav-cta,
+html[data-alishams-theme="light"] .package-contact-button,
+html[data-alishams-theme="light"] .catalog-order-link,
+html[data-alishams-theme="light"] .payment-action-button{
+  color:#1b3551!important;background:#fff!important;border:1px solid #d5e3f1!important;
+  box-shadow:0 5px 16px rgba(32,67,105,.06)!important;
+}
+html[data-alishams-theme="light"] .btn-primary,
+html[data-alishams-theme="light"] .primary,
+html[data-alishams-theme="light"] .btn.primary,
+html[data-alishams-theme="light"] .payment-action-button.primary,
+html[data-alishams-theme="light"] .package-contact-button.primary{
+  color:#fff!important;background:linear-gradient(115deg,#2788e8,#4aa9f1)!important;border-color:#2788e8!important;
+}
+html[data-alishams-theme="light"] .btn:hover,
+html[data-alishams-theme="light"] button.btn:hover{border-color:#8fc5f5!important;background:#f2f8ff!important}
+html[data-alishams-theme="light"] .btn-primary:hover,
+html[data-alishams-theme="light"] .primary:hover{background:linear-gradient(115deg,#176fc5,#2788e8)!important}
+html[data-alishams-theme="light"] input,
+html[data-alishams-theme="light"] textarea,
+html[data-alishams-theme="light"] select,
+html[data-alishams-theme="light"] .field input,
+html[data-alishams-theme="light"] .field textarea,
+html[data-alishams-theme="light"] .field select{
+  color:#172235!important;background:#fff!important;border-color:#d7e2ed!important;
+}
+html[data-alishams-theme="light"] input::placeholder,
+html[data-alishams-theme="light"] textarea::placeholder{color:#91a0b1!important}
+html[data-alishams-theme="light"] .field label,
+html[data-alishams-theme="light"] label{color:#42566d!important}
+html[data-alishams-theme="light"] .tabs,
+html[data-alishams-theme="light"] .account-tabs,
+html[data-alishams-theme="light"] .filter-toolbar,
+html[data-alishams-theme="light"] .toolbar,
+html[data-alishams-theme="light"] .activity-toolbar,
+html[data-alishams-theme="light"] .finance-toolbar{background:#edf4fb!important;border-color:#dce6f0!important;color:#40566d!important}
+html[data-alishams-theme="light"] .account-tabs button,
+html[data-alishams-theme="light"] .tabs button,
+html[data-alishams-theme="light"] .filter-toolbar button{color:#42566d!important}
+html[data-alishams-theme="light"] .account-tabs button.active,
+html[data-alishams-theme="light"] .tabs button.active,
+html[data-alishams-theme="light"] .filter-toolbar button.active{background:#dceeff!important;color:#176fc5!important}
+html[data-alishams-theme="light"] .stats>div,
+html[data-alishams-theme="light"] .stat,
+html[data-alishams-theme="light"] .account-level-card,
+html[data-alishams-theme="light"] .account-level-step,
+html[data-alishams-theme="light"] .finance-buy-card,
+html[data-alishams-theme="light"] .club-subcard,
+html[data-alishams-theme="light"] .club-reward-grid>div,
+html[data-alishams-theme="light"] .plus-stat,
+html[data-alishams-theme="light"] .plus-row,
+html[data-alishams-theme="light"] .plus-history-box,
+html[data-alishams-theme="light"] .request-rating-buttons button{background:#f4f8fd!important;border-color:#e0e9f2!important;color:#263b52!important}
+html[data-alishams-theme="light"] .plus-badge,
+html[data-alishams-theme="light"] .account-header-level,
+html[data-alishams-theme="light"] .account-plus-mark{color:#176fc5!important;background:#e8f3ff!important;border-color:#b9dcf7!important}
+html[data-alishams-theme="light"] .economic-package-banner,
+html[data-alishams-theme="light"] .portfolio-showcase-panel,
+html[data-alishams-theme="light"] .demo-spotlight,
+html[data-alishams-theme="light"] .feature-band,
+html[data-alishams-theme="light"] .footer-cta{
+  color:#172235!important;background:linear-gradient(130deg,#fff,#eef6ff)!important;border-color:#cfe2f3!important;
+}
+html[data-alishams-theme="light"] .footer,
+html[data-alishams-theme="light"] .site-footer,
+html[data-alishams-theme="light"] .art-footer,
+html[data-alishams-theme="light"] .about-footer,
+html[data-alishams-theme="light"] .alishams-footer{
+  color:#eaf2fa!important;background:linear-gradient(145deg,#17283b,#101d2d)!important;border-top:1px solid #2b4056!important;
+}
+html[data-alishams-theme="light"] .footer a,
+html[data-alishams-theme="light"] .site-footer a,
+html[data-alishams-theme="light"] .art-footer a,
+html[data-alishams-theme="light"] .about-footer a{color:#d7e5f3!important}
+html[data-alishams-theme="light"] .footer p,
+html[data-alishams-theme="light"] .site-footer p,
+html[data-alishams-theme="light"] .art-footer p,
+html[data-alishams-theme="light"] .about-footer p{color:#aebfd0!important}
+html[data-alishams-theme="light"] .brand-logo,
+html[data-alishams-theme="light"] .ticker-logo,
+html[data-alishams-theme="light"] .principle-logo,
+html[data-alishams-theme="light"] .logo-specimen,
+html[data-alishams-theme="light"] .logo-specimen-main,
+html[data-alishams-theme="light"] [class*="logo-container"],
+html[data-alishams-theme="light"] [class*="logo-wrap"],
+html[data-alishams-theme="light"] [class*="logo-frame"]{
+  background-color:#101923!important;background-image:linear-gradient(145deg,#26394d,#101923 72%)!important;color:#f5f7fa!important;border-color:#ffffff24!important;
+}
+html[data-alishams-theme="light"] .brand-logo img,
+html[data-alishams-theme="light"] .ticker-logo img,
+html[data-alishams-theme="light"] .principle-logo img{filter:none!important}
+html[data-alishams-theme="light"] .breadcrumb,
+html[data-alishams-theme="light"] .breadcrumb a{color:#718096!important}
+html[data-alishams-theme="light"] .faq-item,
+html[data-alishams-theme="light"] .faq,
+html[data-alishams-theme="light"] .faq-list{background:#fff!important;border-color:#dfe8f2!important;color:#263b52!important}
+html[data-alishams-theme="light"] .faq-item p,
+html[data-alishams-theme="light"] .faq p{color:#64748b!important}
+html[data-alishams-theme="light"] .article-body,
+html[data-alishams-theme="light"] .article-body p,
+html[data-alishams-theme="light"] .article-body li{color:#33475e!important}
+html[data-alishams-theme="light"] .article-body h2,
+html[data-alishams-theme="light"] .article-body h3{color:#172235!important}
+html[data-alishams-theme="light"] .article-body blockquote{background:#edf6ff!important;border-right:3px solid #2788e8!important;color:#29445f!important}
+html[data-alishams-theme="light"] .ticker{background:#edf5fc!important;border-block:1px solid #e0eaf4!important;color:#53677d!important}
+html[data-alishams-theme="light"] .process-journey,
+html[data-alishams-theme="light"] .process-journey-track{background:#fff!important;border-color:#dce7f2!important}
+html[data-alishams-theme="light"] .site-shared-header .alishams-theme-setting{background:#f4f9ff!important;border-color:#dce7f1!important}
+html[data-alishams-theme="light"] .site-shared-header .alishams-theme-setting-title{color:#172235!important}
+html[data-alishams-theme="light"] .site-shared-header .alishams-theme-setting-state{color:#687c91!important}
+html[data-alishams-theme="light"] .site-shared-header .alishams-theme-setting-switch{background:#dce7f1!important;border-color:#c5d0da!important}
+html[data-alishams-theme="light"] .site-shared-header .alishams-theme-setting-switch[aria-checked=true]{background:linear-gradient(135deg,#2196f3,#64b5f6)!important}
+@media(max-width:760px){
+ html[data-alishams-theme="light"] .site-shared-header.topbar{background:rgba(255,255,255,.97)!important}
+ html[data-alishams-theme="light"] .hero{padding-top:52px}
+ html[data-alishams-theme="light"] .card,
+ html[data-alishams-theme="light"] .plan{box-shadow:0 10px 26px rgba(32,66,103,.07)!important}
+}
