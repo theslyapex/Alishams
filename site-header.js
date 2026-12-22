@@ -1,10 +1,10 @@
 (function(){
   var link=document.querySelector('link[href*="alishams-theme.css"]');
   if(!link){link=document.createElement('link');link.rel='stylesheet';(document.head||document.documentElement).appendChild(link);}
-  link.href='/alishams-theme.css?v=2026122307';link.dataset.alishamsThemeStyle='true';
+  link.href='/alishams-theme.css?v=2026122308';link.dataset.alishamsThemeStyle='true';
   var script=document.querySelector('script[src*="alishams-theme.js"]');
   if(!script){window.__alishamsThemeLoaderAdded=true;script=document.createElement('script');script.defer=true;(document.head||document.documentElement).appendChild(script);}
-  if(!script.src || !script.src.includes('2026122307')) script.src='/alishams-theme.js?v=2026122307';
+  if(!script.src || !script.src.includes('2026122308')) script.src='/alishams-theme.js?v=2026122308';
   script.dataset.alishamsThemeScript='true';
 })();
 (function(){
