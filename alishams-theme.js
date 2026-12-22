@@ -63,7 +63,7 @@
   }
   function updateControl(){
     document.querySelectorAll('.alishams-theme-setting-switch').forEach(b=>{b.setAttribute('aria-checked',String(mode==='light'));b.title=mode==='light'?'تم روشن فعال است':'تم تیره فعال است'});
-    document.querySelectorAll('.alishams-theme-setting-state').forEach(s=>s.textContent=mode==='light'?'روشن · زمینه روشن و طیف آبی آسمانی':'تیره · ظاهر اصلی استودیو');
+    document.querySelectorAll('.alishams-theme-setting-state').forEach(s=>s.textContent=mode==='light'?'روشن · سفید لوکس و آبی زنده':'تیره · هویت اصلی استودیو');
   }
   const LOGO_ZONE = '.brand-logo,.ticker-logo,.principle-logo,.logo-specimen,.logo-specimen-main,[class*="logo-container"],[class*="logo-wrap"],[class*="logo-frame"]';
   function applyLight(el) {
@@ -190,19 +190,11 @@
   }
   function applyTheme(){
     installAccentPseudoRules();
-    root.dataset.alishamsTheme=mode;
+    if(mode==='light') root.dataset.alishamsTheme='light';
+    else root.removeAttribute('data-alishams-theme');
     root.style.colorScheme=mode==='light'?'light':'dark';
-    if(mode==='dark'){
-      restoreIconTheme();
-      root.removeAttribute('data-alishams-theme');
-      document.querySelectorAll('[data-alishams-theme-managed="1"]').forEach(el=>{
-        ['background-color','background-image','color','border-color'].forEach(p=>el.style.removeProperty(p));
-        delete el.dataset.alishamsThemeManaged;
-      });
-    } else {
-      document.querySelectorAll('body *').forEach(applyLight);
-      applyIconTheme();
-    }
+    if(mode==='dark') restoreIconTheme();
+    else applyIconTheme();
     updateControl();
   }
   function setMode(next){
@@ -212,7 +204,7 @@
   }
   function schedule(){
     if(scheduled)return; scheduled=true;
-    requestAnimationFrame(()=>{scheduled=false;if(mode==='light'){document.querySelectorAll('body *:not([data-alishams-theme-managed="1"])').forEach(applyLight);applyIconTheme()}addControl()});
+    requestAnimationFrame(()=>{scheduled=false;if(mode==='light')applyIconTheme();addControl()});
   }
   const observer=new MutationObserver(records=>{
     if(records.some(r=>r.type==='childList' && (r.addedNodes.length || r.removedNodes.length))) schedule();
@@ -221,4 +213,5 @@
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',()=>{applyTheme();addControl()},{once:true});
   else {applyTheme();addControl()}
   window.addEventListener('pageshow',()=>{if(mode==='light')schedule()});
+  window.setAlishamsTheme=setMode;
 })();
