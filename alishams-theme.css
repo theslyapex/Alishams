@@ -777,3 +777,214 @@ html[data-alishams-theme="light"] .cta{border-color:#d4e2ee!important}
  html[data-alishams-theme="light"] .benefit{min-height:175px!important;padding:17px 14px!important}
  html[data-alishams-theme="light"] .account-tabs{scrollbar-color:#b7d4ed transparent}
 }
+
+/* Premium light theme: order, payment, tracking and contact workflows. */
+html[data-alishams-theme="light"]{
+ --bg:#f3f7fc;--panel:#fff;--panel2:#f5f9fd;--line:#dbe6f0;
+ --ink:#1a2b40;--text:#1a2b40;--muted:#647a91;--lime:#2385d1;--lime2:#4aa4eb;--lav:#8d78dc;
+}
+html[data-alishams-theme="light"] body{
+ background:radial-gradient(ellipse at 10% 0%,rgba(63,157,231,.12),transparent 35%),radial-gradient(ellipse at 95% 18%,rgba(151,126,226,.09),transparent 30%),#f3f7fc!important;
+ color:#1b2c40!important;
+}
+html[data-alishams-theme="light"] .topbar,
+html[data-alishams-theme="light"] .top,
+html[data-alishams-theme="light"] header{
+ background:rgba(255,255,255,.88)!important;border-color:#dce7f1!important;
+ color:#1b2c40!important;backdrop-filter:blur(20px);
+}
+html[data-alishams-theme="light"] .brand,
+html[data-alishams-theme="light"] .brand:link,
+html[data-alishams-theme="light"] .brand:visited,
+html[data-alishams-theme="light"] .brand:hover,
+html[data-alishams-theme="light"] .brand:active{color:#1b3047!important}
+html[data-alishams-theme="light"] .brand small,
+html[data-alishams-theme="light"] .lead,
+html[data-alishams-theme="light"] .hero p,
+html[data-alishams-theme="light"] .hint,
+html[data-alishams-theme="light"] .muted,
+html[data-alishams-theme="light"] .status,
+html[data-alishams-theme="light"] .notice,
+html[data-alishams-theme="light"] footer,
+html[data-alishams-theme="light"] .footer{color:#647a91!important}
+html[data-alishams-theme="light"] .eyebrow,
+html[data-alishams-theme="light"] .hero .eyebrow{color:#2586cf!important}
+html[data-alishams-theme="light"] .panel,
+html[data-alishams-theme="light"] .glass,
+html[data-alishams-theme="light"] .formbox,
+html[data-alishams-theme="light"] .side,
+html[data-alishams-theme="light"] .lookup-panel,
+html[data-alishams-theme="light"] .statement,
+html[data-alishams-theme="light"] .credential-box,
+html[data-alishams-theme="light"] .hub-modal,
+html[data-alishams-theme="light"] .chat-workspace,
+html[data-alishams-theme="light"] .conversation-rail,
+html[data-alishams-theme="light"] .chat-panel,
+html[data-alishams-theme="light"] .chat-head,
+html[data-alishams-theme="light"] .composer-wrap,
+html[data-alishams-theme="light"] .guest-access{
+ color:#20364d!important;background:linear-gradient(145deg,#fff,#f2f7fc)!important;
+ border-color:#d9e6f1!important;box-shadow:0 16px 42px rgba(34,77,118,.075)!important;
+}
+html[data-alishams-theme="light"] .formbox:before{background:linear-gradient(135deg,rgba(50,145,218,.045),transparent 45%,rgba(151,126,226,.035))!important}
+html[data-alishams-theme="light"] .panel h2,
+html[data-alishams-theme="light"] .hub-modal h2,
+html[data-alishams-theme="light"] .side-head h3,
+html[data-alishams-theme="light"] .hero h1,
+html[data-alishams-theme="light"] .hub-intro h1{color:#192e44!important}
+html[data-alishams-theme="light"] .hero h1 em,
+html[data-alishams-theme="light"] .hub-intro h1 em{color:#2789d5!important}
+html[data-alishams-theme="light"] .field label,
+html[data-alishams-theme="light"] .field>label,
+html[data-alishams-theme="light"] .field>span,
+html[data-alishams-theme="light"] .hub-modal label,
+html[data-alishams-theme="light"] .terms,
+html[data-alishams-theme="light"] .choice-copy,
+html[data-alishams-theme="light"] .toggle,
+html[data-alishams-theme="light"] .summary{color:#314b65!important}
+html[data-alishams-theme="light"] input:not([type=checkbox]):not([type=radio]),
+html[data-alishams-theme="light"] textarea,
+html[data-alishams-theme="light"] select,
+html[data-alishams-theme="light"] .field input,
+html[data-alishams-theme="light"] .field textarea,
+html[data-alishams-theme="light"] .field select,
+html[data-alishams-theme="light"] .refrow input,
+html[data-alishams-theme="light"] .hub-modal input,
+html[data-alishams-theme="light"] .hub-modal textarea,
+html[data-alishams-theme="light"] .hub-modal select,
+html[data-alishams-theme="light"] .search-wrap input,
+html[data-alishams-theme="light"] .composer textarea,
+html[data-alishams-theme="light"] .lookup-panel input{
+ color:#20364d!important;background:#fff!important;border-color:#d3e1ed!important;
+ box-shadow:inset 0 1px 2px rgba(31,68,103,.025);
+}
+html[data-alishams-theme="light"] input::placeholder,
+html[data-alishams-theme="light"] textarea::placeholder,
+html[data-alishams-theme="light"] .field input::placeholder,
+html[data-alishams-theme="light"] .field textarea::placeholder{color:#91a1b2!important;opacity:1}
+html[data-alishams-theme="light"] input:focus,
+html[data-alishams-theme="light"] textarea:focus,
+html[data-alishams-theme="light"] select:focus,
+html[data-alishams-theme="light"] .field input:focus,
+html[data-alishams-theme="light"] .field textarea:focus,
+html[data-alishams-theme="light"] .field select:focus{
+ border-color:#70b6e8!important;box-shadow:0 0 0 3px rgba(54,145,213,.12)!important;outline:none;
+}
+html[data-alishams-theme="light"] .choice label,
+html[data-alishams-theme="light"] .toggle,
+html[data-alishams-theme="light"] .stepitem,
+html[data-alishams-theme="light"] .side-note,
+html[data-alishams-theme="light"] .summary,
+html[data-alishams-theme="light"] .stat,
+html[data-alishams-theme="light"] .message,
+html[data-alishams-theme="light"] .event,
+html[data-alishams-theme="light"] .security-note,
+html[data-alishams-theme="light"] .filebox,
+html[data-alishams-theme="light"] .domain-preview,
+html[data-alishams-theme="light"] .category-menu,
+html[data-alishams-theme="light"] .filter-dialog{
+ color:#304b65!important;background:linear-gradient(145deg,#fff,#f4f8fc)!important;border-color:#dce7f0!important;
+}
+html[data-alishams-theme="light"] .choice label:hover,
+html[data-alishams-theme="light"] .stepitem.active,
+html[data-alishams-theme="light"] .choice input:checked+label{
+ color:#185f99!important;background:linear-gradient(120deg,#e7f3ff,#f3f8ff)!important;border-color:#8fc4e9!important;
+ box-shadow:0 8px 22px rgba(39,119,184,.08)!important;
+}
+html[data-alishams-theme="light"] .stepitem.done,
+html[data-alishams-theme="light"] .choice-copy small{color:#6b8298!important}
+html[data-alishams-theme="light"] .num,
+html[data-alishams-theme="light"] .choice-icon,
+html[data-alishams-theme="light"] .panel-head .number,
+html[data-alishams-theme="light"] .security-icon,
+html[data-alishams-theme="light"] .guest-icon,
+html[data-alishams-theme="light"] .empty-orbit{
+ color:#267fc2!important;background:#e8f3fd!important;border-color:#cfe4f4!important;
+}
+html[data-alishams-theme="light"] .choice-icon img,
+html[data-alishams-theme="light"] .step-icon,
+html[data-alishams-theme="light"] .side-icon img,
+html[data-alishams-theme="light"] .hero-badges img{filter:none!important}
+html[data-alishams-theme="light"] .btn,
+html[data-alishams-theme="light"] button.btn,
+html[data-alishams-theme="light"] .btn-primary,
+html[data-alishams-theme="light"] .new-btn,
+html[data-alishams-theme="light"] .modal-submit,
+html[data-alishams-theme="light"] .primary{
+ color:#fff!important;background:linear-gradient(110deg,#2995df,#57b0ef)!important;border-color:#2995df!important;
+ box-shadow:0 8px 22px rgba(41,149,223,.16);
+}
+html[data-alishams-theme="light"] .secondary,
+html[data-alishams-theme="light"] .btn-secondary,
+html[data-alishams-theme="light"] .top-link,
+html[data-alishams-theme="light"] .icon-btn,
+html[data-alishams-theme="light"] .menu-toggle{
+ color:#31536f!important;background:#fff!important;border-color:#d5e3ef!important;
+}
+html[data-alishams-theme="light"] .badge,
+html[data-alishams-theme="light"] .status-chip,
+html[data-alishams-theme="light"] .secure-pill,
+html[data-alishams-theme="light"] .hero-badges span{
+ color:#2176b4!important;background:#eaf5fd!important;border-color:#d0e6f5!important;
+}
+html[data-alishams-theme="light"] .notice.error{color:#a33e43!important;background:#fff0f0!important;border-color:#f1c9ca!important}
+html[data-alishams-theme="light"] .notice.success{color:#187653!important;background:#eaf8f1!important;border-color:#c5e9d6!important}
+html[data-alishams-theme="light"] .message,
+html[data-alishams-theme="light"] .bubble{color:#29445e!important;background:#fff!important;border-color:#dce7f0!important}
+html[data-alishams-theme="light"] .bubble p,
+html[data-alishams-theme="light"] .bubble-top strong,
+html[data-alishams-theme="light"] .chat-heading strong,
+html[data-alishams-theme="light"] .conversation-title,
+html[data-alishams-theme="light"] .chat-empty h2,
+html[data-alishams-theme="light"] .guest-access strong{color:#213a53!important}
+html[data-alishams-theme="light"] .bubble-top time,
+html[data-alishams-theme="light"] .conversation-preview,
+html[data-alishams-theme="light"] .conversation-side time,
+html[data-alishams-theme="light"] .chat-heading span,
+html[data-alishams-theme="light"] .chat-empty p,
+html[data-alishams-theme="light"] .composer-hint,
+html[data-alishams-theme="light"] .guest-access p{color:#73889d!important}
+html[data-alishams-theme="light"] .conversation-item{color:#2a4661!important}
+html[data-alishams-theme="light"] .conversation-item:hover,
+html[data-alishams-theme="light"] .conversation-item.selected{background:#eaf4fc!important;border-color:#d1e5f4!important}
+html[data-alishams-theme="light"] .composer{background:#fff!important;border-color:#d5e3ef!important}
+html[data-alishams-theme="light"] .chat-stream{scrollbar-color:#c2d9eb transparent}
+html[data-alishams-theme="light"] .modal-backdrop,
+html[data-alishams-theme="light"] .credential-backdrop{background:rgba(23,43,64,.42)!important}
+html[data-alishams-theme="light"] .hub-modal,
+html[data-alishams-theme="light"] .credential-box{background:linear-gradient(145deg,#fff,#f3f8fd)!important}
+html[data-alishams-theme="light"] .credential-value{color:#24425e!important;background:#edf4fa!important;border-color:#d6e4ef!important}
+html[data-alishams-theme="light"] .category-option{color:#304b65!important}
+html[data-alishams-theme="light"] .category-option:hover,
+html[data-alishams-theme="light"] .category-option[aria-selected="true"]{color:#176fae!important;background:#e8f3fc!important}
+html[data-alishams-theme="light"] .top-link:hover{color:#1879be!important;background:#f1f8fe!important}
+html[data-alishams-theme="light"] .domain-preview strong,
+html[data-alishams-theme="light"] .price,
+html[data-alishams-theme="light"] .money{color:#1f75b7!important}
+html[data-alishams-theme="light"] .progress-label,
+html[data-alishams-theme="light"] .progressHead,
+html[data-alishams-theme="light"] .progressHead strong{color:#3b5873!important}
+html[data-alishams-theme="light"] .bar{background:#e3edf5!important}
+html[data-alishams-theme="light"] .bar i{background:linear-gradient(90deg,#9b8ae8,#319be2)!important}
+html[data-alishams-theme="light"] .toast{color:#17664d!important;background:#edfaf4!important;border-color:#c5ead8!important;box-shadow:0 12px 35px rgba(35,85,68,.13)!important}
+html[data-alishams-theme="light"] .secure-pill i,
+html[data-alishams-theme="light"] .live-dot,
+html[data-alishams-theme="light"] .identity-dot{background:#28a47b!important;box-shadow:none!important}
+html[data-alishams-theme="light"] .bubble-avatar,
+html[data-alishams-theme="light"] .avatar-mark,
+html[data-alishams-theme="light"] .conversation-avatar{color:#267fc2!important;background:#e5f2fc!important;border-color:#d1e5f4!important}
+html[data-alishams-theme="light"] .from-owner .bubble{background:#edf6ff!important;border-color:#d1e5f4!important}
+html[data-alishams-theme="light"] .from-owner .bubble-top strong{color:#226da8!important}
+html[data-alishams-theme="light"] .status-chip.closed{color:#71849a!important;background:#f1f5f8!important;border-color:#dce5ed!important}
+html[data-alishams-theme="light"] .footer{border-color:#dce7f1!important}
+@media(max-width:720px){
+ html[data-alishams-theme="light"] .chat-workspace{height:auto;min-height:520px;grid-template-columns:1fr!important}
+ html[data-alishams-theme="light"] .conversation-rail{max-height:240px;border-left:0;border-bottom:1px solid #dce7f1}
+ html[data-alishams-theme="light"] .chat-panel{min-height:360px}
+}
+@media(max-width:560px){
+ html[data-alishams-theme="light"] .formgrid,
+ html[data-alishams-theme="light"] .details,
+ html[data-alishams-theme="light"] .stats{grid-template-columns:1fr!important}
+ html[data-alishams-theme="light"] .panel{border-radius:18px}
+}
