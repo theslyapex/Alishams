@@ -599,3 +599,181 @@ html[data-alishams-theme="light"] .site-shared-header .alishams-theme-setting-sw
  html[data-alishams-theme="light"] .card,
  html[data-alishams-theme="light"] .plan{box-shadow:0 10px 26px rgba(32,66,103,.07)!important}
 }
+
+/* Inner-page premium light theme: PLUS+, pricing, portfolio, journal and account. */
+html[data-alishams-theme="light"] body{
+  background:radial-gradient(ellipse at 8% 0%,rgba(70,155,235,.10),transparent 34%),radial-gradient(ellipse at 94% 18%,rgba(151,126,226,.09),transparent 30%),#f3f7fc!important;
+  color:#17263a!important;
+}
+html[data-alishams-theme="light"] .hero:before{color:rgba(43,137,219,.055)!important}
+html[data-alishams-theme="light"] .hero-visual:before{background:radial-gradient(circle,rgba(56,151,229,.16),rgba(56,151,229,.035) 50%,transparent 72%)!important}
+html[data-alishams-theme="light"] .hero-orbit,
+html[data-alishams-theme="light"] .orbit-one,
+html[data-alishams-theme="light"] .orbit-two{border-color:rgba(51,143,216,.28)!important}
+html[data-alishams-theme="light"] .hero-seal,
+html[data-alishams-theme="light"] .hero-visual .hero-seal,
+html[data-alishams-theme="light"] .hero-visual .visual-main{
+  color:#eff7ff!important;background:linear-gradient(145deg,#24435f,#14283d 76%)!important;
+  border-color:#8fc5ed!important;box-shadow:0 22px 60px rgba(37,86,128,.22),inset 0 1px rgba(255,255,255,.22)!important;
+}
+html[data-alishams-theme="light"] .seal-overline,
+html[data-alishams-theme="light"] .visual-note,
+html[data-alishams-theme="light"] .note-top,
+html[data-alishams-theme="light"] .note-bottom{color:#e3f1ff!important}
+html[data-alishams-theme="light"] .pricing,
+html[data-alishams-theme="light"] .payment,
+html[data-alishams-theme="light"] .value-copy,
+html[data-alishams-theme="light"] .calculator,
+html[data-alishams-theme="light"] .compare,
+html[data-alishams-theme="light"] .level-gate{
+  color:#1b3047!important;background:linear-gradient(145deg,#fff,#f0f6fd)!important;
+  border-color:#cfe0ef!important;box-shadow:0 18px 48px rgba(31,75,119,.09)!important;
+}
+html[data-alishams-theme="light"] .price-label,
+html[data-alishams-theme="light"] .side-title,
+html[data-alishams-theme="light"] .payment-head h3,
+html[data-alishams-theme="light"] .benefit h3,
+html[data-alishams-theme="light"] .value-copy h3,
+html[data-alishams-theme="light"] .section-title{color:#1b3047!important}
+html[data-alishams-theme="light"] .price,
+html[data-alishams-theme="light"] .price-main,
+html[data-alishams-theme="light"] .calc-result,
+html[data-alishams-theme="light"] .value-list strong{color:#1e5f9d!important}
+html[data-alishams-theme="light"] .price-sub,
+html[data-alishams-theme="light"] .price-points span,
+html[data-alishams-theme="light"] .discount-line,
+html[data-alishams-theme="light"] .benefit p,
+html[data-alishams-theme="light"] .step p,
+html[data-alishams-theme="light"] .side-foot,
+html[data-alishams-theme="light"] .payment-panel-caption,
+html[data-alishams-theme="light"] .fine,
+html[data-alishams-theme="light"] .notice{color:#63788e!important}
+html[data-alishams-theme="light"] .price-side{background:linear-gradient(150deg,#eaf4fd,#f8fbff)!important;border-color:#d5e4f1!important}
+html[data-alishams-theme="light"] .benefit,
+html[data-alishams-theme="light"] .step,
+html[data-alishams-theme="light"] .value-list li,
+html[data-alishams-theme="light"] .compare-wrap,
+html[data-alishams-theme="light"] .payment-method-panel,
+html[data-alishams-theme="light"] .transfer-card,
+html[data-alishams-theme="light"] .side-foot{
+  color:#263e56!important;background:linear-gradient(145deg,#fff,#f4f8fd)!important;
+  border-color:#dce8f2!important;box-shadow:0 10px 26px rgba(35,75,112,.055)!important;
+}
+html[data-alishams-theme="light"] .benefit-icon,
+html[data-alishams-theme="light"] .step i,
+html[data-alishams-theme="light"] .gate-icon{color:#247fc7!important;background:#e5f2ff!important}
+html[data-alishams-theme="light"] .discount-line strong,
+html[data-alishams-theme="light"] .card-number,
+html[data-alishams-theme="light"] .card-owner{color:#245b8c!important}
+html[data-alishams-theme="light"] .secure-pill{color:#167c69!important;background:#e7f8f2!important;border-color:#bde9da!important}
+html[data-alishams-theme="light"] .payment .primary,
+html[data-alishams-theme="light"] .actions .primary,
+html[data-alishams-theme="light"] .bottom-cta .primary{color:#fff!important}
+html[data-alishams-theme="light"] .custom-brand-offer,
+html[data-alishams-theme="light"] .economic-package-banner,
+html[data-alishams-theme="light"] .package-price-card,
+html[data-alishams-theme="light"] .package-pricing-grid .package-price-card,
+html[data-alishams-theme="light"] .service-card,
+html[data-alishams-theme="light"] .featured-card,
+html[data-alishams-theme="light"] .project,
+html[data-alishams-theme="light"] .instagram-hub{
+  color:#1b3047!important;background:linear-gradient(150deg,#fff,#f1f7fd)!important;
+  border-color:#d7e5f1!important;box-shadow:0 13px 34px rgba(35,75,112,.075)!important;
+}
+html[data-alishams-theme="light"] .package-price-card h3,
+html[data-alishams-theme="light"] .service-card h3,
+html[data-alishams-theme="light"] .featured-info h3,
+html[data-alishams-theme="light"] .project h3,
+html[data-alishams-theme="light"] .card h3{color:#1b3047!important}
+html[data-alishams-theme="light"] .package-price-card p,
+html[data-alishams-theme="light"] .service-card p,
+html[data-alishams-theme="light"] .featured-info p,
+html[data-alishams-theme="light"] .project p,
+html[data-alishams-theme="light"] .instagram-hub-copy p{color:#63788e!important}
+html[data-alishams-theme="light"] .filter-toolbar,
+html[data-alishams-theme="light"] .filterbar,
+html[data-alishams-theme="light"] .toolbar,
+html[data-alishams-theme="light"] .sort-picker-menu,
+html[data-alishams-theme="light"] .filter-dialog,
+html[data-alishams-theme="light"] .filter-modal,
+html[data-alishams-theme="light"] .filter-popup,
+html[data-alishams-theme="light"] .sort-picker-menu,
+html[data-alishams-theme="light"] .filter-options,
+html[data-alishams-theme="light"] .filter-option,
+html[data-alishams-theme="light"] .sort-picker-option{
+  color:#263e56!important;background:#fff!important;border-color:#dce7f1!important;
+}
+html[data-alishams-theme="light"] .filter-trigger,
+html[data-alishams-theme="light"] .sort-picker-trigger,
+html[data-alishams-theme="light"] .sort-native,
+html[data-alishams-theme="light"] .filter-option,
+html[data-alishams-theme="light"] .sort-picker-option{color:#435c75!important}
+html[data-alishams-theme="light"] .filter-option.selected,
+html[data-alishams-theme="light"] .sort-picker-option.selected,
+html[data-alishams-theme="light"] .filter.active{background:#e8f3ff!important;color:#176fc5!important}
+html[data-alishams-theme="light"] .featured-image,
+html[data-alishams-theme="light"] .thumb,
+html[data-alishams-theme="light"] .visual-glow{background-color:#e9f3fc!important}
+html[data-alishams-theme="light"] .cat,
+html[data-alishams-theme="light"] .tag,
+html[data-alishams-theme="light"] .badge{color:#236fae!important;background:#e8f3ff!important;border-color:#cfe3f4!important}
+html[data-alishams-theme="light"] .account-menu-icon,
+html[data-alishams-theme="light"] .nav-icon,
+html[data-alishams-theme="light"] .activity-icon,
+html[data-alishams-theme="light"] .project-payment-icon{color:#277fc2!important}
+html[data-alishams-theme="light"] .account-nav-heading,
+html[data-alishams-theme="light"] .nav-group-title,
+html[data-alishams-theme="light"] .account-menu-label,
+html[data-alishams-theme="light"] .nav-copy,
+html[data-alishams-theme="light"] .finance-entry,
+html[data-alishams-theme="light"] .finance-kpi,
+html[data-alishams-theme="light"] .finance-project,
+html[data-alishams-theme="light"] .activity-event,
+html[data-alishams-theme="light"] .activity-session,
+html[data-alishams-theme="light"] .notification-source,
+html[data-alishams-theme="light"] .request-thread-entry,
+html[data-alishams-theme="light"] .document-entry,
+html[data-alishams-theme="light"] .club-stat,
+html[data-alishams-theme="light"] .wca-metric{
+  color:#263e56!important;
+}
+html[data-alishams-theme="light"] .dashboard,
+html[data-alishams-theme="light"] .panel-grid,
+html[data-alishams-theme="light"] .profile-grid,
+html[data-alishams-theme="light"] .finance-overview,
+html[data-alishams-theme="light"] .club-hero,
+html[data-alishams-theme="light"] .website-care-account-card,
+html[data-alishams-theme="light"] .plus-dashboard-hero,
+html[data-alishams-theme="light"] .account-level-card,
+html[data-alishams-theme="light"] .account-dialog,
+html[data-alishams-theme="light"] .offer-dialog-inner{
+  color:#1b3047!important;background:linear-gradient(145deg,#fff,#f2f7fc)!important;border-color:#d7e5f1!important;
+  box-shadow:0 14px 38px rgba(35,75,112,.07)!important;
+}
+html[data-alishams-theme="light"] .tab,
+html[data-alishams-theme="light"] .nav-group-items .tab{color:#526b84!important}
+html[data-alishams-theme="light"] .tab.active{color:#176fc5!important;background:#e5f2ff!important;border-color:#c7e1f7!important}
+html[data-alishams-theme="light"] .plus-emblem{background:linear-gradient(145deg,#e8f4ff,#d8eaff)!important;color:#247fc7!important}
+html[data-alishams-theme="light"] .plus-kicker,
+html[data-alishams-theme="light"] .account-header-level{color:#247fc7!important}
+html[data-alishams-theme="light"] .activity-timeline:before{background:#d8e6f2!important}
+html[data-alishams-theme="light"] .empty,
+html[data-alishams-theme="light"] .portfolio-empty{color:#71859a!important}
+html[data-alishams-theme="light"] .search input,
+html[data-alishams-theme="light"] .search-field,
+html[data-alishams-theme="light"] .filter-control,
+html[data-alishams-theme="light"] .calc-picker-trigger,
+html[data-alishams-theme="light"] .calc-picker-popup,
+html[data-alishams-theme="light"] .calc-picker-list,
+html[data-alishams-theme="light"] .calc-field input{color:#263e56!important;background:#fff!important;border-color:#d8e5f0!important}
+html[data-alishams-theme="light"] .footer,
+html[data-alishams-theme="light"] .foot,
+html[data-alishams-theme="light"] .closing-cta,
+html[data-alishams-theme="light"] .cta{border-color:#d4e2ee!important}
+@media(max-width:760px){
+ html[data-alishams-theme="light"] .pricing{grid-template-columns:1fr!important;border-radius:22px!important}
+ html[data-alishams-theme="light"] .price-side{border-right:0!important;border-top:1px solid #d5e4f1!important}
+ html[data-alishams-theme="light"] .benefits{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html[data-alishams-theme="light"] .benefit{min-height:175px!important;padding:17px 14px!important}
+ html[data-alishams-theme="light"] .account-tabs{scrollbar-color:#b7d4ed transparent}
+}
