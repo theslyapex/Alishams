@@ -1,11 +1,10 @@
 (function(){
-  if(!document.querySelector('link[href*="alishams-theme.css"]')){
-    var link=document.createElement('link');link.rel='stylesheet';link.href='/alishams-theme.css?v=2026121501';link.dataset.alishamsThemeStyle='true';(document.head||document.documentElement).appendChild(link);
-  }
-  if(!document.querySelector('script[src*="alishams-theme.js"]')){
-    window.__alishamsThemeLoaderAdded=true;
-    var script=document.createElement('script');script.src='/alishams-theme.js?v=2026121501';script.defer=true;script.dataset.alishamsThemeScript='true';(document.head||document.documentElement).appendChild(script);
-  }
+  var link=document.querySelector('link[href*="alishams-theme.css"]');
+  if(!link){link=document.createElement('link');link.rel='stylesheet';(document.head||document.documentElement).appendChild(link);}
+  link.href='/alishams-theme.css?v=2026122302';link.dataset.alishamsThemeStyle='true';
+  var script=document.querySelector('script[src*="alishams-theme.js"]');
+  if(!script){window.__alishamsThemeLoaderAdded=true;script=document.createElement('script');script.defer=true;(document.head||document.documentElement).appendChild(script);}
+  script.src='/alishams-theme.js?v=2026122302';script.dataset.alishamsThemeScript='true';
 })();
 (function(){
   if (document.querySelector('script[data-alishams-click-sound]')) return;
