@@ -65,7 +65,7 @@
     document.querySelectorAll('.alishams-theme-setting-switch').forEach(b=>{b.setAttribute('aria-checked',String(mode==='light'));b.title=mode==='light'?'تم روشن فعال است':'تم تیره فعال است'});
     document.querySelectorAll('.alishams-theme-setting-state').forEach(s=>s.textContent=mode==='light'?'روشن · سفید لوکس و آبی زنده':'تیره · هویت اصلی استودیو');
   }
-  const LOGO_ZONE = '.light-home-hero__monogram,.brand-logo,.ticker-logo,.principle-logo,.logo-specimen,.logo-specimen-main,[class*="logo-container"],[class*="logo-wrap"],[class*="logo-frame"]';
+  const LOGO_ZONE = '.brand-logo,.ticker-logo,.principle-logo,.logo-specimen,.logo-specimen-main,[class*="logo-container"],[class*="logo-wrap"],[class*="logo-frame"]';
   function applyLight(el) {
     if(!(el instanceof Element) || el.closest('script,style,noscript,svg,canvas,video,audio,img,picture')) return;
     // White logo artwork must retain a dark, high-contrast backing in light mode.
