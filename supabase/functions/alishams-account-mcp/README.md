@@ -25,11 +25,11 @@ Read-only customer tools:
 
 ## Deployment prerequisites
 
-1. Enable Supabase Auth OAuth 2.1 in Authentication > OAuth Server.
-2. Configure the OAuth consent/authorization UI and require explicit user approval.
-3. Decide whether dynamic client registration is enabled. If enabled, require approval and monitor client registrations.
-4. Deploy this function with `verify_jwt = false`; the function's OAuth middleware validates the user access token.
-5. Test with two separate customer accounts and confirm that neither can see the other's data.
+1. Publish `oauth-consent.html` and `oauth-access.html` from this branch to `https://alishams.ir`.
+2. In Supabase Dashboard > Authentication > OAuth Server, enable OAuth 2.1 and set Authorization Path to `/oauth-consent.html`.
+3. Keep dynamic client registration disabled until the intended ChatGPT client-registration path is confirmed. If it is enabled later, require explicit user consent and monitor registrations.
+4. The MCP Edge Function is already deployed with `verify_jwt = false`; its OAuth middleware validates each user's access token before any tool runs.
+5. Test with two separate customer accounts and confirm that neither can see the other's data. Test access revocation through `oauth-access.html`.
 
 Endpoint after deployment:
 
