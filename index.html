@@ -2567,6 +2567,7 @@ img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
      <div><span class="all-portfolio-carousel-kicker">SELECTED WORKS</span><h3>تازه‌ترین نمونه‌کارها</h3><p>برای دیدن پروژه‌های بعدی، افقی بکشید.</p></div>
      <span class="all-portfolio-carousel-count" id="homePortfolioCount">در حال بارگذاری…</span>
     </div>
+    <div class="home-portfolio-toolbar"><span class="home-portfolio-hint">برای مرور نمونه‌کارها از دکمه‌های قبلی و بعدی استفاده کنید <b aria-hidden="true">←</b></span><div class="home-portfolio-controls" aria-label="کنترل نمایش نمونه‌کارها"><button class="home-portfolio-btn" type="button" data-home-portfolio-prev aria-label="نمایش نمونه‌کار قبلی"> <span aria-hidden="true">←</span> قبلی</button><span class="home-portfolio-progress" id="homePortfolioProgress" aria-live="polite">۱ / ۱۰</span><button class="home-portfolio-btn" type="button" data-home-portfolio-next aria-label="نمایش نمونه‌کار بعدی">بعدی <span aria-hidden="true">→</span></button></div></div>
     <div class="all-portfolio-rail" id="homePortfolioRail" tabindex="0" aria-label="نمونه‌کارها، برای مرور افقی بکشید">
      <div class="all-portfolio-loading">در حال دریافت نمونه‌کارها…</div>
     </div>
@@ -5907,6 +5908,17 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
 #all-portfolio-promo .home-portfolio-card--all p{margin:0;color:#b1b8c2;font-size:11px;line-height:2}
 #all-portfolio-promo .home-portfolio-card--all .home-portfolio-open{width:100%;font-size:11px}
 #all-portfolio-promo .all-portfolio-loading{width:100%;padding:30px 12px;text-align:center;color:#aab0bc;font-size:12px}
+#all-portfolio-promo .home-portfolio-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 11px}
+#all-portfolio-promo .home-portfolio-hint{color:#9da4b1;font-size:10px}
+#all-portfolio-promo .home-portfolio-controls{display:flex;align-items:center;gap:9px;direction:ltr}
+#all-portfolio-promo .home-portfolio-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:7px 13px;border:1px solid #d9ff7245;border-radius:12px;background:linear-gradient(135deg,#d9ff7218,#b6a0ff12);color:var(--ink);font:700 11px Estedad,Tahoma,sans-serif;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+#all-portfolio-promo .home-portfolio-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#d9ff72a8;background:#d9ff7220}
+#all-portfolio-promo .home-portfolio-btn:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+#all-portfolio-promo .home-portfolio-btn:disabled{opacity:.35;cursor:not-allowed}
+#all-portfolio-promo .home-portfolio-btn span{font:700 16px Manrope;color:var(--lime)}
+#all-portfolio-promo .home-portfolio-progress{min-width:42px;text-align:center;color:var(--muted);font:600 10px Manrope,sans-serif}
+@media(max-width:760px){#all-portfolio-promo .home-portfolio-toolbar{display:none!important}}
+@media(prefers-reduced-motion:reduce){#all-portfolio-promo .home-portfolio-btn{transition:none!important}}
 @media(max-width:760px){
  #all-portfolio-promo{padding-block:42px}
  #all-portfolio-promo .all-portfolio-panel{padding:20px 15px;border-radius:24px}
@@ -5931,6 +5943,22 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
  frame.setAttribute('aria-hidden','true');
  frame.style.cssText='position:fixed;left:-2000px;top:0;width:1280px;height:1000px;opacity:0;pointer-events:none;border:0;z-index:-1';
  var rendered=[];
+ var prevButton=document.querySelector('[data-home-portfolio-prev]');
+ var nextButton=document.querySelector('[data-home-portfolio-next]');
+ var progress=document.getElementById('homePortfolioProgress');
+ var activeIndex=0;
+ function portfolioCards(){return Array.prototype.slice.call(rail.querySelectorAll('.home-portfolio-card:not(.home-portfolio-card--all)'))}
+ function showPortfolio(index){
+  var cards=portfolioCards();
+  if(!cards.length)return;
+  activeIndex=Math.max(0,Math.min(index,cards.length-1));
+  cards[activeIndex].scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'});
+  if(progress)progress.textContent=(activeIndex+1)+' / '+cards.length;
+  if(prevButton)prevButton.disabled=activeIndex===0;
+  if(nextButton)nextButton.disabled=activeIndex===cards.length-1;
+ }
+ if(prevButton&&!prevButton.dataset.bound){prevButton.dataset.bound='1';prevButton.addEventListener('click',function(){showPortfolio(activeIndex-1)})}
+ if(nextButton&&!nextButton.dataset.bound){nextButton.dataset.bound='1';nextButton.addEventListener('click',function(){showPortfolio(activeIndex+1)})}
  function makeCard(source){
   var link=document.createElement('a');
   link.className='home-portfolio-card';
@@ -5976,7 +6004,8 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
    var desc=document.createElement('p');desc.textContent='برای دیدن تمام پروژه‌ها، دسته‌بندی‌ها و جزئیات هر اثر وارد گالری کامل شو.';
    var action=document.createElement('span');action.className='home-portfolio-open';action.textContent='ورود به گالری کامل';var arrow=document.createElement('b');arrow.textContent='↗';action.appendChild(arrow);
    all.append(icon,title,desc,action);rail.appendChild(all);
-   if(count)count.textContent='۱۰ نمونه‌کار + گالری کامل';
+   if(count)count.textContent=items.length+' نمونه‌کار + گالری کامل';
+   activeIndex=0;showPortfolio(0);
   }catch(error){console.warn('Homepage portfolio rail could not be updated:',error)}
  }
  frame.addEventListener('load',function(){
