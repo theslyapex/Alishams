@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <meta name="robots" content="noindex,nofollow">
+  <title>تأیید اتصال به حساب | Alishams Digital Studio</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1018;--panel:#111a26;--line:#263548;--text:#f2f6fb;--muted:#a5b2c2;--accent:#a3e635;--blue:#78b7ff;--danger:#ff8c8c}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1d3650 0,transparent 52%),var(--bg);color:var(--text);font-family:Estedad, sans-serif;display:grid;place-items:center;padding:24px}
+    main{width:min(100%,620px)}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 22px;width:max-content;max-width:100%;color:var(--text);text-decoration:none}.brand img{width:48px;height:48px;object-fit:contain}.brand span{font-size:13px;font-weight:800;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:0;margin-top:3px}
+    .card{background:linear-gradient(145deg,rgba(23,35,50,.98),rgba(14,22,33,.98));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 80px #0007}
+    .eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.08em}.icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;background:#a3e63518;border:1px solid #a3e63545;color:var(--accent);font-size:28px;margin-bottom:18px}
+    h1{font-size:clamp(22px,4vw,30px);margin:9px 0 8px}p{color:var(--muted);line-height:1.9;font-size:14px;margin:0 0 18px}
+    .client{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#ffffff06;margin:22px 0}.client-mark{width:42px;height:42px;border-radius:13px;background:#78b7ff18;color:var(--blue);display:grid;place-items:center;font-size:20px}.client-name{font-weight:700}.client-uri{font-size:12px;color:var(--muted);direction:ltr;text-align:right;overflow-wrap:anywhere}
+    .section{border-top:1px solid var(--line);padding-top:18px;margin-top:18px}.section h2{font-size:15px;margin:0 0 10px}.permissions{display:grid;gap:10px}.permission{display:flex;gap:10px;align-items:flex-start;color:#dce5ef;font-size:13px;line-height:1.8}.check{color:var(--accent);font-weight:800}
+    .scope{display:inline-flex;padding:5px 9px;border:1px solid var(--line);border-radius:9px;color:var(--muted);font-size:11px;margin:3px 3px 0 0;direction:ltr}
+    .notice{display:none;padding:12px 14px;border-radius:12px;margin:18px 0;font-size:13px;line-height:1.8;background:#ff8c8c12;border:1px solid #ff8c8c55;color:#ffd0d0}.notice.show{display:block}
+    .actions{display:flex;gap:10px;margin-top:26px}.btn{border:0;border-radius:13px;padding:13px 18px;font:700 14px Estedad;cursor:pointer;flex:1}.approve{background:var(--accent);color:#17210a}.deny{background:#ffffff0a;color:var(--text);border:1px solid var(--line)}.btn:disabled{opacity:.5;cursor:wait}
+    .links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:20px}.links a{font-size:12px;color:var(--blue);text-decoration:none}.footer{text-align:center;color:#718096;font-size:11px;margin:18px 0 0}
+    [hidden]{display:none!important}
+    @media(max-width:480px){body{padding:14px}.actions{flex-direction:column-reverse}.btn{width:100%}.brand{margin-bottom:16px}}
+  </style>
+</head>
+<body>
+  <main>
+    <a class="brand" href="/" aria-label="استودیو دیجیتال علی شمس">
+      <img src="/assets/images/alishams-studio-logo.png" alt="">
+      <span>ALISHAMS DIGITAL STUDIO<small>فضای اختصاصی مشتریان</small></span>
+    </a>
+    <section class="card">
+      <div class="icon" aria-hidden="true">⌁</div>
+      <div class="eyebrow">SECURE ACCOUNT CONNECTION</div>
+      <h1>تأیید دسترسی به حساب کاربری</h1>
+      <p>یک برنامه درخواست اتصال به حساب استودیو دیجیتال علی شمس را ارسال کرده است. قبل از ادامه، نام برنامه و اطلاعاتی را که می‌تواند مشاهده کند بررسی کن.</p>
+      <div id="clientCard" class="client" hidden>
+        <div class="client-mark" aria-hidden="true">↗</div>
+        <div>
+          <div id="clientName" class="client-name"></div>
+          <div id="clientUri" class="client-uri"></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>اطلاعاتی که در دسترس برنامه قرار می‌گیرد</h2>
+        <div class="permissions">
+          <div class="permission"><span class="check">✓</span><span>اطلاعات پایه پروفایل و ایمیل حساب</span></div>
+          <div class="permission"><span class="check">✓</span><span>سفارش‌ها، وضعیت و تاریخچه عمومی آن‌ها</span></div>
+          <div class="permission"><span class="check">✓</span><span>پروژه‌ها، میزان پیشرفت، پیام‌ها و درخواست‌های اصلاح</span></div>
+          <div class="permission"><span class="check">✓</span><span>سوابق پرداخت مرتبط با پروژه‌های خودت</span></div>
+          <div class="permission"><span class="check">✓</span><span>گفت‌وگوهای پشتیبانی، اعلان‌ها و مشخصات فایل‌های پروژه</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <h2>محدودیت‌های دسترسی</h2>
+        <p>این اتصال در نسخه فعلی فقط خواندنی است. رمز عبور، کلید خصوصی پیگیری، یادداشت‌های داخلی مدیریت، مسیرهای ذخیره‌سازی و محتوای فایل‌های خصوصی در اختیار برنامه قرار نمی‌گیرند. هیچ تغییری در سفارش یا پروژه انجام نمی‌شود.</p>
+      </div>
+      <div id="scopeSection" class="section" hidden>
+        <h2>مجوزهای هویتی درخواستی</h2>
+        <div id="scopes"></div>
+      </div>
+      <div class="section">
+        <h2>اتصال برای کدام حساب است؟</h2>
+        <p id="accountEmail"></p>
+      </div>
+      <div id="notice" class="notice" role="alert"></div>
+      <div id="actions" class="actions" hidden>
+        <button id="approve" class="btn approve" type="button">تأیید و اتصال</button>
+        <button id="deny" class="btn deny" type="button">رد درخواست</button>
+      </div>
+      <div class="links">
+        <a href="/oauth-access.html">مدیریت اتصال‌های فعال</a>
+        <a href="/account.html">بازگشت به حساب کاربری</a>
+      </div>
+    </section>
+    <div class="footer">اتصال امن با حساب کاربری Alishams Digital Studio</div>
+  </main>
+<script>
+(async function(){
+  const $=id=>document.getElementById(id);
+  const notice=(message)=>{$("notice").textContent=message;$("notice").classList.add("show")};
+  const params=new URLSearchParams(location.search);
+  const authorizationId=params.get("authorization_id");
+  if(!authorizationId){notice("شناسه درخواست اتصال پیدا نشد. فرایند اتصال را از برنامه دوباره شروع کن.");return}
+  const consentPath="/oauth-consent.html?authorization_id="+encodeURIComponent(authorizationId);
+  const loginUrl="/login.html?next="+encodeURIComponent(consentPath);
+  try{
+    if(!window.supabase?.createClient)throw new Error("کتابخانه امن ورود بارگذاری نشد. صفحه را تازه‌سازی کن.");
+    const sb=window.supabase.createClient("https://srfldjfrzmtnlabusssq.supabase.co","sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+    const {data:sessionData,error:sessionError}=await sb.auth.getSession();
+    if(sessionError)throw sessionError;
+    if(!sessionData.session){location.replace(loginUrl);return}
+    const {data:userData,error:userError}=await sb.auth.getUser();
+    if(userError||!userData.user?.email_confirmed_at){location.replace(loginUrl);return}
+    const assurance=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+    if(assurance.data?.nextLevel==="aal2"&&assurance.data?.currentLevel!=="aal2"){location.replace(loginUrl);return}
+    $("accountEmail").textContent=userData.user.email||"";
+    const {data,error}=await sb.auth.oauth.getAuthorizationDetails(authorizationId);
+    if(error)throw error;
+    if(data&&"redirect_url" in data){location.replace(data.redirect_url);return}
+    if(!data||data.user?.id!==userData.user.id){throw new Error("این درخواست اتصال برای حساب واردشده صادر نشده است.")}
+    $("clientName").textContent=data.client?.name||"برنامه ناشناس";
+    const clientUri=String(data.client?.uri||"");
+    if(/^https?:\/\//i.test(clientUri))$("clientUri").textContent=clientUri;
+    else $("clientUri").textContent="نشانی وب‌سایت برنامه ارائه نشده است.";
+    $("clientCard").hidden=false;
+    const scopes=String(data.scope||"").split(/\s+/).filter(Boolean);
+    if(scopes.length){
+      $("scopeSection").hidden=false;
+      const names={openid:"شناسه ورود OpenID",email:"ایمیل",profile:"اطلاعات پایه پروفایل",phone:"شماره تماس",offline_access:"تمدید نشست"};
+      for(const scope of scopes){const el=document.createElement("span");el.className="scope";el.textContent=names[scope]||scope;$("scopes").appendChild(el)}
+    }
+    $("actions").hidden=false;
+    async function decide(allow){
+      $("approve").disabled=true;$("deny").disabled=true;
+      $("approve").textContent=allow?"در حال تأیید…":"در حال پردازش…";
+      try{
+        const result=allow
+          ?await sb.auth.oauth.approveAuthorization(authorizationId,{skipBrowserRedirect:true})
+          :await sb.auth.oauth.denyAuthorization(authorizationId,{skipBrowserRedirect:true});
+        if(result.error)throw result.error;
+        if(!result.data?.redirect_url)throw new Error("نشانی بازگشت از سرویس احراز هویت دریافت نشد.");
+        location.assign(result.data.redirect_url);
+      }catch(error){notice(error.message||"ثبت تصمیم انجام نشد. دوباره تلاش کن.");$("approve").disabled=false;$("deny").disabled=false;$("approve").textContent="تأیید و اتصال"}
+    }
+    $("approve").addEventListener("click",()=>decide(true));
+    $("deny").addEventListener("click",()=>decide(false));
+  }catch(error){console.error("OAuth consent error:",error);notice(error.message||"دریافت جزئیات درخواست اتصال انجام نشد.")}
+})();
+</script>
+</body>
+</html>

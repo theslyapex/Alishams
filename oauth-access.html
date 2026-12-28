@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1018"><meta name="robots" content="noindex,nofollow">
+  <title>مدیریت اتصال‌های حساب | Alishams Digital Studio</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <style>
+    :root{color-scheme:dark;--bg:#0b1018;--panel:#111a26;--line:#263548;--text:#f2f6fb;--muted:#a5b2c2;--accent:#a3e635;--blue:#78b7ff;--danger:#ff8c8c}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#1d3650 0,transparent 52%),var(--bg);color:var(--text);font-family:Estedad,sans-serif;padding:24px}
+    main{width:min(100%,760px);margin:40px auto}.brand{display:flex;align-items:center;gap:12px;margin:0 auto 22px;width:max-content;color:var(--text);text-decoration:none}.brand img{width:48px;height:48px;object-fit:contain}.brand span{font-size:13px;font-weight:800}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;margin-top:3px}
+    .card{background:linear-gradient(145deg,rgba(23,35,50,.98),rgba(14,22,33,.98));border:1px solid var(--line);border-radius:24px;padding:clamp(22px,5vw,38px);box-shadow:0 24px 80px #0007}
+    .eyebrow{color:var(--accent);font-size:11px;font-weight:700;letter-spacing:.08em}h1{font-size:clamp(22px,4vw,30px);margin:9px 0 8px}p{color:var(--muted);line-height:1.9;font-size:14px}
+    .notice{padding:12px 14px;border-radius:12px;margin:18px 0;font-size:13px;line-height:1.8;background:#78b7ff12;border:1px solid #78b7ff44;color:#d8eaff}
+    .grant{border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0;background:#ffffff06;display:flex;gap:16px;align-items:center;justify-content:space-between}.grant-name{font-weight:700}.grant-meta{font-size:12px;color:var(--muted);line-height:1.9;overflow-wrap:anywhere}.revoke{border:1px solid #ff8c8c66;background:#ff8c8c12;color:#ffc2c2;border-radius:11px;padding:9px 13px;font:600 12px Estedad;cursor:pointer;white-space:nowrap}.revoke:disabled{opacity:.5;cursor:wait}
+    .empty{padding:24px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:14px}.links{display:flex;justify-content:space-between;gap:12px;margin-top:20px;flex-wrap:wrap}.links a{font-size:12px;color:var(--blue);text-decoration:none}
+    [hidden]{display:none!important}@media(max-width:560px){body{padding:14px}.grant{align-items:flex-start;flex-direction:column}.revoke{width:100%}}
+  </style>
+</head>
+<body>
+<main>
+  <a class="brand" href="/"><img src="/assets/images/alishams-studio-logo.png" alt=""><span>ALISHAMS DIGITAL STUDIO<small>فضای اختصاصی مشتریان</small></span></a>
+  <section class="card">
+    <div class="eyebrow">ACCOUNT SECURITY</div>
+    <h1>اتصال‌های مجاز حساب کاربری</h1>
+    <p>در این صفحه می‌توانی برنامه‌هایی را ببینی که به حساب Alishams متصل شده‌اند. با لغو هر اتصال، مجوز و نشست‌های فعال همان برنامه باطل می‌شود.</p>
+    <div id="status" class="notice">در حال بررسی نشست کاربری…</div>
+    <div id="grants"></div>
+    <div class="links"><a href="/account.html">بازگشت به حساب</a><a href="/oauth-consent.html">اطلاعات مجوزهای اتصال</a></div>
+  </section>
+</main>
+<script>
+(async function(){
+ const $=id=>document.getElementById(id);
+ const status=(message)=>{$("status").textContent=message};
+ try{
+  if(!window.supabase?.createClient)throw new Error("کتابخانه ورود بارگذاری نشد.");
+  const sb=window.supabase.createClient("https://srfldjfrzmtnlabusssq.supabase.co","sb_publishable_UW2Wzzp8Y-KKd82nZHQUKA_RGl876RB",{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  const {data,error}=await sb.auth.getSession();if(error)throw error;
+  if(!data.session){location.replace("/login.html?next="+encodeURIComponent("/oauth-access.html"));return}
+  const user=await sb.auth.getUser();if(user.error||!user.data.user?.email_confirmed_at){location.replace("/login.html?next="+encodeURIComponent("/oauth-access.html"));return}
+  const assurance=await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if(assurance.data?.nextLevel==="aal2"&&assurance.data?.currentLevel!=="aal2"){location.replace("/login.html?next="+encodeURIComponent("/oauth-access.html"));return}
+  const result=await sb.auth.oauth.listGrants();if(result.error)throw result.error;
+  const grants=result.data||[];
+  $("grants").replaceChildren();
+  if(!grants.length){$("grants").innerHTML='<div class="empty">در حال حاضر هیچ برنامه‌ای به حساب تو متصل نیست.</div>';status("اتصال فعالی ثبت نشده است.");return}
+  status("تعداد اتصال‌های فعال: "+grants.length);
+  for(const grant of grants){
+   const card=document.createElement("article");card.className="grant";
+   const info=document.createElement("div");
+   const name=document.createElement("div");name.className="grant-name";name.textContent=grant.client?.name||"برنامه بدون نام";
+   const meta=document.createElement("div");meta.className="grant-meta";
+   const uri=String(grant.client?.uri||"");
+   const date=grant.granted_at?new Date(grant.granted_at).toLocaleString("fa-IR"):"نامشخص";
+   meta.textContent=(uri?uri+" · ":"")+"مجوزها: "+(grant.scopes||[]).join(", ")+" · تاریخ اتصال: "+date;
+   info.append(name,meta);
+   const button=document.createElement("button");button.type="button";button.className="revoke";button.textContent="لغو دسترسی";
+   button.addEventListener("click",async()=>{
+    if(!confirm("دسترسی این برنامه به حساب کاربری لغو شود؟ نشست‌های فعال آن نیز باطل می‌شوند."))return;
+    button.disabled=true;button.textContent="در حال لغو…";
+    const revoked=await sb.auth.oauth.revokeGrant({clientId:grant.client.id});
+    if(revoked.error){button.disabled=false;button.textContent="لغو دسترسی";status(revoked.error.message||"لغو دسترسی انجام نشد.");return}
+    card.remove();status("دسترسی برنامه لغو شد.");
+    if(!$("grants").children.length){$("grants").innerHTML='<div class="empty">در حال حاضر هیچ برنامه‌ای به حساب تو متصل نیست.</div>'}
+   });
+   card.append(info,button);$("grants").appendChild(card);
+  }
+ }catch(error){console.error("OAuth grants error:",error);status(error.message||"دریافت اتصال‌های حساب انجام نشد.")}
+})();
+</script>
+</body>
+</html>
