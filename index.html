@@ -5948,17 +5948,21 @@ main a:focus-visible,main button:focus-visible{outline:2px solid var(--lime);out
  var progress=document.getElementById('homePortfolioProgress');
  var activeIndex=0;
  function portfolioCards(){return Array.prototype.slice.call(rail.querySelectorAll('.home-portfolio-card:not(.home-portfolio-card--all)'))}
- function showPortfolio(index){
+ function showPortfolio(index,shouldScroll){
   var cards=portfolioCards();
   if(!cards.length)return;
+  var previousIndex=activeIndex;
   activeIndex=Math.max(0,Math.min(index,cards.length-1));
-  cards[activeIndex].scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'start'});
+  if(shouldScroll&&activeIndex!==previousIndex){
+   var step=Math.max(1,Math.round(cards[activeIndex].getBoundingClientRect().width+13));
+   rail.scrollBy({left:activeIndex>previousIndex?-step:step,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  }
   if(progress)progress.textContent=(activeIndex+1)+' / '+cards.length;
   if(prevButton)prevButton.disabled=activeIndex===0;
   if(nextButton)nextButton.disabled=activeIndex===cards.length-1;
  }
- if(prevButton&&!prevButton.dataset.bound){prevButton.dataset.bound='1';prevButton.addEventListener('click',function(){showPortfolio(activeIndex-1)})}
- if(nextButton&&!nextButton.dataset.bound){nextButton.dataset.bound='1';nextButton.addEventListener('click',function(){showPortfolio(activeIndex+1)})}
+ if(prevButton&&!prevButton.dataset.bound){prevButton.dataset.bound='1';prevButton.addEventListener('click',function(){showPortfolio(activeIndex-1,true)})}
+ if(nextButton&&!nextButton.dataset.bound){nextButton.dataset.bound='1';nextButton.addEventListener('click',function(){showPortfolio(activeIndex+1,true)})}
  function makeCard(source){
   var link=document.createElement('a');
   link.className='home-portfolio-card';
