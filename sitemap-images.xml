@@ -474,6 +474,14 @@
   <url>
     <loc>https://alishams.ir/ad-image-portfolio.html</loc>
     <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1798500445960-3e76ab8a-db32-4e3e-a3b9-c9995cdd9fc5.png</image:loc>
+      <image:title>هُماگرام، ارتباطی فراتر از مرزها</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1798500175920-a3236323-c491-4b94-b3bc-399cd6ea38b3.png</image:loc>
+      <image:title>شبکه اجتماعی هماگرام</image:title>
+    </image:image>
+    <image:image>
       <image:loc>https://srfldjfrzmtnlabusssq.supabase.co/storage/v1/object/public/portfolio-images/ad-image/1797728520806-b6e694fe-3d1c-40c1-a8a9-fa3e3b58fdb2.jpg</image:loc>
       <image:title>واحدیاب</image:title>
     </image:image>
