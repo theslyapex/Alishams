@@ -96,7 +96,6 @@ export default {
     headers.delete("host");
     headers.delete("origin");
     headers.delete("referer");
-    headers.set("Host", upstreamUrl.host);
 
     let upstream;
     try {
@@ -113,7 +112,6 @@ export default {
     const responseHeaders = new Headers(upstream.headers);
     for (const [key, value] of corsHeaders(origin)) responseHeaders.set(key, value);
     responseHeaders.set("Cache-Control", "no-store");
-    responseHeaders.delete("set-cookie");
 
     return new Response(upstream.body, {
       status: upstream.status,
