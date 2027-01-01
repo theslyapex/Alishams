@@ -110,7 +110,6 @@ export default {
     const upstreamUrl = new URL(url.pathname + url.search, upstreamBase);
     const headers = new Headers(request.headers);
     headers.delete("host");
-    headers.delete("origin");
     headers.delete("referer");
 
     let upstream;
