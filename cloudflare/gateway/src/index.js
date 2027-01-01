@@ -45,6 +45,7 @@ function corsHeaders(origin) {
     "Access-Control-Allow-Methods": ALLOWED_METHODS,
     "Access-Control-Allow-Headers": ALLOWED_HEADERS,
     "Access-Control-Max-Age": "86400",
+    "Access-Control-Expose-Headers": "Content-Range, Range-Unit, X-Total-Count, Link, Location",
     "Vary": "Origin",
   });
   if (origin && ALLOWED_ORIGINS.has(origin)) {
@@ -127,6 +128,17 @@ export default {
     const responseHeaders = new Headers(upstream.headers);
     for (const [key, value] of corsHeaders(origin)) responseHeaders.set(key, value);
     responseHeaders.set("Cache-Control", "no-store");
+    const redirectLocation = responseHeaders.get("Location");
+    if (redirectLocation) {
+      try {
+        const redirectUrl = new URL(redirectLocation);
+        if (redirectUrl.origin === new URL(upstreamBase).origin) {
+          responseHeaders.set("Location", url.origin + redirectUrl.pathname + redirectUrl.search + redirectUrl.hash);
+        }
+      } catch {
+        // Preserve non-URL Location values unchanged.
+      }
+    }
 
     return new Response(upstream.body, {
       status: upstream.status,
