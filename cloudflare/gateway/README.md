@@ -31,6 +31,7 @@ Worker name: `alishams-gateway`
 Required Worker variable:
 
 - `SUPABASE_URL`: `https://srfldjfrzmtnlabusssq.supabase.co`
+- `SUPABASE_PUBLISHABLE_KEY`: the same public publishable key used by the Alishams browser client (not a service-role key)
 
 Custom domain:
 
